@@ -1,0 +1,38 @@
+{
+  "github": {
+    "username": "ratna1502",
+    "repository": "dsa-cp-solutions"
+  },
+  "platforms": {
+    "leetcode": {
+      "enabled": true,
+      "handle": "Quantumluna",
+      "profile_url": "https://leetcode.com/u/Quantumluna/",
+      "recent_limit": 25
+    },
+    "codeforces": {
+      "enabled": true,
+      "handle": "Quantumluna",
+      "profile_url": "https://codeforces.com/profile/Quantumluna",
+      "fetch_source": true,
+      "max_source_fetches": 15
+    },
+    "atcoder": {
+      "enabled": true,
+      "handle": "Quantumluna",
+      "profile_url": "https://atcoder.jp/users/Quantumluna",
+      "fetch_source": true,
+      "max_source_fetches": 15
+    },
+    "codechef": {
+      "enabled": true,
+      "handle": "savvy_craft_77",
+      "profile_url": "https://www.codechef.com/users/savvy_craft_77"
+    },
+    "geeksforgeeks": {
+      "enabled": true,
+      "handle": "2026dsx4sf",
+      "profile_url": "https://www.geeksforgeeks.org/user/2026dsx4sf/"
+    }
+  }
+}

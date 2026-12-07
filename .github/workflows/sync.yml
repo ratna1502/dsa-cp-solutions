@@ -1,0 +1,42 @@
+name: Sync CP & DSA Progress
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run platform sync
+        env:
+          LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          ATCODER_REVEL_SESSION: ${{ secrets.ATCODER_REVEL_SESSION }}
+          CODEFORCES_COOKIE: ${{ secrets.CODEFORCES_COOKIE }}
+        run: python scripts/sync.py
+
+      - name: Commit and push updates
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md data/ solutions/
+            git commit -m "chore: sync coding platforms progress"
+            git push
+          else
+            echo "No new changes to commit."
+          fi
