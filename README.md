@@ -7,13 +7,13 @@ Automated archive and progress tracker syncing **LeetCode**, **Codeforces**, **A
 <!-- SYNC_STATS_START -->
 | Platform | Handle | Solved | Rating / Score | Details | Status |
 | :--- | :--- | :---: | :---: | :--- | :---: |
-| **LeetCode** | [Quantumluna](https://leetcode.com/u/Quantumluna/) | - | - | - | ⚠️ Pending |
-| **Codeforces** | [Quantumluna](https://codeforces.com/profile/Quantumluna) | - | - | - | ⚠️ Pending |
-| **AtCoder** | [Quantumluna](https://atcoder.jp/users/Quantumluna) | - | - | - | ⚠️ Pending |
-| **CodeChef** | [savvy_craft_77](https://www.codechef.com/users/savvy_craft_77) | - | - | - | ⚠️ Pending |
-| **GeeksforGeeks** | [2026dsx4sf](https://www.geeksforgeeks.org/user/2026dsx4sf/) | - | - | - | ⚠️ Pending |
+| **LeetCode** | [Quantumluna](https://leetcode.com/u/Quantumluna/) | 0 | - | E:0 M:0 H:0 | ✅ Synced |
+| **Codeforces** | [Quantumluna](https://codeforces.com/profile/Quantumluna) | 0 | Unrated | - | ✅ Synced |
+| **AtCoder** | [Quantumluna](https://atcoder.jp/users/Quantumluna) | 0 | - | - | ✅ Synced |
+| **CodeChef** | [savvy_craft_77](https://www.codechef.com/users/savvy_craft_77) | - | - | - | ✅ Synced |
+| **GeeksforGeeks** | [2026dsx4sf](https://www.geeksforgeeks.org/user/2026dsx4sf/) | - | - | - | ✅ Synced |
 
-_Run `python scripts/sync.py` or trigger the GitHub Action to populate live stats._
+_Last synced: 2026-12-07 12:07 UTC_
 <!-- SYNC_STATS_END -->
 
 ## Recently Synced Accepted Problems
