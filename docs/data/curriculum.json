@@ -1,0 +1,3063 @@
+{
+  "version": 1,
+  "total_target_hours": 650,
+  "weekly_target_hours": 25,
+  "revision_intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30
+  ],
+  "statuses": [
+    "NOT STARTED",
+    "LEARNING",
+    "PRACTISING",
+    "NEEDS REVISION",
+    "COMPLETED",
+    "MASTERED"
+  ],
+  "subjects": [
+    {
+      "id": "python",
+      "nav_label": "Python Programming",
+      "title": "Python Programming",
+      "target_hours": 30,
+      "priority": 5,
+      "description": "Production Python fluency: data structures, OOP, functional patterns, NumPy vectorization, async I/O, and clean API code.",
+      "topics": [
+        {
+          "id": "py-core",
+          "title": "Core Syntax, Data Structures & Comprehensions",
+          "planned_hours": 4,
+          "subtopics": [
+            "Lists, tuples, dicts, sets",
+            "Comprehensions",
+            "zip/enumerate/unpacking"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "W3Schools Python",
+              "url": "https://www.w3schools.com/python/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Core Syntax, Data Structures & Comprehensions"
+        },
+        {
+          "id": "py-collections",
+          "title": "collections, itertools & Built-in Power Tools",
+          "planned_hours": 4,
+          "subtopics": [
+            "Counter, defaultdict, deque",
+            "OrderedDict",
+            "permutations, combinations, groupby"
+          ],
+          "prerequisites": [
+            "py-core"
+          ],
+          "resources": [
+            {
+              "label": "Python Docs: collections",
+              "url": "https://docs.python.org/3/library/collections.html"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering collections, itertools & Built-in Power Tools"
+        },
+        {
+          "id": "py-oop",
+          "title": "Object-Oriented Python & Dataclasses",
+          "planned_hours": 5,
+          "subtopics": [
+            "Classes, inheritance, composition",
+            "Dunder methods",
+            "dataclasses & typing"
+          ],
+          "prerequisites": [
+            "py-core"
+          ],
+          "resources": [
+            {
+              "label": "W3Schools Python OOP",
+              "url": "https://www.w3schools.com/python/python_classes.asp"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Object-Oriented Python & Dataclasses"
+        },
+        {
+          "id": "py-func",
+          "title": "Iterators, Generators, Decorators & Context Managers",
+          "planned_hours": 5,
+          "subtopics": [
+            "yield & lazy pipelines",
+            "functools.wraps & lru_cache",
+            "with-statement contextlib"
+          ],
+          "prerequisites": [
+            "py-oop"
+          ],
+          "resources": [
+            {
+              "label": "W3Schools Iterators",
+              "url": "https://www.w3schools.com/python/python_iterators.asp"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Iterators, Generators, Decorators & Context Managers"
+        },
+        {
+          "id": "py-numpy",
+          "title": "NumPy Vectorization & Memory-Efficient Computing",
+          "planned_hours": 5,
+          "subtopics": [
+            "ndarray shapes & strides",
+            "Broadcasting rules",
+            "Matrix ops & numerical stability"
+          ],
+          "prerequisites": [
+            "py-core"
+          ],
+          "resources": [
+            {
+              "label": "NumPy Quickstart",
+              "url": "https://numpy.org/doc/stable/user/quickstart.html"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering NumPy Vectorization & Memory-Efficient Computing"
+        },
+        {
+          "id": "py-async",
+          "title": "Concurrency, Asyncio, Error Handling & Testing",
+          "planned_hours": 4,
+          "subtopics": [
+            "asyncio gather/semaphores",
+            "Custom exceptions & logging",
+            "pytest & mocking"
+          ],
+          "prerequisites": [
+            "py-func"
+          ],
+          "resources": [
+            {
+              "label": "GFG Asyncio in Python",
+              "url": "https://www.geeksforgeeks.org/python/asyncio-in-python/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Concurrency, Asyncio, Error Handling & Testing"
+        },
+        {
+          "id": "py-packaging",
+          "title": "Packaging, Virtual Environments & Clean Code",
+          "planned_hours": 3,
+          "subtopics": [
+            "venv/uv/pip",
+            "Type hints & mypy/ruff",
+            "CLI tools with argparse"
+          ],
+          "prerequisites": [
+            "py-oop"
+          ],
+          "resources": [
+            {
+              "label": "Python Packaging Guide",
+              "url": "https://packaging.python.org/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Packaging, Virtual Environments & Clean Code"
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "nav_label": "Daily CP & DSA Hub",
+      "title": "DSA and Competitive Programming",
+      "target_hours": 65,
+      "priority": 5,
+      "description": "Algorithmic problem-solving across LeetCode, Codeforces, AtCoder, CodeChef, and GeeksforGeeks.",
+      "topics": [
+        {
+          "id": "dsa-arrays",
+          "title": "Arrays, Hashing & Prefix Sums",
+          "planned_hours": 8,
+          "subtopics": [
+            "Two-sum patterns",
+            "Frequency maps",
+            "Subarray sum equals K"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "LeetCode Problemset",
+              "url": "https://leetcode.com/problemset/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Arrays, Hashing & Prefix Sums"
+        },
+        {
+          "id": "dsa-pointers",
+          "title": "Two Pointers & Sliding Window",
+          "planned_hours": 8,
+          "subtopics": [
+            "Fixed & variable windows",
+            "3Sum & container problems",
+            "Monotonic deque"
+          ],
+          "prerequisites": [
+            "dsa-arrays"
+          ],
+          "resources": [
+            {
+              "label": "W3Schools DSA",
+              "url": "https://www.w3schools.com/dsa/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Two Pointers & Sliding Window"
+        },
+        {
+          "id": "dsa-bsearch",
+          "title": "Binary Search & Binary Search on Answer",
+          "planned_hours": 7,
+          "subtopics": [
+            "Rotated arrays",
+            "Lower/upper bound",
+            "Monotonic feasibility predicates"
+          ],
+          "prerequisites": [
+            "dsa-arrays"
+          ],
+          "resources": [
+            {
+              "label": "Codeforces Problemset",
+              "url": "https://codeforces.com/problemset"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Binary Search & Binary Search on Answer"
+        },
+        {
+          "id": "dsa-stacks",
+          "title": "Stacks, Queues, Linked Lists & LRU Cache",
+          "planned_hours": 7,
+          "subtopics": [
+            "Monotonic stack",
+            "Fast/slow pointers",
+            "OrderedDict / DLL cache"
+          ],
+          "prerequisites": [
+            "dsa-arrays"
+          ],
+          "resources": [
+            {
+              "label": "LeetCode LRU Cache",
+              "url": "https://leetcode.com/problems/lru-cache/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Stacks, Queues, Linked Lists & LRU Cache"
+        },
+        {
+          "id": "dsa-trees",
+          "title": "Trees, BSTs, Tries & Recursion",
+          "planned_hours": 10,
+          "subtopics": [
+            "DFS traversals",
+            "BFS level order",
+            "Trie prefix search"
+          ],
+          "prerequisites": [
+            "dsa-stacks"
+          ],
+          "resources": [
+            {
+              "label": "GFG Tree DSA",
+              "url": "https://www.geeksforgeeks.org/dsa/binary-tree-data-structure/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Trees, BSTs, Tries & Recursion"
+        },
+        {
+          "id": "dsa-heaps",
+          "title": "Heaps, Priority Queues & Intervals",
+          "planned_hours": 7,
+          "subtopics": [
+            "Top-K elements",
+            "Streaming median",
+            "Merge intervals & scheduling"
+          ],
+          "prerequisites": [
+            "dsa-bsearch"
+          ],
+          "resources": [
+            {
+              "label": "LeetCode Top K Frequent",
+              "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Heaps, Priority Queues & Intervals"
+        },
+        {
+          "id": "dsa-graphs",
+          "title": "Graphs: BFS, DFS, Topological Sort & Shortest Paths",
+          "planned_hours": 10,
+          "subtopics": [
+            "Grid traversal",
+            "Kahn's topo sort",
+            "Dijkstra & Union-Find"
+          ],
+          "prerequisites": [
+            "dsa-trees"
+          ],
+          "resources": [
+            {
+              "label": "AtCoder Problems",
+              "url": "https://kenkoooo.com/atcoder/#/table/Quantumluna"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Graphs: BFS, DFS, Topological Sort & Shortest Paths"
+        },
+        {
+          "id": "dsa-dp",
+          "title": "Dynamic Programming & Greedy Strategies",
+          "planned_hours": 8,
+          "subtopics": [
+            "1D/2D DP",
+            "Edit distance & LCS",
+            "Knapsack & interval greedy"
+          ],
+          "prerequisites": [
+            "dsa-trees",
+            "dsa-heaps"
+          ],
+          "resources": [
+            {
+              "label": "LeetCode Edit Distance",
+              "url": "https://leetcode.com/problems/edit-distance/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Dynamic Programming & Greedy Strategies"
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "nav_label": "SQL & Databases",
+      "title": "SQL and Databases",
+      "target_hours": 35,
+      "priority": 5,
+      "description": "Analytical SQL mastery, relational schema design, indexing, CTEs, window functions, and query optimization.",
+      "topics": [
+        {
+          "id": "sql-basics",
+          "title": "SELECT, Filtering, Sorting & Aggregations",
+          "planned_hours": 5,
+          "subtopics": [
+            "WHERE vs HAVING",
+            "GROUP BY & aggregates",
+            "CASE WHEN conditional aggregation"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "SQLBolt Lessons",
+              "url": "https://sqlbolt.com/"
+            },
+            {
+              "label": "W3Schools SQL",
+              "url": "https://www.w3schools.com/sql/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering SELECT, Filtering, Sorting & Aggregations"
+        },
+        {
+          "id": "sql-joins",
+          "title": "JOINs, Self-Joins, Anti-Joins & NULL Semantics",
+          "planned_hours": 6,
+          "subtopics": [
+            "INNER/LEFT/FULL JOIN",
+            "LEFT JOIN WHERE NULL",
+            "NULL traps in NOT IN"
+          ],
+          "prerequisites": [
+            "sql-basics"
+          ],
+          "resources": [
+            {
+              "label": "SQLBolt Outer Joins",
+              "url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering JOINs, Self-Joins, Anti-Joins & NULL Semantics"
+        },
+        {
+          "id": "sql-ctes",
+          "title": "Subqueries, CTEs & Recursive SQL",
+          "planned_hours": 6,
+          "subtopics": [
+            "WITH CTEs",
+            "Correlated vs uncorrelated subqueries",
+            "WITH RECURSIVE graph traversal"
+          ],
+          "prerequisites": [
+            "sql-joins"
+          ],
+          "resources": [
+            {
+              "label": "SQLBolt Subqueries",
+              "url": "https://sqlbolt.com/topic/subqueries"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Subqueries, CTEs & Recursive SQL"
+        },
+        {
+          "id": "sql-windows",
+          "title": "Window Functions (RANK, LAG/LEAD, Frames)",
+          "planned_hours": 8,
+          "subtopics": [
+            "ROW_NUMBER, RANK, DENSE_RANK",
+            "LAG, LEAD, FIRST_VALUE",
+            "ROWS/RANGE BETWEEN moving averages"
+          ],
+          "prerequisites": [
+            "sql-ctes"
+          ],
+          "resources": [
+            {
+              "label": "LeetCode Top SQL 50",
+              "url": "https://leetcode.com/studyplan/top-sql-50/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Window Functions (RANK, LAG/LEAD, Frames)"
+        },
+        {
+          "id": "sql-analytics",
+          "title": "Cohort Retention, Funnels & Gaps-and-Islands",
+          "planned_hours": 5,
+          "subtopics": [
+            "Day-1/7/30 retention",
+            "Sessionization with LAG",
+            "Consecutive streaks"
+          ],
+          "prerequisites": [
+            "sql-windows"
+          ],
+          "resources": [
+            {
+              "label": "LeetCode Game Play IV",
+              "url": "https://leetcode.com/problems/game-play-analysis-iv/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Cohort Retention, Funnels & Gaps-and-Islands"
+        },
+        {
+          "id": "sql-perf",
+          "title": "Indexing, Normalization, ACID & Query Plans",
+          "planned_hours": 5,
+          "subtopics": [
+            "B-Tree & composite indexes",
+            "EXPLAIN ANALYZE",
+            "1NF-3NF vs Star Schema"
+          ],
+          "prerequisites": [
+            "sql-joins"
+          ],
+          "resources": [
+            {
+              "label": "W3Schools SQL Index",
+              "url": "https://www.w3schools.com/sql/sql_create_index.asp"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Indexing, Normalization, ACID & Query Plans"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "nav_label": "Mathematics for Data Science",
+      "title": "Mathematics for Data Science",
+      "target_hours": 40,
+      "priority": 4,
+      "description": "Linear algebra, multivariable calculus, and numerical optimization underlying ML and Deep Learning.",
+      "topics": [
+        {
+          "id": "math-vec",
+          "title": "Vectors, Norms, Dot Products & Projections",
+          "planned_hours": 7,
+          "subtopics": [
+            "L1/L2/Cosine similarity",
+            "Orthogonality",
+            "Linear independence & rank"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "GFG Linear Algebra",
+              "url": "https://www.geeksforgeeks.org/engineering-mathematics/linear-algebra/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Vectors, Norms, Dot Products & Projections"
+        },
+        {
+          "id": "math-mat",
+          "title": "Matrix Operations, Determinants & Systems",
+          "planned_hours": 8,
+          "subtopics": [
+            "Matrix multiplication",
+            "Inverse & pseudo-inverse",
+            "Condition number"
+          ],
+          "prerequisites": [
+            "math-vec"
+          ],
+          "resources": [
+            {
+              "label": "GFG Matrices",
+              "url": "https://www.geeksforgeeks.org/engineering-mathematics/matrices/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Matrix Operations, Determinants & Systems"
+        },
+        {
+          "id": "math-svd",
+          "title": "Eigenvalues, Eigenvectors, PCA & SVD",
+          "planned_hours": 9,
+          "subtopics": [
+            "Spectral theorem",
+            "Singular Value Decomposition",
+            "Low-rank approximation (LoRA intuition)"
+          ],
+          "prerequisites": [
+            "math-mat"
+          ],
+          "resources": [
+            {
+              "label": "GFG SVD",
+              "url": "https://www.geeksforgeeks.org/machine-learning/singular-value-decomposition-svd/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Eigenvalues, Eigenvectors, PCA & SVD"
+        },
+        {
+          "id": "math-calc",
+          "title": "Partial Derivatives, Gradients, Jacobians & Hessians",
+          "planned_hours": 8,
+          "subtopics": [
+            "Chain rule in backprop",
+            "Matrix calculus",
+            "Taylor approximations"
+          ],
+          "prerequisites": [
+            "math-vec"
+          ],
+          "resources": [
+            {
+              "label": "GFG Calculus for ML",
+              "url": "https://www.geeksforgeeks.org/machine-learning/calculus-for-machine-learning/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Partial Derivatives, Gradients, Jacobians & Hessians"
+        },
+        {
+          "id": "math-opt",
+          "title": "Convexity, Lagrange Multipliers & Gradient Descent",
+          "planned_hours": 8,
+          "subtopics": [
+            "Convex vs non-convex",
+            "KKT & SVM duality intuition",
+            "SGD, Momentum, Adam"
+          ],
+          "prerequisites": [
+            "math-calc"
+          ],
+          "resources": [
+            {
+              "label": "GFG Gradient Descent",
+              "url": "https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Convexity, Lagrange Multipliers & Gradient Descent"
+        }
+      ]
+    },
+    {
+      "id": "stats",
+      "nav_label": "Probability & Statistics",
+      "title": "Probability & Statistics",
+      "target_hours": 40,
+      "priority": 5,
+      "description": "Probability distributions, Bayes' theorem, statistical inference, and rigorous A/B testing.",
+      "topics": [
+        {
+          "id": "st-prob",
+          "title": "Probability Axioms, Conditional Prob & Bayes' Theorem",
+          "planned_hours": 8,
+          "subtopics": [
+            "Law of total probability",
+            "Bayes false-positive paradox",
+            "Independence"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "GFG Bayes Theorem",
+              "url": "https://www.geeksforgeeks.org/engineering-mathematics/bayes-theorem/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Probability Axioms, Conditional Prob & Bayes' Theorem"
+        },
+        {
+          "id": "st-dist",
+          "title": "Random Variables & Key Distributions",
+          "planned_hours": 8,
+          "subtopics": [
+            "Bernoulli, Binomial, Poisson",
+            "Normal, Exponential, Beta",
+            "Expectation & Variance"
+          ],
+          "prerequisites": [
+            "st-prob"
+          ],
+          "resources": [
+            {
+              "label": "W3Schools Statistics",
+              "url": "https://www.w3schools.com/statistics/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Random Variables & Key Distributions"
+        },
+        {
+          "id": "st-clt",
+          "title": "Sampling, Law of Large Numbers & CLT",
+          "planned_hours": 6,
+          "subtopics": [
+            "Standard error",
+            "Bootstrap resampling",
+            "Confidence intervals"
+          ],
+          "prerequisites": [
+            "st-dist"
+          ],
+          "resources": [
+            {
+              "label": "GFG Central Limit Theorem",
+              "url": "https://www.geeksforgeeks.org/maths/central-limit-theorem/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Sampling, Law of Large Numbers & CLT"
+        },
+        {
+          "id": "st-mle",
+          "title": "MLE, MAP & Information Theory (Entropy, KL)",
+          "planned_hours": 7,
+          "subtopics": [
+            "Log-likelihood maximization",
+            "Cross-entropy vs KL divergence",
+            "Mutual information"
+          ],
+          "prerequisites": [
+            "st-dist"
+          ],
+          "resources": [
+            {
+              "label": "GFG MLE",
+              "url": "https://www.geeksforgeeks.org/machine-learning/maximum-likelihood-estimation/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering MLE, MAP & Information Theory (Entropy, KL)"
+        },
+        {
+          "id": "st-ab",
+          "title": "Hypothesis Testing & A/B Experimentation",
+          "planned_hours": 11,
+          "subtopics": [
+            "p-value, Type I/II errors, Power",
+            "Sample size & MDE",
+            "Peeking, SRM, novelty, network effects"
+          ],
+          "prerequisites": [
+            "st-clt"
+          ],
+          "resources": [
+            {
+              "label": "GFG A/B Testing",
+              "url": "https://www.geeksforgeeks.org/data-science/a-b-testing-in-data-science/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Hypothesis Testing & A/B Experimentation"
+        }
+      ]
+    },
+    {
+      "id": "data_analysis",
+      "nav_label": "Data Analysis",
+      "title": "Data Analysis and Visualization",
+      "target_hours": 25,
+      "priority": 4,
+      "description": "Exploratory data analysis, Pandas data wrangling, visualization best practices, and storytelling.",
+      "topics": [
+        {
+          "id": "da-pandas",
+          "title": "Pandas Indexing, Filtering, GroupBy & Reshaping",
+          "planned_hours": 8,
+          "subtopics": [
+            "loc/iloc",
+            "groupby-agg-transform",
+            "merge/pivot/melt"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "W3Schools Pandas",
+              "url": "https://www.w3schools.com/python/pandas/default.asp"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Pandas Indexing, Filtering, GroupBy & Reshaping"
+        },
+        {
+          "id": "da-clean",
+          "title": "Data Cleaning, Outliers & Missing Data Patterns",
+          "planned_hours": 6,
+          "subtopics": [
+            "MCAR/MAR/MNAR",
+            "Imputation strategies",
+            "Deduplication & schema checks"
+          ],
+          "prerequisites": [
+            "da-pandas"
+          ],
+          "resources": [
+            {
+              "label": "Kaggle Data Cleaning",
+              "url": "https://www.kaggle.com/learn/data-cleaning"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Data Cleaning, Outliers & Missing Data Patterns"
+        },
+        {
+          "id": "da-viz",
+          "title": "Matplotlib, Seaborn & Interactive Charts",
+          "planned_hours": 6,
+          "subtopics": [
+            "Distribution & relationship plots",
+            "Avoiding chart distortion",
+            "Executive dashboards"
+          ],
+          "prerequisites": [
+            "da-pandas"
+          ],
+          "resources": [
+            {
+              "label": "Kaggle Data Visualization",
+              "url": "https://www.kaggle.com/learn/data-visualization"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Matplotlib, Seaborn & Interactive Charts"
+        },
+        {
+          "id": "da-eda",
+          "title": "End-to-End EDA Case Studies & Insight Writing",
+          "planned_hours": 5,
+          "subtopics": [
+            "Cohort & segmentation analysis",
+            "Simpson's paradox",
+            "Actionable takeaways"
+          ],
+          "prerequisites": [
+            "da-clean",
+            "da-viz"
+          ],
+          "resources": [
+            {
+              "label": "Kaggle Datasets",
+              "url": "https://www.kaggle.com/datasets"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering End-to-End EDA Case Studies & Insight Writing"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "nav_label": "Machine Learning",
+      "title": "Machine Learning",
+      "target_hours": 75,
+      "priority": 5,
+      "description": "Complete classical ML mastery across all 30 core algorithms, diagnostics, feature work, and deployment.",
+      "topics": [
+        {
+          "id": "ml-01",
+          "title": "1. Introduction to ML",
+          "planned_hours": 2,
+          "subtopics": [
+            "Problem framing",
+            "ML lifecycle",
+            "Offline vs online learning"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 1. Introduction to ML"
+        },
+        {
+          "id": "ml-02",
+          "title": "2. Supervised Learning",
+          "planned_hours": 2,
+          "subtopics": [
+            "Regression vs classification",
+            "Loss functions",
+            "Generalization"
+          ],
+          "prerequisites": [
+            "ml-01"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 2. Supervised Learning"
+        },
+        {
+          "id": "ml-03",
+          "title": "3. Unsupervised Learning",
+          "planned_hours": 2,
+          "subtopics": [
+            "Structure discovery",
+            "Density & distance",
+            "Evaluation challenges"
+          ],
+          "prerequisites": [
+            "ml-01"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 3. Unsupervised Learning"
+        },
+        {
+          "id": "ml-04",
+          "title": "4. Linear Regression",
+          "planned_hours": 3,
+          "subtopics": [
+            "OLS normal equation",
+            "Assumptions & residuals",
+            "VIF & multicollinearity"
+          ],
+          "prerequisites": [
+            "ml-02"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 4. Linear Regression"
+        },
+        {
+          "id": "ml-05",
+          "title": "5. Logistic Regression",
+          "planned_hours": 3,
+          "subtopics": [
+            "Sigmoid & log-odds",
+            "Binary cross-entropy",
+            "Multiclass softmax"
+          ],
+          "prerequisites": [
+            "ml-04"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 5. Logistic Regression"
+        },
+        {
+          "id": "ml-06",
+          "title": "6. Decision Trees",
+          "planned_hours": 3,
+          "subtopics": [
+            "Gini vs Entropy",
+            "CART splitting",
+            "Pruning & max_depth"
+          ],
+          "prerequisites": [
+            "ml-02"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 6. Decision Trees"
+        },
+        {
+          "id": "ml-07",
+          "title": "7. Random Forest",
+          "planned_hours": 3,
+          "subtopics": [
+            "Bootstrap aggregating",
+            "Feature subsampling",
+            "OOB score"
+          ],
+          "prerequisites": [
+            "ml-06"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 7. Random Forest"
+        },
+        {
+          "id": "ml-08",
+          "title": "8. SVM",
+          "planned_hours": 3,
+          "subtopics": [
+            "Maximum margin",
+            "Hinge loss",
+            "RBF/Poly kernels & C/gamma"
+          ],
+          "prerequisites": [
+            "ml-05"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 8. SVM"
+        },
+        {
+          "id": "ml-09",
+          "title": "9. KNN",
+          "planned_hours": 2,
+          "subtopics": [
+            "Distance metrics",
+            "Curse of dimensionality",
+            "KD-Trees & scaling"
+          ],
+          "prerequisites": [
+            "ml-02"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 9. KNN"
+        },
+        {
+          "id": "ml-10",
+          "title": "10. Naive Bayes",
+          "planned_hours": 2,
+          "subtopics": [
+            "Conditional independence",
+            "Laplace smoothing",
+            "Gaussian vs Multinomial NB"
+          ],
+          "prerequisites": [
+            "ml-02"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 10. Naive Bayes"
+        },
+        {
+          "id": "ml-11",
+          "title": "11. Gradient Boosting",
+          "planned_hours": 3,
+          "subtopics": [
+            "Residual fitting",
+            "Learning rate & shrinkage",
+            "Loss functions"
+          ],
+          "prerequisites": [
+            "ml-06"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 11. Gradient Boosting"
+        },
+        {
+          "id": "ml-12",
+          "title": "12. XGBoost",
+          "planned_hours": 3,
+          "subtopics": [
+            "2nd-order Taylor approx",
+            "Regularized tree objective",
+            "Sparsity-aware split"
+          ],
+          "prerequisites": [
+            "ml-11"
+          ],
+          "resources": [
+            {
+              "label": "GFG XGBoost",
+              "url": "https://www.geeksforgeeks.org/machine-learning/xgboost/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering 12. XGBoost"
+        },
+        {
+          "id": "ml-13",
+          "title": "13. LightGBM",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Leaf-wise growth",
+            "GOSS & EFB",
+            "Histogram binning"
+          ],
+          "prerequisites": [
+            "ml-12"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 13. LightGBM"
+        },
+        {
+          "id": "ml-14",
+          "title": "14. CatBoost",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Ordered boosting",
+            "Ordered target encoding",
+            "Oblivious trees"
+          ],
+          "prerequisites": [
+            "ml-12"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 14. CatBoost"
+        },
+        {
+          "id": "ml-15",
+          "title": "15. Clustering",
+          "planned_hours": 3,
+          "subtopics": [
+            "K-Means & k-means++",
+            "Hierarchical & DBSCAN",
+            "Silhouette & inertia"
+          ],
+          "prerequisites": [
+            "ml-03"
+          ],
+          "resources": [
+            {
+              "label": "GFG K-Means",
+              "url": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering 15. Clustering"
+        },
+        {
+          "id": "ml-16",
+          "title": "16. PCA",
+          "planned_hours": 3,
+          "subtopics": [
+            "Covariance eigendecomposition",
+            "Explained variance ratio",
+            "t-SNE vs UMAP"
+          ],
+          "prerequisites": [
+            "ml-03"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 16. PCA"
+        },
+        {
+          "id": "ml-17",
+          "title": "17. Feature Engineering",
+          "planned_hours": 3,
+          "subtopics": [
+            "Encoding, scaling, splines",
+            "Interaction & agg features",
+            "Leakage-free transforms"
+          ],
+          "prerequisites": [
+            "ml-04"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 17. Feature Engineering"
+        },
+        {
+          "id": "ml-18",
+          "title": "18. Feature Selection",
+          "planned_hours": 2,
+          "subtopics": [
+            "Filter, wrapper, embedded",
+            "Permutation importance",
+            "Recursive elimination"
+          ],
+          "prerequisites": [
+            "ml-17"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 18. Feature Selection"
+        },
+        {
+          "id": "ml-19",
+          "title": "19. Model Evaluation",
+          "planned_hours": 3,
+          "subtopics": [
+            "PR-AUC vs ROC-AUC",
+            "F1, Log-loss, Calibration",
+            "RMSE vs MAE"
+          ],
+          "prerequisites": [
+            "ml-05"
+          ],
+          "resources": [
+            {
+              "label": "GFG Precision & Recall",
+              "url": "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering 19. Model Evaluation"
+        },
+        {
+          "id": "ml-20",
+          "title": "20. Cross-validation",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Stratified K-Fold",
+            "GroupKFold & TimeSeriesSplit",
+            "Nested CV"
+          ],
+          "prerequisites": [
+            "ml-19"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 20. Cross-validation"
+        },
+        {
+          "id": "ml-21",
+          "title": "21. Hyperparameter Tuning",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Grid vs Random search",
+            "Bayesian/Optuna TPE",
+            "Early stopping"
+          ],
+          "prerequisites": [
+            "ml-20"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 21. Hyperparameter Tuning"
+        },
+        {
+          "id": "ml-22",
+          "title": "22. Bias-Variance Trade-off",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Error decomposition",
+            "Learning curves",
+            "Underfitting vs overfitting"
+          ],
+          "prerequisites": [
+            "ml-04"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 22. Bias-Variance Trade-off"
+        },
+        {
+          "id": "ml-23",
+          "title": "23. Regularization",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "L1 vs L2 geometry",
+            "ElasticNet",
+            "Early stopping"
+          ],
+          "prerequisites": [
+            "ml-22"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 23. Regularization"
+        },
+        {
+          "id": "ml-24",
+          "title": "24. Ensemble Learning",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Voting, Stacking, Blending",
+            "Out-of-fold meta-features",
+            "Diversity"
+          ],
+          "prerequisites": [
+            "ml-07",
+            "ml-11"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 24. Ensemble Learning"
+        },
+        {
+          "id": "ml-25",
+          "title": "25. Explainable AI",
+          "planned_hours": 2,
+          "subtopics": [
+            "Global vs local explanations",
+            "PDP & ICE plots",
+            "Counterfactuals"
+          ],
+          "prerequisites": [
+            "ml-07"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 25. Explainable AI"
+        },
+        {
+          "id": "ml-26",
+          "title": "26. SHAP",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Shapley game-theory axioms",
+            "TreeSHAP",
+            "Beeswarm & waterfall"
+          ],
+          "prerequisites": [
+            "ml-25"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 26. SHAP"
+        },
+        {
+          "id": "ml-27",
+          "title": "27. Anomaly Detection",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Isolation Forest",
+            "One-Class SVM & LOF",
+            "Thresholding"
+          ],
+          "prerequisites": [
+            "ml-15"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 27. Anomaly Detection"
+        },
+        {
+          "id": "ml-28",
+          "title": "28. Imbalanced Learning",
+          "planned_hours": 2.5,
+          "subtopics": [
+            "Class weights & focal loss",
+            "Threshold moving",
+            "SMOTE leakage caution"
+          ],
+          "prerequisites": [
+            "ml-19"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 28. Imbalanced Learning"
+        },
+        {
+          "id": "ml-29",
+          "title": "29. Time Series",
+          "planned_hours": 3,
+          "subtopics": [
+            "Stationarity & lags",
+            "ARIMA/ETS/Prophet",
+            "Tabular lag features"
+          ],
+          "prerequisites": [
+            "ml-20"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 29. Time Series"
+        },
+        {
+          "id": "ml-30",
+          "title": "30. Model Deployment",
+          "planned_hours": 2,
+          "subtopics": [
+            "Serialization & Pipelines",
+            "Latency & batching",
+            "Monitoring"
+          ],
+          "prerequisites": [
+            "ml-20"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering 30. Model Deployment"
+        }
+      ]
+    },
+    {
+      "id": "dl",
+      "nav_label": "Deep Learning",
+      "title": "Deep Learning",
+      "target_hours": 40,
+      "priority": 4,
+      "description": "Neural network internals, backpropagation, PyTorch mastery, CNNs, sequence models, and training stabilization.",
+      "topics": [
+        {
+          "id": "dl-nn",
+          "title": "Perceptrons, Activations & Backpropagation",
+          "planned_hours": 7,
+          "subtopics": [
+            "ReLU, GELU, SiLU, Softmax",
+            "Vanishing/exploding gradients",
+            "Weight init (Xavier/He)"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "GFG Neural Networks",
+              "url": "https://www.geeksforgeeks.org/deep-learning/artificial-neural-networks-and-its-applications/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Perceptrons, Activations & Backpropagation"
+        },
+        {
+          "id": "dl-pytorch",
+          "title": "PyTorch Tensors, Autograd & Training Loops",
+          "planned_hours": 9,
+          "subtopics": [
+            "Dataset & DataLoader",
+            "train()/eval() & no_grad()",
+            "Mixed precision & grad clipping"
+          ],
+          "prerequisites": [
+            "dl-nn"
+          ],
+          "resources": [
+            {
+              "label": "GFG PyTorch Training",
+              "url": "https://www.geeksforgeeks.org/deep-learning/training-neural-networks-with-validation-using-pytorch/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering PyTorch Tensors, Autograd & Training Loops"
+        },
+        {
+          "id": "dl-reg",
+          "title": "Normalization, Regularization & Optimizers",
+          "planned_hours": 7,
+          "subtopics": [
+            "BatchNorm vs LayerNorm vs RMSNorm",
+            "Dropout & Weight Decay",
+            "AdamW & Cosine LR schedules"
+          ],
+          "prerequisites": [
+            "dl-pytorch"
+          ],
+          "resources": [
+            {
+              "label": "PyTorch Optimizers",
+              "url": "https://pytorch.org/docs/stable/optim.html"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Normalization, Regularization & Optimizers"
+        },
+        {
+          "id": "dl-cnn",
+          "title": "Convolutional Neural Networks & Vision Backbones",
+          "planned_hours": 8,
+          "subtopics": [
+            "Convolutions, stride, pooling",
+            "ResNet residual connections",
+            "Transfer learning"
+          ],
+          "prerequisites": [
+            "dl-pytorch"
+          ],
+          "resources": [
+            {
+              "label": "GFG CNNs",
+              "url": "https://www.geeksforgeeks.org/deep-learning/convolutional-neural-network-cnn-in-machine-learning/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Convolutional Neural Networks & Vision Backbones"
+        },
+        {
+          "id": "dl-seq",
+          "title": "RNNs, LSTMs, Embeddings & Attention Prep",
+          "planned_hours": 9,
+          "subtopics": [
+            "Seq2Seq bottlenecks",
+            "Word2Vec/dense embeddings",
+            "Self-attention transition"
+          ],
+          "prerequisites": [
+            "dl-pytorch"
+          ],
+          "resources": [
+            {
+              "label": "GFG LSTM",
+              "url": "https://www.geeksforgeeks.org/deep-learning/deep-learning-introduction-to-long-short-term-memory/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering RNNs, LSTMs, Embeddings & Attention Prep"
+        }
+      ]
+    },
+    {
+      "id": "genai",
+      "nav_label": "Generative AI & LLMs",
+      "title": "Generative AI & LLMs",
+      "target_hours": 50,
+      "priority": 5,
+      "description": "Transformers, attention math, embeddings, RAG architectures, fine-tuning/LoRA, agents, and LLM evaluations.",
+      "topics": [
+        {
+          "id": "ai-trans",
+          "title": "Transformer Architecture & Self-Attention Math",
+          "planned_hours": 10,
+          "subtopics": [
+            "Q/K/V scaled dot-product",
+            "Multi-head attention & RoPE",
+            "KV-Cache & FlashAttention"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "GFG Transformers",
+              "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Transformer Architecture & Self-Attention Math"
+        },
+        {
+          "id": "ai-tok",
+          "title": "Pretraining, Tokenization, Sampling & Alignment",
+          "planned_hours": 8,
+          "subtopics": [
+            "BPE tokenization",
+            "Temperature, top-k, top-p",
+            "SFT, RLHF & DPO"
+          ],
+          "prerequisites": [
+            "ai-trans"
+          ],
+          "resources": [
+            {
+              "label": "Hugging Face NLP Course",
+              "url": "https://huggingface.co/learn/nlp-course"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Pretraining, Tokenization, Sampling & Alignment"
+        },
+        {
+          "id": "ai-rag",
+          "title": "Embeddings, Vector Search & Production RAG",
+          "planned_hours": 11,
+          "subtopics": [
+            "Chunking & metadata filtering",
+            "Hybrid BM25 + dense + Reranker",
+            "HNSW & IVF-PQ indexes"
+          ],
+          "prerequisites": [
+            "ai-trans"
+          ],
+          "resources": [
+            {
+              "label": "GFG RAG Guide",
+              "url": "https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Embeddings, Vector Search & Production RAG"
+        },
+        {
+          "id": "ai-ft",
+          "title": "Fine-Tuning, LoRA, QLoRA & Quantization",
+          "planned_hours": 7,
+          "subtopics": [
+            "When to RAG vs Fine-tune",
+            "Low-rank matrices W + BA",
+            "FP16, INT8, NF4"
+          ],
+          "prerequisites": [
+            "ai-tok"
+          ],
+          "resources": [
+            {
+              "label": "GFG LoRA",
+              "url": "https://www.geeksforgeeks.org/deep-learning/low-rank-adaptation-lora-in-deep-learning/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Fine-Tuning, LoRA, QLoRA & Quantization"
+        },
+        {
+          "id": "ai-agents",
+          "title": "AI Agents, Tool Calling & Structured Outputs",
+          "planned_hours": 7,
+          "subtopics": [
+            "JSON schema tool calls",
+            "Multi-agent routing & memory",
+            "Guardrails & prompt injection"
+          ],
+          "prerequisites": [
+            "ai-rag"
+          ],
+          "resources": [
+            {
+              "label": "GFG AI Agents",
+              "url": "https://www.geeksforgeeks.org/artificial-intelligence/ai-agents/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering AI Agents, Tool Calling & Structured Outputs"
+        },
+        {
+          "id": "ai-evals",
+          "title": "LLM & RAG Evaluation Frameworks",
+          "planned_hours": 7,
+          "subtopics": [
+            "Faithfulness, Context Recall",
+            "LLM-as-a-judge biases",
+            "Golden datasets & regression gates"
+          ],
+          "prerequisites": [
+            "ai-rag",
+            "ai-agents"
+          ],
+          "resources": [
+            {
+              "label": "Hugging Face Open LLM",
+              "url": "https://huggingface.co/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering LLM & RAG Evaluation Frameworks"
+        }
+      ]
+    },
+    {
+      "id": "mlops",
+      "nav_label": "Production ML & MLOps",
+      "title": "Production ML and MLOps",
+      "target_hours": 45,
+      "priority": 4,
+      "description": "Deploying, containerizing, versioning, serving, and monitoring reliable ML/AI services in production.",
+      "topics": [
+        {
+          "id": "ops-api",
+          "title": "FastAPI Model Serving & Async Inference",
+          "planned_hours": 9,
+          "subtopics": [
+            "Pydantic validation",
+            "Lifespan model loading",
+            "Batching & timeouts"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "GFG FastAPI",
+              "url": "https://www.geeksforgeeks.org/python/fastapi-introduction/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering FastAPI Model Serving & Async Inference"
+        },
+        {
+          "id": "ops-docker",
+          "title": "Docker, Reproducibility & Environment Management",
+          "planned_hours": 8,
+          "subtopics": [
+            "Multi-stage Dockerfiles",
+            "Pinning dependencies",
+            "CPU/GPU image optimization"
+          ],
+          "prerequisites": [
+            "ops-api"
+          ],
+          "resources": [
+            {
+              "label": "Docker Docs",
+              "url": "https://docs.docker.com/get-started/"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Docker, Reproducibility & Environment Management"
+        },
+        {
+          "id": "ops-track",
+          "title": "Experiment Tracking, Model Registry & DVC",
+          "planned_hours": 8,
+          "subtopics": [
+            "MLflow / W&B metrics & artifacts",
+            "Data & model lineage",
+            "Model promotion stages"
+          ],
+          "prerequisites": [
+            "ops-api"
+          ],
+          "resources": [
+            {
+              "label": "MLflow Docs",
+              "url": "https://mlflow.org/docs/latest/index.html"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Experiment Tracking, Model Registry & DVC"
+        },
+        {
+          "id": "ops-cicd",
+          "title": "CI/CD for ML, Testing & Shadow Deployments",
+          "planned_hours": 10,
+          "subtopics": [
+            "Unit/data/model behavioral tests",
+            "Canary, blue-green & shadow rollout",
+            "Rollback safety"
+          ],
+          "prerequisites": [
+            "ops-docker",
+            "ops-track"
+          ],
+          "resources": [
+            {
+              "label": "GitHub Actions Docs",
+              "url": "https://docs.github.com/en/actions"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering CI/CD for ML, Testing & Shadow Deployments"
+        },
+        {
+          "id": "ops-mon",
+          "title": "Drift Monitoring, Feature Stores & Observability",
+          "planned_hours": 10,
+          "subtopics": [
+            "Data drift (PSI/KS) & concept drift",
+            "Training-serving skew",
+            "Latency p95/p99 & alerts"
+          ],
+          "prerequisites": [
+            "ops-cicd"
+          ],
+          "resources": [
+            {
+              "label": "Evidently AI Blog",
+              "url": "https://www.evidentlyai.com/ml-in-production"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering Drift Monitoring, Feature Stores & Observability"
+        }
+      ]
+    },
+    {
+      "id": "ml_sys",
+      "nav_label": "ML System Design",
+      "title": "ML System Design",
+      "target_hours": 35,
+      "priority": 4,
+      "description": "End-to-end architecture blueprints for large-scale recommendation, search, fraud, ads, and GenAI systems.",
+      "topics": [
+        {
+          "id": "sys-frame",
+          "title": "ML System Design 6-Step Interview Framework",
+          "planned_hours": 6,
+          "subtopics": [
+            "Business -> ML framing",
+            "Data/features & labels",
+            "Online/offline metrics & SLA"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering ML System Design 6-Step Interview Framework"
+        },
+        {
+          "id": "sys-recsys",
+          "title": "Recommender Systems (Candidate Gen, Rank, Re-rank)",
+          "planned_hours": 8,
+          "subtopics": [
+            "Two-tower retrieval",
+            "DLRM/GBDT ranking",
+            "Cold start & diversity"
+          ],
+          "prerequisites": [
+            "sys-frame"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Recommender Systems (Candidate Gen, Rank, Re-rank)"
+        },
+        {
+          "id": "sys-fraud",
+          "title": "Real-Time Fraud & Risk Detection Architecture",
+          "planned_hours": 7,
+          "subtopics": [
+            "Streaming features & graph signals",
+            "Delayed labels & precision/recall",
+            "Human review queues"
+          ],
+          "prerequisites": [
+            "sys-frame"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Real-Time Fraud & Risk Detection Architecture"
+        },
+        {
+          "id": "sys-search",
+          "title": "Semantic Search & Enterprise RAG at Scale",
+          "planned_hours": 7,
+          "subtopics": [
+            "Query understanding",
+            "ANN vector + BM25 hybrid",
+            "Cross-encoder reranking"
+          ],
+          "prerequisites": [
+            "sys-frame"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Semantic Search & Enterprise RAG at Scale"
+        },
+        {
+          "id": "sys-ads",
+          "title": "Ads CTR Prediction & Demand Forecasting Systems",
+          "planned_hours": 7,
+          "subtopics": [
+            "Calibration & position bias",
+            "Hierarchical forecasting",
+            "Feedback loops"
+          ],
+          "prerequisites": [
+            "sys-frame"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Ads CTR Prediction & Demand Forecasting Systems"
+        }
+      ]
+    },
+    {
+      "id": "data_eng",
+      "nav_label": "Data Engineering",
+      "title": "Data Engineering",
+      "target_hours": 25,
+      "priority": 3,
+      "description": "Data warehousing, ETL/ELT pipelines, distributed processing concepts, orchestration, and data quality.",
+      "topics": [
+        {
+          "id": "de-model",
+          "title": "Data Warehousing, Star/Snowflake Schema & Lakehouse",
+          "planned_hours": 6,
+          "subtopics": [
+            "OLTP vs OLAP",
+            "Fact & dimension tables",
+            "Parquet, Partitioning & Iceberg"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Data Warehousing, Star/Snowflake Schema & Lakehouse"
+        },
+        {
+          "id": "de-etl",
+          "title": "ETL/ELT Pipelines, dbt & Idempotency",
+          "planned_hours": 7,
+          "subtopics": [
+            "Backfills & incremental loads",
+            "SCD Type 1/2",
+            "Data contracts & tests"
+          ],
+          "prerequisites": [
+            "de-model"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering ETL/ELT Pipelines, dbt & Idempotency"
+        },
+        {
+          "id": "de-spark",
+          "title": "Distributed Processing & PySpark Essentials",
+          "planned_hours": 6,
+          "subtopics": [
+            "Partitions, shuffles & skew",
+            "Broadcast joins",
+            "Lazy evaluation"
+          ],
+          "prerequisites": [
+            "de-etl"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Distributed Processing & PySpark Essentials"
+        },
+        {
+          "id": "de-stream",
+          "title": "Workflow Orchestration & Streaming Concepts",
+          "planned_hours": 6,
+          "subtopics": [
+            "Airflow/Prefect DAGs",
+            "Kafka pub/sub basics",
+            "Exactly-once vs at-least-once"
+          ],
+          "prerequisites": [
+            "de-etl"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Workflow Orchestration & Streaming Concepts"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "nav_label": "Research & Applied Science",
+      "title": "Research & Applied Science",
+      "target_hours": 20,
+      "priority": 3,
+      "description": "Reading papers critically, designing ablation studies, causal inference basics, and reproducible experiments.",
+      "topics": [
+        {
+          "id": "res-read",
+          "title": "3-Pass Paper Reading & Reproduction",
+          "planned_hours": 5,
+          "subtopics": [
+            "Skimming claims vs baselines",
+            "Checking compute & hyperparams",
+            "Implementing core equations"
+          ],
+          "prerequisites": [],
+          "resources": [
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers"
+            }
+          ],
+          "assignment": "Implement & document a practical exercise covering 3-Pass Paper Reading & Reproduction"
+        },
+        {
+          "id": "res-exp",
+          "title": "Experimental Rigor, Ablations & Statistical Validity",
+          "planned_hours": 5,
+          "subtopics": [
+            "Seeds & error bars",
+            "Fair baseline tuning",
+            "Failure mode analysis"
+          ],
+          "prerequisites": [
+            "res-read"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Experimental Rigor, Ablations & Statistical Validity"
+        },
+        {
+          "id": "res-causal",
+          "title": "Causal Inference Foundations for Data Science",
+          "planned_hours": 5,
+          "subtopics": [
+            "Confounders & DAGs",
+            "Propensity scores & DiD",
+            "Uplift modeling"
+          ],
+          "prerequisites": [
+            "res-exp"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Causal Inference Foundations for Data Science"
+        },
+        {
+          "id": "res-write",
+          "title": "Writing Technical Reports & Model Cards",
+          "planned_hours": 5,
+          "subtopics": [
+            "Problem, method, ablations",
+            "Limitations & ethical risks",
+            "Clear figures"
+          ],
+          "prerequisites": [
+            "res-exp"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Writing Technical Reports & Model Cards"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "nav_label": "Product & Business Analytics",
+      "title": "Product & Business Analytics",
+      "target_hours": 15,
+      "priority": 4,
+      "description": "Product sense, north-star metrics, funnel diagnostics, root-cause analysis, and metric trade-off cases.",
+      "topics": [
+        {
+          "id": "pa-metrics",
+          "title": "North Star, Guardrail & Funnel Metrics",
+          "planned_hours": 5,
+          "subtopics": [
+            "AARRR funnel",
+            "DAU/WAU/MAU stickiness",
+            "Metric trees"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering North Star, Guardrail & Funnel Metrics"
+        },
+        {
+          "id": "pa-rca",
+          "title": "Metric Drop Root-Cause Analysis (RCA) Cases",
+          "planned_hours": 5,
+          "subtopics": [
+            "Internal vs external factors",
+            "Segmentation & slicing",
+            "Logging bugs vs seasonality"
+          ],
+          "prerequisites": [
+            "pa-metrics"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Metric Drop Root-Cause Analysis (RCA) Cases"
+        },
+        {
+          "id": "pa-case",
+          "title": "Product Experimentation & Monetization Cases",
+          "planned_hours": 5,
+          "subtopics": [
+            "Two-sided marketplace tradeoffs",
+            "Cannibalization",
+            "ROI & lift sizing"
+          ],
+          "prerequisites": [
+            "pa-metrics"
+          ],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Product Experimentation & Monetization Cases"
+        }
+      ]
+    },
+    {
+      "id": "interview_prep",
+      "nav_label": "Technical Interview Preparation",
+      "title": "Technical Interview Preparation",
+      "target_hours": 30,
+      "priority": 5,
+      "description": "Targeted readiness across Data Scientist, ML/AI/GenAI Engineer, Applied Scientist, and Analyst rounds.",
+      "topics": [
+        {
+          "id": "ip-resume",
+          "title": "Resume Optimization & 2-Min Elevator Pitch",
+          "planned_hours": 5,
+          "subtopics": [
+            "Impact-quantified bullets",
+            "Role-tailored keywords",
+            "Clear career narrative"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Resume Optimization & 2-Min Elevator Pitch"
+        },
+        {
+          "id": "ip-live",
+          "title": "Live Coding Speed (Python + SQL 45-min Drills)",
+          "planned_hours": 10,
+          "subtopics": [
+            "Clarifying constraints",
+            "Edge cases & dry runs",
+            "Complexity articulation"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Live Coding Speed (Python + SQL 45-min Drills)"
+        },
+        {
+          "id": "ip-ml",
+          "title": "ML / Stats / GenAI Deep-Dive & Whiteboard Drills",
+          "planned_hours": 9,
+          "subtopics": [
+            "Derivations on demand",
+            "Trade-off comparisons",
+            "System design clarity"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering ML / Stats / GenAI Deep-Dive & Whiteboard Drills"
+        },
+        {
+          "id": "ip-behav",
+          "title": "Behavioral STAR Stories & Project Defence",
+          "planned_hours": 6,
+          "subtopics": [
+            "Conflict, failure, ownership",
+            "Deep-dive on TalentBridge/LUNA/AegisAML",
+            "Questions for interviewers"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Behavioral STAR Stories & Project Defence"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "nav_label": "Projects & Portfolio",
+      "title": "Projects and Portfolio",
+      "target_hours": 80,
+      "priority": 5,
+      "description": "Polishing flagship projects (TalentBridge AI, LUNA, InstiMart, AegisAML) plus end-to-end AI/DS portfolio builds.",
+      "topics": [
+        {
+          "id": "pr-existing",
+          "title": "Flagship Portfolio Polish & Case Studies",
+          "planned_hours": 20,
+          "subtopics": [
+            "Architecture diagrams",
+            "Benchmarks & evals",
+            "Live demos & defence prep"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Flagship Portfolio Polish & Case Studies"
+        },
+        {
+          "id": "pr-tabular",
+          "title": "Tabular ML & Forecasting Case Builds",
+          "planned_hours": 20,
+          "subtopics": [
+            "Churn, Fraud, Credit Risk",
+            "Demand forecasting",
+            "SHAP & business ROI"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering Tabular ML & Forecasting Case Builds"
+        },
+        {
+          "id": "pr-genai",
+          "title": "GenAI, RAG & Multi-Agent Applications",
+          "planned_hours": 25,
+          "subtopics": [
+            "RAG Research Assistant",
+            "AI SQL Assistant",
+            "Multi-Agent workflow + evals"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering GenAI, RAG & Multi-Agent Applications"
+        },
+        {
+          "id": "pr-prod",
+          "title": "End-to-End Production MLOps Pipeline",
+          "planned_hours": 15,
+          "subtopics": [
+            "CI/CD, FastAPI, Docker",
+            "Drift detection",
+            "Load testing"
+          ],
+          "prerequisites": [],
+          "resources": [],
+          "assignment": "Implement & document a practical exercise covering End-to-End Production MLOps Pipeline"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-talentbridge",
+      "name": "TalentBridge AI",
+      "category": "Existing Flagship",
+      "status": "COMPLETED",
+      "planned_hours": 20,
+      "objective": "Transparent multi-agent AI recruitment and talent governance platform with independent bias auditing and human-in-the-loop decisions.",
+      "outcomes": [
+        "Multi-agent orchestration",
+        "PDF resume parsing",
+        "Bias audit & EU AI Act compliance logging"
+      ],
+      "technologies": [
+        "JavaScript",
+        "Python",
+        "PDF.js",
+        "Multi-Agent LLM",
+        "HTML/CSS"
+      ],
+      "github_url": "https://github.com/ratna1502",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Job description analyzer & rubric builder",
+        "Candidate PDF resume ingestion",
+        "Independent bias audit panel",
+        "Human decision override audit log"
+      ],
+      "test_checklist": [
+        "Verify bias proxy detection edge cases",
+        "Validate rubric score determinism",
+        "Test PDF extraction error handling"
+      ],
+      "defence_questions": [
+        "How does the Independent Bias Auditor prevent proxy discrimination?",
+        "Why keep a mandatory human-in-the-loop override with rationale?",
+        "How would you evaluate screening precision and recall quantitatively?"
+      ]
+    },
+    {
+      "id": "proj-luna",
+      "name": "LUNA",
+      "category": "Existing Flagship",
+      "status": "COMPLETED",
+      "planned_hours": 15,
+      "objective": "Real-time IST-aware personal AI habit tracker and deterministic daily scheduler integrated with Google Calendar & Sheets.",
+      "outcomes": [
+        "Deterministic past-clipping scheduler",
+        "Calendar/timetable collision deduplication",
+        "Habit consistency analytics"
+      ],
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "Google Apps Script",
+        "Google Calendar API",
+        "SQLite"
+      ],
+      "github_url": "https://github.com/ratna1502",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Read-only timetable protection",
+        "Google Calendar sync & collision dedup",
+        "Priority-weighted study block packing",
+        "Habit_Logs persistence"
+      ],
+      "test_checklist": [
+        "Test past-clipping around midnight IST",
+        "Verify calendar overlap edge cases",
+        "Verify SQLite/Sheets fallback"
+      ],
+      "defence_questions": [
+        "How does your scheduling algorithm handle priority weights vs fixed routine anchors?",
+        "How do you ensure idempotent synchronization with Google Calendar?",
+        "How would you upgrade LUNA with an RL/bandit personalization layer?"
+      ]
+    },
+    {
+      "id": "proj-instimart",
+      "name": "IIT Ropar InstiMart",
+      "category": "Existing Flagship",
+      "status": "PRACTISING",
+      "planned_hours": 15,
+      "objective": "Campus commerce & marketplace platform engineered with relational integrity, search, and clean transaction workflows.",
+      "outcomes": [
+        "Relational schema design",
+        "Search & listing workflows",
+        "Role-based access & order integrity"
+      ],
+      "technologies": [
+        "Python",
+        "SQL",
+        "FastAPI/Flask",
+        "HTML/CSS",
+        "JavaScript"
+      ],
+      "github_url": "https://github.com/ratna1502",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Normalized relational schema",
+        "Product catalog & search filters",
+        "Order lifecycle & concurrency checks"
+      ],
+      "test_checklist": [
+        "Verify inventory locking on concurrent orders",
+        "Test input validation & auth guards"
+      ],
+      "defence_questions": [
+        "How did you prevent race conditions during concurrent checkout?",
+        "Which SQL indexes improved catalog search latency the most?"
+      ]
+    },
+    {
+      "id": "proj-aegisaml",
+      "name": "AegisAML",
+      "category": "Existing Flagship",
+      "status": "COMPLETED",
+      "planned_hours": 20,
+      "objective": "Real-time transaction monitoring & anti-money laundering engine using Recursive SQL CTEs, ACID triggers, and automated SAR dossiers.",
+      "outcomes": [
+        "WITH RECURSIVE circular mule-ring detection",
+        "ACID trigger double-spend prevention",
+        "FinCEN SAR legal dossier automation"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "PostgreSQL",
+        "Recursive SQL CTEs"
+      ],
+      "github_url": "https://github.com/ratna1502",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "https://aegis-aml-fraud-engine.onrender.com",
+      "dev_checklist": [
+        "Recursive SQL cycle detection",
+        "Double-entry balance & freeze triggers",
+        "Structuring ($8.5k-$9.99k) & velocity rules",
+        "50-thread concurrency stress lab"
+      ],
+      "test_checklist": [
+        "Verify zero TOCTOU double-spend under 50 concurrent threads",
+        "Verify SQLite -> PostgreSQL schema parity"
+      ],
+      "defence_questions": [
+        "Why delegate graph cycle traversal to WITH RECURSIVE SQL instead of loading into Python?",
+        "How do database triggers eliminate TOCTOU race conditions?",
+        "How would you combine AegisAML's deterministic rules with an ML anomaly scorer?"
+      ]
+    },
+    {
+      "id": "proj-churn",
+      "name": "Customer Churn Prediction",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 8,
+      "objective": "End-to-end churn propensity model with survival/cohort features, SHAP explainability, and retention ROI thresholding.",
+      "outcomes": [
+        "Leakage-free feature pipeline",
+        "Imbalanced PR-AUC tuning",
+        "SHAP retention drivers"
+      ],
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Scikit-Learn",
+        "XGBoost",
+        "SHAP"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "EDA & cohort churn rates",
+        "Leakage-free CV pipeline",
+        "Cost-benefit threshold optimization",
+        "SHAP summary & README"
+      ],
+      "test_checklist": [
+        "Verify no target leakage across CV folds",
+        "Unit-test preprocessing transformer"
+      ],
+      "defence_questions": [
+        "Why optimize profit/expected retention lift instead of raw accuracy?",
+        "How do you prevent survival bias in churn features?"
+      ]
+    },
+    {
+      "id": "proj-fraud",
+      "name": "Fraud Detection",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 10,
+      "objective": "Extreme-imbalance (<0.2% positives) real-time fraud scoring system using velocity aggregations, LightGBM, and Isolation Forest.",
+      "outcomes": [
+        "Time-aware splitting",
+        "PR-AUC & Recall@Fixed-FPR",
+        "Probability calibration"
+      ],
+      "technologies": [
+        "Python",
+        "LightGBM",
+        "Scikit-Learn",
+        "FastAPI",
+        "SQL"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Chronological train/val/test split",
+        "Rolling velocity features",
+        "Calibration & PR-AUC tuning",
+        "FastAPI scoring endpoint"
+      ],
+      "test_checklist": [
+        "Confirm zero future leakage",
+        "Latency benchmark < 30ms p95"
+      ],
+      "defence_questions": [
+        "Why is random K-Fold invalid for transaction fraud?",
+        "How do delayed fraud chargeback labels affect retraining?"
+      ]
+    },
+    {
+      "id": "proj-credit",
+      "name": "Credit Risk Prediction",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 8,
+      "objective": "Explainable Probability-of-Default (PD) scorecard combining WoE/IV binning, calibrated Logistic Regression, and CatBoost.",
+      "outcomes": [
+        "Calibration & Brier score",
+        "Monotonic constraints",
+        "Adverse-action SHAP reasons"
+      ],
+      "technologies": [
+        "Python",
+        "CatBoost",
+        "Statsmodels",
+        "Scikit-Learn",
+        "SHAP"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://www.kaggle.com/competitions/home-credit-default-risk",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "WoE / IV analysis",
+        "Calibrated baseline + GBDT",
+        "KS statistic & Gini evaluation"
+      ],
+      "test_checklist": [
+        "Check monotonic risk behavior",
+        "Verify calibration reliability curve"
+      ],
+      "defence_questions": [
+        "Why is probability calibration critical in credit risk?",
+        "How do you generate compliant adverse-action reason codes?"
+      ]
+    },
+    {
+      "id": "proj-recsys",
+      "name": "Recommendation Systems",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 10,
+      "objective": "Two-stage recommender combining collaborative filtering / two-tower retrieval with LightGBM ranking evaluated by NDCG@10.",
+      "outcomes": [
+        "Candidate generation + ranking",
+        "Cold-start fallback",
+        "NDCG / Recall@K offline eval"
+      ],
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "LightGBM",
+        "FAISS/NumPy",
+        "Pandas"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://www.kaggle.com/datasets/grouplens/movielens-20m-dataset",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Leave-last-out temporal split",
+        "Matrix factorization / Two-Tower retriever",
+        "Feature-rich ranker + NDCG@10"
+      ],
+      "test_checklist": [
+        "Verify zero user-history leakage",
+        "Verify cold-start user/item handling"
+      ],
+      "defence_questions": [
+        "Why separate candidate generation from ranking?",
+        "How do you bridge offline NDCG and online CTR/retention?"
+      ]
+    },
+    {
+      "id": "proj-forecast",
+      "name": "Demand Forecasting",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 8,
+      "objective": "Multi-horizon retail demand forecasting using lag/rolling features, LightGBM, and rolling-origin cross-validation.",
+      "outcomes": [
+        "TimeSeriesSplit backtesting",
+        "Hierarchical reconciliation",
+        "Quantile prediction intervals"
+      ],
+      "technologies": [
+        "Python",
+        "Pandas",
+        "LightGBM",
+        "Statsmodels"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://www.kaggle.com/competitions/store-sales-time-series-forecasting",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Seasonal & holiday feature engineering",
+        "Expanding-window backtest",
+        "WAPE/SMAPE + quantile bounds"
+      ],
+      "test_checklist": [
+        "Verify strict lag causal alignment",
+        "Check zero-sales/intermittent SKUs"
+      ],
+      "defence_questions": [
+        "Why does MAPE break on zero-demand items?",
+        "How do you handle recursive multi-step error accumulation?"
+      ]
+    },
+    {
+      "id": "proj-rag",
+      "name": "RAG Research Assistant",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 12,
+      "objective": "Hybrid BM25 + dense vector RAG engine for research PDFs with cross-encoder reranking, inline citations, and automated RAGAS-style evals.",
+      "outcomes": [
+        "Hybrid retrieval + reranking",
+        "Grounded citations",
+        "Golden-set Faithfulness & Recall eval"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Embeddings",
+        "Vector Search",
+        "PyMuPDF"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://huggingface.co/papers",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "PDF chunking with page metadata",
+        "BM25 + dense RRF fusion",
+        "Citation verifier & eval harness"
+      ],
+      "test_checklist": [
+        "Run 30-query golden eval benchmark",
+        "Test unanswerable-question abstention"
+      ],
+      "defence_questions": [
+        "How did hybrid search + reranking improve Context Recall over naive chunking?",
+        "How do you detect and prevent citation hallucinations?"
+      ]
+    },
+    {
+      "id": "proj-sql-ai",
+      "name": "AI-Powered SQL Assistant",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 10,
+      "objective": "Natural-language-to-SQL assistant with schema-aware retrieval, read-only SQL AST guardrails, self-correction loop, and execution accuracy benchmarks.",
+      "outcomes": [
+        "Schema linking",
+        "Read-only AST sandbox",
+        "Execution-based eval"
+      ],
+      "technologies": [
+        "Python",
+        "SQLite/PostgreSQL",
+        "LLM Structured Output",
+        "FastAPI"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "https://yale-lily.github.io/spider",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Schema introspection & sample rows",
+        "Read-only SQL validator (no DDL/DML)",
+        "Error-feedback retry loop"
+      ],
+      "test_checklist": [
+        "Block SQL injection & DROP/DELETE attempts",
+        "Benchmark execution accuracy on 25 queries"
+      ],
+      "defence_questions": [
+        "How do you guard against destructive queries or prompt injection?",
+        "How do you evaluate Text-to-SQL when multiple SQL queries are equivalent?"
+      ]
+    },
+    {
+      "id": "proj-agents",
+      "name": "Multi-Agent AI Application",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 12,
+      "objective": "Stateful planner-researcher-critic multi-agent workflow with strict tool schemas, bounded retries, cost/latency tracing, and trajectory evals.",
+      "outcomes": [
+        "Typed tool contracts",
+        "Loop/budget guards",
+        "End-to-end trace & trajectory eval"
+      ],
+      "technologies": [
+        "Python",
+        "Pydantic",
+        "Asyncio",
+        "FastAPI",
+        "OpenTelemetry"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Typed tool registry",
+        "Max-step & token budget circuit breakers",
+        "Structured trace logger"
+      ],
+      "test_checklist": [
+        "Test infinite-loop & tool-timeout recovery",
+        "Verify deterministic schema outputs"
+      ],
+      "defence_questions": [
+        "When is a single workflow superior to a multi-agent loop?",
+        "How do you debug and evaluate multi-step agent failures?"
+      ]
+    },
+    {
+      "id": "proj-mlops",
+      "name": "Production ML Pipeline",
+      "category": "Learning Build",
+      "status": "NOT STARTED",
+      "planned_hours": 12,
+      "objective": "Containerized end-to-end ML pipeline with MLflow tracking, FastAPI serving, GitHub Actions CI/CD, and PSI/KS data drift monitoring.",
+      "outcomes": [
+        "Reproducible Docker service",
+        "Automated CI model gate",
+        "Drift & latency monitoring"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "MLflow",
+        "GitHub Actions",
+        "Pytest"
+      ],
+      "github_url": "",
+      "docs_url": "",
+      "dataset_url": "",
+      "architecture_url": "",
+      "deployment_url": "",
+      "dev_checklist": [
+        "Training + MLflow registration script",
+        "FastAPI + Pydantic + health/metrics",
+        "Dockerfile + GitHub Actions CI"
+      ],
+      "test_checklist": [
+        "Automated data schema + model regression test in CI",
+        "Container smoke test"
+      ],
+      "defence_questions": [
+        "How do you guarantee training-serving feature parity?",
+        "What triggers an automated rollback vs retraining?"
+      ]
+    }
+  ],
+  "interview_roles": [
+    "Data Scientist",
+    "ML Engineer",
+    "AI Engineer",
+    "GenAI Engineer",
+    "Applied Scientist",
+    "Research Engineer",
+    "Data Analyst",
+    "Data Engineer",
+    "Product Analyst"
+  ],
+  "interview_rounds": [
+    {
+      "id": "round-resume",
+      "name": "Resume"
+    },
+    {
+      "id": "round-python",
+      "name": "Python"
+    },
+    {
+      "id": "round-sql",
+      "name": "SQL"
+    },
+    {
+      "id": "round-dsa",
+      "name": "DSA"
+    },
+    {
+      "id": "round-stats",
+      "name": "Probability and Statistics"
+    },
+    {
+      "id": "round-ml",
+      "name": "Machine Learning"
+    },
+    {
+      "id": "round-dl",
+      "name": "Deep Learning"
+    },
+    {
+      "id": "round-genai",
+      "name": "GenAI"
+    },
+    {
+      "id": "round-mlops",
+      "name": "MLOps"
+    },
+    {
+      "id": "round-sys",
+      "name": "System Design"
+    },
+    {
+      "id": "round-case",
+      "name": "Case Studies"
+    },
+    {
+      "id": "round-proj",
+      "name": "Project Defence"
+    },
+    {
+      "id": "round-res",
+      "name": "Research Discussion"
+    },
+    {
+      "id": "round-behav",
+      "name": "Behavioral Interview"
+    }
+  ],
+  "questions": [
+    {
+      "id": "qb-sql-1",
+      "subject_id": "sql",
+      "topic_id": "sql-windows",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "company": "Amazon / Meta / Uber",
+      "round": "SQL",
+      "title": "Department Top Three Salaries (Top-N per Group with Ties)",
+      "provenance": "LeetCode Official Problem #185",
+      "url": "https://leetcode.com/problems/department-top-three-salaries/",
+      "answer": "Use DENSE_RANK() OVER (PARTITION BY departmentId ORDER BY salary DESC) inside a CTE, then filter WHERE rnk <= 3.",
+      "explanation": "DENSE_RANK assigns equal ranks to tied salaries without skipping numbers, matching 'top three unique salaries' per department.",
+      "code": "WITH ranked AS (\n  SELECT d.name AS Department, e.name AS Employee, e.salary AS Salary,\n         DENSE_RANK() OVER (PARTITION BY e.departmentId ORDER BY e.salary DESC) AS rnk\n  FROM Employee e JOIN Department d ON e.departmentId = d.id\n)\nSELECT Department, Employee, Salary FROM ranked WHERE rnk <= 3;",
+      "complexity": "Time: O(N log N) sort per partition | Space: O(N)",
+      "follow_ups": [
+        "Difference between ROW_NUMBER, RANK, and DENSE_RANK?",
+        "How would you index Employee to speed this up?"
+      ]
+    },
+    {
+      "id": "qb-sql-2",
+      "subject_id": "sql",
+      "topic_id": "sql-analytics",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "company": "Meta / Spotify / Flipkart",
+      "round": "SQL",
+      "title": "Game Play Analysis IV (Day-1 Retention Cohort Rate)",
+      "provenance": "LeetCode Official Problem #550",
+      "url": "https://leetcode.com/problems/game-play-analysis-iv/",
+      "answer": "Find each player's first login date with MIN(event_date) OVER (PARTITION BY player_id), then compute the fraction who also logged in on first_date + 1 day.",
+      "explanation": "Using a window MIN or GROUP BY first_login prevents double-counting players and accurately computes Day-1 retention.",
+      "code": "WITH first_logins AS (\n  SELECT player_id, MIN(event_date) AS first_date FROM Activity GROUP BY player_id\n)\nSELECT ROUND(AVG(CASE WHEN a.player_id IS NOT NULL THEN 1.0 ELSE 0.0 END), 2) AS fraction\nFROM first_logins f LEFT JOIN Activity a\n  ON f.player_id = a.player_id AND a.event_date = DATE_ADD(f.first_date, INTERVAL 1 DAY);",
+      "complexity": "Time: O(N log N) | Space: O(U) unique players",
+      "follow_ups": [
+        "Extend to Day-7 and Day-30 retention cohort table.",
+        "What if a user logs in multiple times per day?"
+      ]
+    },
+    {
+      "id": "qb-sql-3",
+      "subject_id": "sql",
+      "topic_id": "sql-analytics",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "company": "Google / Airbnb",
+      "round": "SQL",
+      "title": "Human Traffic of Stadium (Gaps & Islands Consecutive Runs)",
+      "provenance": "LeetCode Official Problem #601",
+      "url": "https://leetcode.com/problems/human-traffic-of-stadium/",
+      "answer": "Filter people >= 100, compute grp = id - ROW_NUMBER() OVER (ORDER BY id), then keep groups with COUNT(*) OVER (PARTITION BY grp) >= 3.",
+      "explanation": "Subtracting a sequential row number from an increasing integer ID yields a constant key for every contiguous island.",
+      "code": "WITH islands AS (\n  SELECT id, visit_date, people,\n         id - ROW_NUMBER() OVER (ORDER BY id) AS grp\n  FROM Stadium WHERE people >= 100\n), counted AS (\n  SELECT *, COUNT(*) OVER (PARTITION BY grp) AS cnt FROM islands\n)\nSELECT id, visit_date, people FROM counted WHERE cnt >= 3 ORDER BY visit_date;",
+      "complexity": "Time: O(N log N) | Space: O(N)",
+      "follow_ups": [
+        "How do you adapt gaps-and-islands for dates instead of integer IDs?",
+        "How does sessionization with a 30-min gap differ?"
+      ]
+    },
+    {
+      "id": "qb-sql-4",
+      "subject_id": "sql",
+      "topic_id": "sql-basics",
+      "type": "Conceptual",
+      "difficulty": "Easy",
+      "company": "General Analytics / DS",
+      "round": "SQL",
+      "title": "SQLBolt Interactive JOINs, NULLs & Execution Order",
+      "provenance": "SQLBolt Official Curriculum",
+      "url": "https://sqlbolt.com/lesson/select_queries_order_of_execution",
+      "answer": "Logical SQL execution order: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT (window functions) -> DISTINCT -> ORDER BY -> LIMIT.",
+      "explanation": "Explains why column aliases from SELECT cannot be used in WHERE, and why WHERE filters rows before grouping whereas HAVING filters groups.",
+      "code": "-- Anti-join avoiding NULL trap in NOT IN:\nSELECT c.name FROM Customers c\nLEFT JOIN Orders o ON c.id = o.customerId\nWHERE o.id IS NULL;",
+      "complexity": "Query planner dependent (Hash/Merge/Nested Loop Join)",
+      "follow_ups": [
+        "Why can NOT IN return 0 rows when the subquery contains a NULL?",
+        "When is EXISTS faster than IN?"
+      ]
+    },
+    {
+      "id": "qb-py-1",
+      "subject_id": "python",
+      "topic_id": "py-func",
+      "type": "Practical",
+      "difficulty": "Medium",
+      "company": "AI / ML Backend Roles",
+      "round": "Python",
+      "title": "Memory-Safe Streaming Pipeline with Generators vs Lists",
+      "provenance": "W3Schools / Python Docs Reference",
+      "url": "https://www.w3schools.com/python/python_iterators.asp",
+      "answer": "Use generator functions (`yield`) or generator expressions so large logs/datasets process record-by-record in O(1) memory.",
+      "explanation": "Returning a list materializes every element in RAM at once, whereas a generator produces values lazily on demand.",
+      "code": "def stream_non_empty(path):\n    with open(path, encoding='utf-8') as f:\n        for line in f:\n            cleaned = line.strip()\n            if cleaned:\n                yield cleaned",
+      "complexity": "Time: O(N) | Space: O(1) streaming buffer",
+      "follow_ups": [
+        "What happens if you iterate over a generator twice?",
+        "How does itertools.islice batch a generator?"
+      ]
+    },
+    {
+      "id": "qb-py-2",
+      "subject_id": "python",
+      "topic_id": "py-numpy",
+      "type": "Practical",
+      "difficulty": "Medium",
+      "company": "AI / GenAI Engineer",
+      "round": "Python",
+      "title": "Vectorized Cosine Similarity Matrix Between Query & Document Embeddings",
+      "provenance": "GeeksforGeeks NLP Reference",
+      "url": "https://www.geeksforgeeks.org/nlp/cosine-similarity/",
+      "answer": "L2-normalize rows with eps guard, then compute dot product Q_norm @ D_norm.T.",
+      "explanation": "Broadcasting + BLAS matrix multiplication runs orders of magnitude faster than nested Python loops.",
+      "code": "import numpy as np\ndef cosine_matrix(Q: np.ndarray, D: np.ndarray, eps: float = 1e-12) -> np.ndarray:\n    qn = Q / np.maximum(np.linalg.norm(Q, axis=1, keepdims=True), eps)\n    dn = D / np.maximum(np.linalg.norm(D, axis=1, keepdims=True), eps)\n    return qn @ dn.T",
+      "complexity": "Time: O(|Q| * |D| * d) via BLAS | Space: O(|Q| * |D|)",
+      "follow_ups": [
+        "Why guard norms with eps?",
+        "When do you switch from exact matrix scan to FAISS HNSW?"
+      ]
+    },
+    {
+      "id": "qb-dsa-1",
+      "subject_id": "dsa",
+      "topic_id": "dsa-heaps",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "company": "Google / Amazon / Databricks",
+      "round": "DSA",
+      "title": "Find Median from Data Stream (Two-Heap Streaming Quantiles)",
+      "provenance": "LeetCode Official Problem #295",
+      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+      "answer": "Maintain a max-heap (`lo`, negated values in Python heapq) for the smaller half and a min-heap (`hi`) for the larger half, keeping len(lo) >= len(hi) and diff <= 1.",
+      "explanation": "Rebalancing after each push guarantees O(log n) insertion and O(1) median lookup.",
+      "code": "import heapq\nclass MedianFinder:\n    def __init__(self):\n        self.lo, self.hi = [], []\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.lo, -num)\n        heapq.heappush(self.hi, -heapq.heappop(self.lo))\n        if len(self.hi) > len(self.lo):\n            heapq.heappush(self.lo, -heapq.heappop(self.hi))\n    def findMedian(self) -> float:\n        if len(self.lo) > len(self.hi):\n            return float(-self.lo[0])\n        return (-self.lo[0] + self.hi[0]) / 2.0",
+      "complexity": "addNum: O(log N) | findMedian: O(1) | Space: O(N)",
+      "follow_ups": [
+        "How would you adapt this for streaming p95 latency at 1B events/day (t-digest/DDSketch)?"
+      ]
+    },
+    {
+      "id": "qb-dsa-2",
+      "subject_id": "dsa",
+      "topic_id": "dsa-bsearch",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "company": "OpenAI / Anthropic / Meta",
+      "round": "DSA",
+      "title": "Random Pick with Weight (Weighted Token Sampling)",
+      "provenance": "LeetCode Official Problem #528",
+      "url": "https://leetcode.com/problems/random-pick-with-weight/",
+      "answer": "Precompute cumulative prefix sums and use binary search (`bisect_left`) on a uniform random target in [1, total].",
+      "explanation": "Directly mirrors categorical / top-p sampling in autoregressive language models.",
+      "code": "import bisect, random\nclass Solution:\n    def __init__(self, w: list[int]):\n        self.pref = []\n        cur = 0\n        for x in w:\n            cur += x\n            self.pref.append(cur)\n    def pickIndex(self) -> int:\n        target = random.randint(1, self.pref[-1])\n        return bisect.bisect_left(self.pref, target)",
+      "complexity": "Init: O(N) | pickIndex: O(log N) | Space: O(N)",
+      "follow_ups": [
+        "Can you achieve O(1) sampling per query using the Alias Method?"
+      ]
+    },
+    {
+      "id": "qb-math-1",
+      "subject_id": "math",
+      "topic_id": "math-svd",
+      "type": "Conceptual",
+      "difficulty": "Medium",
+      "company": "Google / DeepMind / Applied Scientist",
+      "round": "Machine Learning",
+      "title": "Why Does PCA Use Eigenvalues of Covariance & How Does SVD Relate?",
+      "provenance": "GFG SVD & Linear Algebra Guide",
+      "url": "https://www.geeksforgeeks.org/machine-learning/singular-value-decomposition-svd/",
+      "answer": "Maximizing projected variance w^T Sigma w subject to ||w||=1 yields Sigma w = lambda w. For centered X = U S V^T, X^T X = V S^2 V^T, so right singular vectors V are the principal directions.",
+      "explanation": "Computing SVD directly on X avoids squaring the condition number in X^T X and is numerically more stable.",
+      "code": "# Centered X (n x d):\n# U, S, Vt = np.linalg.svd(X - X.mean(axis=0), full_matrices=False)\n# Z_k = (X - X.mean(axis=0)) @ Vt[:k].T",
+      "complexity": "Full SVD: O(min(n*d^2, n^2*d))",
+      "follow_ups": [
+        "Should you standardize features before PCA?",
+        "How does low-rank matrix factorization connect to LoRA?"
+      ]
+    },
+    {
+      "id": "qb-stats-1",
+      "subject_id": "stats",
+      "topic_id": "st-prob",
+      "type": "Numerical",
+      "difficulty": "Medium",
+      "company": "Quant / DS / Meta",
+      "round": "Probability and Statistics",
+      "title": "Bayes' Theorem False-Positive Paradox (1% Base Rate Test)",
+      "provenance": "GFG Bayes' Theorem Guide",
+      "url": "https://www.geeksforgeeks.org/engineering-mathematics/bayes-theorem/",
+      "answer": "If P(D)=0.01, Sensitivity P(+|D)=0.99, False Positive P(+|~D)=0.05, then P(D|+) = (0.01*0.99) / (0.01*0.99 + 0.99*0.05) = 0.0099 / 0.0594 \u2248 16.67%.",
+      "explanation": "Even a 99% sensitive test has low precision when the condition is rare because false positives come from 99% of the population.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "What happens after two independent positive tests?",
+        "How does this relate to fraud alert precision?"
+      ]
+    },
+    {
+      "id": "qb-stats-2",
+      "subject_id": "stats",
+      "topic_id": "st-ab",
+      "type": "Case Studies",
+      "difficulty": "Medium",
+      "company": "Uber / Airbnb / DoorDash / Netflix",
+      "round": "Case Studies",
+      "title": "Why You Must Not Stop an A/B Test Early When p < 0.05",
+      "provenance": "GFG A/B Testing Guide",
+      "url": "https://www.geeksforgeeks.org/data-science/a-b-testing-in-data-science/",
+      "answer": "Repeatedly peeking and stopping at the first p < 0.05 inflates the false-positive rate well above 5%. Fix sample size via power analysis or use sequential testing (alpha spending / mSPRT).",
+      "explanation": "Under the null hypothesis, p-values fluctuate randomly as N grows; optional stopping turns a 5% alpha into 20-30%+.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "What is Sample Ratio Mismatch (SRM) and how do you check it?",
+        "How do you test a feature with marketplace network effects?"
+      ]
+    },
+    {
+      "id": "qb-da-1",
+      "subject_id": "data_analysis",
+      "topic_id": "da-eda",
+      "type": "Numerical",
+      "difficulty": "Medium",
+      "company": "Product / Data Analyst",
+      "round": "Case Studies",
+      "title": "Simpson's Paradox in Conversion & Cohort Analysis",
+      "provenance": "Kaggle Learn / Analytics Guide",
+      "url": "https://www.kaggle.com/learn/data-cleaning",
+      "answer": "Variant B can beat Variant A inside every subgroup (mobile and desktop) yet look worse overall if Variant B received disproportionately more traffic from the lower-converting subgroup.",
+      "explanation": "Always check segment weights and randomization balance before trusting aggregated conversion rates.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "How does stratified randomization prevent traffic imbalance?"
+      ]
+    },
+    {
+      "id": "qb-ml-1",
+      "subject_id": "ml",
+      "topic_id": "ml-05",
+      "type": "Implementation",
+      "difficulty": "Medium",
+      "company": "ML Engineer / Data Scientist",
+      "round": "Machine Learning",
+      "title": "Implement Vectorized Logistic Regression Training Step in NumPy",
+      "provenance": "GFG Logistic Regression from Scratch",
+      "url": "https://www.geeksforgeeks.org/machine-learning/implementation-of-logistic-regression-from-scratch-using-python/",
+      "answer": "Compute logits z = X @ w + b, probs p = 1 / (1 + exp(-clip(z))), gradient dw = (1/n) * X.T @ (p - y) + (l2/n)*w, db = mean(p - y).",
+      "explanation": "Clipping z prevents overflow in exp; adding L2 shrinks weights without penalizing bias b.",
+      "code": "p = 1.0 / (1.0 + np.exp(-np.clip(X @ w + b, -500, 500)))\ndw = (X.T @ (p - y)) / len(y) + (l2 / len(y)) * w\ndb = np.mean(p - y)\nw -= lr * dw\nb -= lr * db",
+      "complexity": "Per epoch: O(N * D)",
+      "follow_ups": [
+        "Why can't we use MSE loss with sigmoid in Logistic Regression?",
+        "Why is Logistic Regression convex?"
+      ]
+    },
+    {
+      "id": "qb-ml-2",
+      "subject_id": "ml",
+      "topic_id": "ml-19",
+      "type": "Conceptual",
+      "difficulty": "Medium",
+      "company": "Stripe / Razorpay / Amazon",
+      "round": "Machine Learning",
+      "title": "ROC-AUC vs PR-AUC on 0.1% Positive Fraud Datasets",
+      "provenance": "GFG Precision & Recall Guide",
+      "url": "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/",
+      "answer": "ROC-AUC plots TPR vs FPR (= FP / (FP + TN)). Because TN is huge on rare positives, thousands of false positives barely move FPR, making ROC-AUC look misleadingly high. PR-AUC uses Precision = TP / (TP + FP), directly exposing false-positive cost.",
+      "explanation": "Use PR-AUC + Recall@Precision threshold when positive rate is very low and false alarms have operational cost.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "When is ROC-AUC invariant to class imbalance, and when is calibration required instead?"
+      ]
+    },
+    {
+      "id": "qb-ml-3",
+      "subject_id": "ml",
+      "topic_id": "ml-12",
+      "type": "Conceptual",
+      "difficulty": "Medium",
+      "company": "Kaggle / Tabular ML Rounds",
+      "round": "Machine Learning",
+      "title": "Random Forest vs XGBoost vs LightGBM vs CatBoost Trade-offs",
+      "provenance": "GFG XGBoost Guide",
+      "url": "https://www.geeksforgeeks.org/machine-learning/xgboost/",
+      "answer": "Random Forest builds deep parallel trees to reduce variance; GBDTs (XGBoost/LightGBM/CatBoost) fit shallow sequential trees on gradients/residuals to reduce bias. LightGBM uses leaf-wise histogram splitting for speed; CatBoost uses ordered boosting & oblivious trees for categorical-rich tabular data.",
+      "explanation": "Remember GBDTs cannot extrapolate outside the training target range for regression.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "Why does LightGBM risk overfitting on small datasets?",
+        "How do you prevent target leakage in CatBoost/target encoding?"
+      ]
+    },
+    {
+      "id": "qb-dl-1",
+      "subject_id": "dl",
+      "topic_id": "dl-pytorch",
+      "type": "Implementation",
+      "difficulty": "Medium",
+      "company": "AI Engineer / Deep Learning",
+      "round": "Deep Learning",
+      "title": "Standard PyTorch Training & Validation Loop Bugs to Avoid",
+      "provenance": "GFG PyTorch Training Guide",
+      "url": "https://www.geeksforgeeks.org/deep-learning/training-neural-networks-with-validation-using-pytorch/",
+      "answer": "Always call `optimizer.zero_grad()`, `loss.backward()`, `optimizer.step()` in train mode (`model.train()`), and switch to `model.eval()` + `with torch.no_grad():` during validation.",
+      "explanation": "Forgetting `zero_grad()` accumulates gradients; forgetting `model.eval()` leaves Dropout active and updates BatchNorm running stats on validation data.",
+      "code": "model.train()\nfor xb, yb in train_loader:\n    optimizer.zero_grad()\n    loss = criterion(model(xb), yb)\n    loss.backward()\n    optimizer.step()",
+      "complexity": "Depends on architecture & batch size",
+      "follow_ups": [
+        "When would you intentionally keep gradients accumulated across microbatches?"
+      ]
+    },
+    {
+      "id": "qb-ai-1",
+      "subject_id": "genai",
+      "topic_id": "ai-trans",
+      "type": "Implementation",
+      "difficulty": "Hard",
+      "company": "OpenAI / Anthropic / Google / GenAI Startups",
+      "round": "GenAI",
+      "title": "Scaled Dot-Product Self-Attention & Why Divide by sqrt(d_k)",
+      "provenance": "GFG Transformer Architecture Guide",
+      "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/",
+      "answer": "Attention(Q,K,V) = softmax((Q K^T) / sqrt(d_k) + mask) V. For unit-variance Q and K, Q*K^T has variance d_k; dividing by sqrt(d_k) restores unit variance so softmax does not saturate into tiny gradients.",
+      "explanation": "Causal decoding adds -inf mask above the diagonal before softmax so position t only attends to <= t.",
+      "code": "scores = (Q @ K.transpose(-2, -1)) / math.sqrt(Q.size(-1))\nif mask is not None:\n    scores = scores.masked_fill(mask == 0, float('-inf'))\nattn = torch.softmax(scores, dim=-1)\nout = attn @ V",
+      "complexity": "Time: O(T^2 * d) | Space: O(T^2) attention matrix",
+      "follow_ups": [
+        "How does FlashAttention reduce memory I/O from O(T^2) HBM?",
+        "Explain KV-Cache memory calculation for LLaMA-style models."
+      ]
+    },
+    {
+      "id": "qb-ai-2",
+      "subject_id": "genai",
+      "topic_id": "ai-rag",
+      "type": "System Design",
+      "difficulty": "Medium",
+      "company": "GenAI Engineer / Applied AI",
+      "round": "GenAI",
+      "title": "Diagnosing & Fixing Low-Recall / Hallucinating Production RAG",
+      "provenance": "GFG RAG Guide",
+      "url": "https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/",
+      "answer": "Separate retrieval failures (low Context Recall -> fix with semantic+BM25 hybrid search, better chunking/parent-doc expansion, query rewriting, metadata filters, cross-encoder reranking) from generation failures (low Faithfulness -> stricter grounding prompt, citation checks, abstention).",
+      "explanation": "Never tune prompts blindly before measuring retrieval recall@K on a golden eval set.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "How do you handle tables and figures inside PDFs?",
+        "How do you evaluate RAG without ground-truth labels at scale?"
+      ]
+    },
+    {
+      "id": "qb-ops-1",
+      "subject_id": "mlops",
+      "topic_id": "ops-mon",
+      "type": "System Design",
+      "difficulty": "Medium",
+      "company": "ML Platform / MLOps",
+      "round": "MLOps",
+      "title": "Detecting Data Drift, Concept Drift & Training-Serving Skew",
+      "provenance": "Evidently AI Production ML Guide",
+      "url": "https://www.evidentlyai.com/ml-in-production",
+      "answer": "Data drift shifts P(X) (detected via PSI/KS/Wasserstein on input features). Concept drift shifts P(Y|X) (detected via delayed ground-truth labels or proxy KPIs). Training-serving skew occurs when offline feature code differs from online inference code (solved via Feature Store or shared transform artifacts).",
+      "explanation": "Alerting on drift without checking downstream impact creates alert fatigue; pair feature drift with prediction distribution and shadow evals.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "When is PSI > 0.25 actionable vs benign seasonality?"
+      ]
+    },
+    {
+      "id": "qb-sys-1",
+      "subject_id": "ml_sys",
+      "topic_id": "sys-recsys",
+      "type": "System Design",
+      "difficulty": "Hard",
+      "company": "YouTube / Amazon / Netflix / Swiggy",
+      "round": "System Design",
+      "title": "Design a Large-Scale Two-Stage Video / Product Recommender",
+      "provenance": "Curated ML System Design Blueprint",
+      "url": "https://www.geeksforgeeks.org/machine-learning/ml-system-design/",
+      "answer": "Stage 1 Candidate Generation retrieves ~500 items from millions in <15ms using Two-Tower ANN + trending/co-visitation pools. Stage 2 Ranking scores 500 items with a rich GBDT/DLRM predicting multi-task objectives (click, watch time, purchase). Stage 3 Re-ranking applies business rules, freshness, and diversity (MMR).",
+      "explanation": "Address position bias, cold-start items, delayed feedback, and offline (NDCG) vs online (A/B + interleaving) metrics.",
+      "code": "",
+      "complexity": "Latency budget: <100ms end-to-end",
+      "follow_ups": [
+        "How do you prevent feedback loops / filter bubbles?",
+        "How do you serve user embeddings in real time?"
+      ]
+    },
+    {
+      "id": "qb-de-1",
+      "subject_id": "data_eng",
+      "topic_id": "de-spark",
+      "type": "Conceptual",
+      "difficulty": "Medium",
+      "company": "Data Engineer / Analytics Eng",
+      "round": "System Design",
+      "title": "Fixing Data Skew in a PySpark / Distributed Join",
+      "provenance": "Curated Data Engineering Guide",
+      "url": "https://www.w3schools.com/sql/",
+      "answer": "Use a Broadcast Hash Join when one side fits in executor memory; otherwise apply key salting (append random bucket 0..k-1 to hot keys on the large table and replicate the small table k times) or Spark AQE skew join handling.",
+      "explanation": "99% of tasks finish quickly while 1 task stalls on a skewed partition (e.g., null or celebrity ID).",
+      "code": "",
+      "complexity": "Reduces straggler partition bottleneck by factor k",
+      "follow_ups": [
+        "How do you design idempotent daily backfills in Airflow/dbt?"
+      ]
+    },
+    {
+      "id": "qb-res-1",
+      "subject_id": "research",
+      "topic_id": "res-causal",
+      "type": "Conceptual",
+      "difficulty": "Medium",
+      "company": "Applied Scientist / Research",
+      "round": "Research Discussion",
+      "title": "Difference-in-Differences & Propensity Score Matching When A/B Fails",
+      "provenance": "Curated Causal Inference Guide",
+      "url": "https://huggingface.co/papers",
+      "answer": "When randomization is impossible, Difference-in-Differences compares pre-to-post outcome changes between treated and control groups assuming parallel trends; Propensity Score Matching balances observed covariates P(T=1|X) to mimic randomization.",
+      "explanation": "Clearly state identifying assumptions (parallel trends, unconfoundedness/ignorability, positivity).",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "How do you test the parallel trends assumption visually and statistically?"
+      ]
+    },
+    {
+      "id": "qb-pa-1",
+      "subject_id": "product",
+      "topic_id": "pa-rca",
+      "type": "Case Studies",
+      "difficulty": "Medium",
+      "company": "Product Analyst / DS Product Sense",
+      "round": "Case Studies",
+      "title": "Diagnosing a Sudden 15% Drop in Daily Active Users (RCA)",
+      "provenance": "Curated Product Analytics Case",
+      "url": "https://www.geeksforgeeks.org/data-science/a-b-testing-in-data-science/",
+      "answer": "1) Verify telemetry/logging integrity & metric definition. 2) Check seasonality/holidays/competitor events. 3) Segment by platform (iOS/Android/Web), app version, geography, and new vs returning users. 4) Trace funnel steps (crash/login/core action) to isolate root cause and ship targeted fix.",
+      "explanation": "Never jump to a feature hypothesis before ruling out logging/data pipeline issues and app-release regressions.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "What guardrail metrics accompany a DAU growth initiative?"
+      ]
+    },
+    {
+      "id": "qb-proj-1",
+      "subject_id": "projects",
+      "topic_id": "pr-existing",
+      "type": "Project Defence",
+      "difficulty": "Medium",
+      "company": "All AI / DS / SDE Interviews",
+      "round": "Project Defence",
+      "title": "Defending AegisAML: Why Recursive SQL CTEs + Triggers Beat Naive Python",
+      "provenance": "Personal Project: AegisAML",
+      "url": "https://aegis-aml-fraud-engine.onrender.com",
+      "answer": "Delegating cycle traversal (`WITH RECURSIVE`) and balance/freeze invariants (`BEFORE/AFTER` triggers) to the RDBMS avoids loading full transaction graphs into Python memory and eliminates TOCTOU race conditions under 50+ concurrent threads.",
+      "explanation": "Pair this concrete engineering insight with measurable latency/correctness benchmarks from your stress lab.",
+      "code": "",
+      "complexity": "ACID serializable invariant checks",
+      "follow_ups": [
+        "How would you scale AegisAML beyond a single PostgreSQL node?",
+        "How would you add GNN/ML risk scoring on top?"
+      ]
+    },
+    {
+      "id": "qb-ip-1",
+      "subject_id": "interview_prep",
+      "topic_id": "ip-behav",
+      "type": "Interview",
+      "difficulty": "Medium",
+      "company": "All Target Roles",
+      "round": "Behavioral Interview",
+      "title": "Project Defence Pitch: TalentBridge AI Bias Audit & Human Override",
+      "provenance": "Personal Project: TalentBridge AI",
+      "url": "https://github.com/ratna1502",
+      "answer": "Use STAR: Situation (opaque ATS black boxes risk proxy bias), Task (design transparent, auditable screening), Action (separated Screening Agent from Independent Bias Auditor + verbatim evidence quotes + EU AI Act rationale logging), Result (equitable, human-led workflow with full audit trail).",
+      "explanation": "Tie technical architecture choices directly to measurable fairness, reliability, and user trust.",
+      "code": "",
+      "complexity": "N/A",
+      "follow_ups": [
+        "What would you change if rebuilding TalentBridge AI for 100k applicants/day?"
+      ]
+    }
+  ]
+}

@@ -297,6 +297,29 @@ class SyncTests(unittest.TestCase):
                 self.assertTrue(q.get(field))
             self.assertTrue(q["url"].startswith("https://"))
 
+    def test_curriculum_json_schema_and_650h_allocation(self) -> None:
+        curr_path = ROOT_DIR / "docs" / "data" / "curriculum.json"
+        self.assertTrue(curr_path.exists())
+        curr = json.loads(curr_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(curr.get("total_target_hours"), 650)
+        self.assertEqual(curr.get("weekly_target_hours"), 25)
+        self.assertEqual(curr.get("revision_intervals_days"), [1, 3, 7, 14, 30])
+
+        subjects = curr.get("subjects", [])
+        self.assertEqual(len(subjects), 16)
+        self.assertEqual(sum(s["target_hours"] for s in subjects), 650)
+
+        ml = next(s for s in subjects if s["id"] == "ml")
+        self.assertEqual(len(ml["topics"]), 30)
+
+        proj_names = {p["name"] for p in curr.get("projects", [])}
+        for required in ("TalentBridge AI", "LUNA", "IIT Ropar InstiMart", "AegisAML"):
+            self.assertIn(required, proj_names)
+        self.assertEqual(len(curr.get("projects", [])), 13)
+        self.assertEqual(len(curr.get("interview_roles", [])), 9)
+        self.assertEqual(len(curr.get("interview_rounds", [])), 14)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,14 @@
+import { loadState } from "./js/store.js";
+import { bindTimerTicker } from "./js/timer.js";
+import { renderOverviewView } from "./js/views_overview.js";
+import { renderSubjectView } from "./js/views_subjects.js";
+import { renderPlannerAndRemindersView } from "./js/views_planner.js";
+import { renderRevisionCentreView } from "./js/views_revision.js";
+import { renderQuestionBankView } from "./js/views_qbank.js";
+import { renderProjectsView } from "./js/views_projects.js";
+import { renderInterviewsView } from "./js/views_interviews.js";
+import { renderAnalyticsAndBackupView, renderNotesLibraryView } from "./js/views_notes_analytics.js";
+
 const PLATFORM_META = {
   leetcode: {
     name: "LeetCode",
@@ -44,6 +55,7 @@ const DAILY_TASKS = [
   { id: "cc-prac", label: "CodeChef practice problem", url: "https://www.codechef.com/practice" },
   { id: "sqlbolt", label: "SQLBolt interactive SQL lesson", url: "https://sqlbolt.com/" },
   { id: "w3schools", label: "W3Schools SQL / DSA exercise", url: "https://www.w3schools.com/sql/" },
+  { id: "kaggle-unstop", label: "Kaggle / Unstop hackathon check", url: "https://www.kaggle.com/competitions" },
 ];
 
 const CHECKLIST_STORAGE_KEY = "cp_hub_checklist_v1";
@@ -608,16 +620,201 @@ async function loadRoadmap() {
   }
 }
 
+let curriculumData = null;
+let commandState = null;
+let currentViewKey = "overview";
+let currentViewParams = {};
+let refreshTimerBanner = () => {};
+
+const NAV_GROUPS = [
+  {
+    title: "Command Centre",
+    items: [
+      { id: "overview", label: "1. Overview" },
+      { id: "cp-hub", label: "2. Daily CP & DSA Hub" },
+    ],
+  },
+  {
+    title: "Subjects (650h Plan)",
+    items: [
+      { id: "subject:python", label: "3. Python Programming" },
+      { id: "subject:sql", label: "4. SQL & Databases" },
+      { id: "subject:math", label: "5. Mathematics for Data Science" },
+      { id: "subject:stats", label: "6. Probability & Statistics" },
+      { id: "subject:data_analysis", label: "7. Data Analysis" },
+      { id: "subject:ml", label: "8. Machine Learning" },
+      { id: "subject:dl", label: "9. Deep Learning" },
+      { id: "subject:genai", label: "10. Generative AI & LLMs" },
+      { id: "subject:mlops", label: "11. Production ML & MLOps" },
+      { id: "subject:data_eng", label: "12. Data Engineering" },
+      { id: "subject:ml_sys", label: "13. ML System Design" },
+      { id: "subject:research", label: "14. Research & Applied Science" },
+      { id: "subject:product", label: "15. Product & Business Analytics" },
+      { id: "subject:dsa", label: "DSA Topic Tracker (65h)" },
+    ],
+  },
+  {
+    title: "Career, Notes & Systems",
+    items: [
+      { id: "interviews", label: "16. Technical Interview Prep" },
+      { id: "projects", label: "17. Projects & Portfolio" },
+      { id: "notes", label: "18. Notes & Knowledge Library" },
+      { id: "revision", label: "19. Revision Centre" },
+      { id: "planner", label: "20. Study Planner & Reminders" },
+      { id: "analytics", label: "21. Progress Analytics" },
+      { id: "qbank", label: "Unified Question Bank" },
+    ],
+  },
+];
+
+function closeMobileSidebar() {
+  document.getElementById("app-sidebar")?.classList.remove("open");
+  const bd = document.getElementById("sidebar-backdrop");
+  if (bd) bd.hidden = true;
+}
+
+function renderSidebarNav() {
+  const nav = document.getElementById("sidebar-nav");
+  if (!nav) return;
+  nav.innerHTML = "";
+  for (const grp of NAV_GROUPS) {
+    const heading = document.createElement("div");
+    heading.className = "sidebar-group-title";
+    heading.textContent = grp.title;
+    nav.appendChild(heading);
+
+    for (const item of grp.items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `nav-item${currentViewKey === item.id ? " active" : ""}`;
+      btn.textContent = item.label;
+      btn.addEventListener("click", () => {
+        navigateTo(item.id);
+        closeMobileSidebar();
+      });
+      nav.appendChild(btn);
+    }
+  }
+}
+
+function renderActiveCommandView() {
+  if (!curriculumData || !commandState) return;
+  const cpHubEl = document.getElementById("view-cp-hub");
+  const dynEl = document.getElementById("view-dynamic");
+
+  renderSidebarNav();
+  refreshTimerBanner();
+
+  if (currentViewKey === "cp-hub") {
+    cpHubEl.hidden = false;
+    dynEl.hidden = true;
+    return;
+  }
+
+  cpHubEl.hidden = true;
+  dynEl.hidden = false;
+
+  const sharedCtx = {
+    curriculum: curriculumData,
+    state: commandState,
+    submissions: allSubmissions,
+    roadmapQuestions: roadmapData?.questions || [],
+    onNavigate: navigateTo,
+    onStateChange: () => {
+      refreshTimerBanner();
+      renderActiveCommandView();
+    },
+  };
+
+  if (currentViewKey === "overview") {
+    renderOverviewView(dynEl, sharedCtx);
+  } else if (currentViewKey.startsWith("subject:")) {
+    renderSubjectView(dynEl, { ...sharedCtx, subjectId: currentViewKey.split(":")[1] });
+  } else if (currentViewKey === "planner") {
+    renderPlannerAndRemindersView(dynEl, sharedCtx);
+  } else if (currentViewKey === "revision") {
+    renderRevisionCentreView(dynEl, sharedCtx);
+  } else if (currentViewKey === "qbank") {
+    renderQuestionBankView(dynEl, { ...sharedCtx, initialFilter: currentViewParams });
+  } else if (currentViewKey === "projects") {
+    renderProjectsView(dynEl, sharedCtx);
+  } else if (currentViewKey === "interviews") {
+    renderInterviewsView(dynEl, sharedCtx);
+  } else if (currentViewKey === "notes") {
+    renderNotesLibraryView(dynEl, sharedCtx);
+  } else if (currentViewKey === "analytics") {
+    renderAnalyticsAndBackupView(dynEl, {
+      ...sharedCtx,
+      onStateReload: (reloaded) => {
+        commandState = reloaded;
+        refreshTimerBanner = bindTimerTicker(commandState, curriculumData, () => renderActiveCommandView());
+        renderActiveCommandView();
+      },
+    });
+  } else {
+    renderOverviewView(dynEl, sharedCtx);
+  }
+}
+
+function navigateTo(viewKey, params = {}) {
+  currentViewKey = viewKey || "overview";
+  currentViewParams = params || {};
+  if (window.location.hash !== `#${currentViewKey}`) {
+    window.history.replaceState(null, "", `#${currentViewKey}`);
+  }
+  renderActiveCommandView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function initCommandCentre() {
+  try {
+    const resp = await fetch("./data/curriculum.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    curriculumData = await resp.json();
+    commandState = loadState(curriculumData);
+    refreshTimerBanner = bindTimerTicker(commandState, curriculumData, () => renderActiveCommandView());
+
+    const hashView = window.location.hash.replace(/^#/, "").trim();
+    if (hashView) currentViewKey = hashView;
+    renderActiveCommandView();
+  } catch (err) {
+    document.getElementById("view-dynamic").innerHTML =
+      `<section class="card"><p class="muted">Could not load curriculum data: ${escapeHtml(err.message)}</p></section>`;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   renderChecklist();
-  loadSyncedData();
+  loadSyncedData().then(() => {
+    if (currentViewKey === "overview" || currentViewKey === "analytics") {
+      renderActiveCommandView();
+    }
+  });
   loadUpcomingContests();
-  loadRoadmap();
+  loadRoadmap().then(() => {
+    if (currentViewKey === "qbank") renderActiveCommandView();
+  });
+  initCommandCentre();
 
   document.getElementById("platform-filter").addEventListener("change", renderSubmissions);
   document.getElementById("search-input").addEventListener("input", renderSubmissions);
   document.getElementById("qbank-search").addEventListener("input", renderQuestionBank);
   document.getElementById("qbank-status-filter").addEventListener("change", renderQuestionBank);
   document.getElementById("live-refresh-btn").addEventListener("click", refreshLivePublicStats);
+  document.getElementById("quick-cp-hub-btn")?.addEventListener("click", () => navigateTo("cp-hub"));
+
+  document.getElementById("sidebar-toggle-btn")?.addEventListener("click", () => {
+    document.getElementById("app-sidebar")?.classList.toggle("open");
+    const bd = document.getElementById("sidebar-backdrop");
+    if (bd) bd.hidden = !document.getElementById("app-sidebar")?.classList.contains("open");
+  });
+  document.getElementById("sidebar-backdrop")?.addEventListener("click", closeMobileSidebar);
+  window.addEventListener("hashchange", () => {
+    const hv = window.location.hash.replace(/^#/, "").trim();
+    if (hv && hv !== currentViewKey) {
+      currentViewKey = hv;
+      renderActiveCommandView();
+    }
+  });
 });
