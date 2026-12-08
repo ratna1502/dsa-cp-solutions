@@ -128,3 +128,64 @@ test("Practice streak, daily streak questions, and practiced count work across s
   assert.equal(counts.solved, 1);
   assert.ok(counts.total >= 6);
 });
+
+const genaiEngine = await import("../docs/js/genai_engine.js");
+const genaiData = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "docs", "data", "genai_mastery.json"), "utf8")
+);
+
+test("GenAI Mastery tracks 22 modules, checkboxes, Needs Revision rule, and persistence", () => {
+  localStorage.clear();
+  const state = store.createInitialState(curriculum);
+  const gm = genaiEngine.ensureGenAIMasteryState(state, genaiData);
+
+  // Initial progress
+  let prog = genaiEngine.computeGenAIProgress(genaiData, gm);
+  assert.equal(prog.totalModules, 22);
+  assert.equal(prog.completedTopics, 0);
+  assert.equal(prog.overallPct, 0);
+
+  // Check first topic -> recalculates progress & sets lastCompletedTopic
+  genaiEngine.setGenAITopicCheckbox(gm, "gm-m01-t01", true);
+  prog = genaiEngine.computeGenAIProgress(genaiData, gm);
+  assert.equal(prog.completedTopics, 1);
+  assert.equal(prog.lastCompletedTopic.id, "gm-m01-t01");
+  assert.equal(prog.nextTopic.id, "gm-m01-t02");
+
+  // Needs Revision keeps topic incomplete even if previously checked
+  genaiEngine.setGenAITopicStatus(gm, "gm-m01-t01", "Needs Revision");
+  assert.equal(gm.topics["gm-m01-t01"].completed, false);
+  assert.equal(gm.topics["gm-m01-t01"].status, "Needs Revision");
+
+  // Unchecking resets completion cleanly
+  genaiEngine.setGenAITopicCheckbox(gm, "gm-m01-t02", true);
+  genaiEngine.setGenAITopicCheckbox(gm, "gm-m01-t02", false);
+  assert.equal(gm.topics["gm-m01-t02"].completed, false);
+
+  // Notes, bookmarks, resource links, and projects persist across reload without altering syllabus %
+  gm.topics["gm-m06-t06"].bookmarked = true;
+  gm.topics["gm-m06-t06"].notes.formulas = "Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V";
+  gm.topics["gm-m06-t06"].links.push({
+    id: "gl1",
+    title: "Attention Paper",
+    url: "https://arxiv.org/abs/1706.03762",
+    category: "Research Paper",
+  });
+  gm.projects["gp-01"].completed = true;
+  store.saveState(state);
+
+  const reloaded = store.loadState(curriculum);
+  const gm2 = genaiEngine.ensureGenAIMasteryState(reloaded, genaiData);
+  assert.equal(gm2.topics["gm-m06-t06"].bookmarked, true);
+  assert.match(gm2.topics["gm-m06-t06"].notes.formulas, /sqrt\(d_k\)/);
+  assert.equal(gm2.topics["gm-m06-t06"].links.length, 1);
+
+  const prog2 = genaiEngine.computeGenAIProgress(genaiData, gm2);
+  assert.equal(prog2.completedProjects, 1);
+  assert.equal(prog2.completedTopics, 0);
+
+  // Search and filter across all 22 modules
+  const bmMatches = genaiEngine.filterGenAITopics(genaiData, gm2, "dot-product", "Bookmarked");
+  assert.equal(bmMatches.length, 1);
+  assert.equal(bmMatches[0].topic.id, "gm-m06-t06");
+});

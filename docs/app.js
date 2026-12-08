@@ -1,8 +1,10 @@
 import { computePracticeStreak } from "./js/engine.js";
+import { ensureGenAIMasteryState } from "./js/genai_engine.js";
 import { loadState } from "./js/store.js";
 import { bindTimerTicker } from "./js/timer.js";
 import { renderOverviewView } from "./js/views_overview.js";
 import { renderSubjectView } from "./js/views_subjects.js";
+import { renderGenAIMasteryView } from "./js/views_genai.js";
 import { renderRevisionCentreView } from "./js/views_revision.js";
 import { renderQuestionBankView } from "./js/views_qbank.js";
 import { renderProjectsView } from "./js/views_projects.js";
@@ -621,6 +623,7 @@ async function loadRoadmap() {
 }
 
 let curriculumData = null;
+let genaiMasteryData = null;
 let commandState = null;
 let currentViewKey = "overview";
 let currentViewParams = {};
@@ -739,6 +742,8 @@ function renderActiveCommandView() {
 
   if (currentViewKey === "overview") {
     renderOverviewView(dynEl, sharedCtx);
+  } else if (currentViewKey === "subject:genai") {
+    renderGenAIMasteryView(dynEl, { ...sharedCtx, genaiData: genaiMasteryData });
   } else if (currentViewKey.startsWith("subject:")) {
     renderSubjectView(dynEl, { ...sharedCtx, subjectId: currentViewKey.split(":")[1], params: currentViewParams });
   } else if (currentViewKey === "revision") {
@@ -777,10 +782,17 @@ function navigateTo(viewKey, params = {}) {
 
 async function initCommandCentre() {
   try {
-    const resp = await fetch("./data/curriculum.json", { cache: "no-store" });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    curriculumData = await resp.json();
+    const [currResp, gmResp] = await Promise.all([
+      fetch("./data/curriculum.json", { cache: "no-store" }),
+      fetch("./data/genai_mastery.json", { cache: "no-store" }),
+    ]);
+    if (!currResp.ok) throw new Error(`HTTP ${currResp.status}`);
+    curriculumData = await currResp.json();
+    genaiMasteryData = gmResp.ok ? await gmResp.json() : null;
     commandState = loadState(curriculumData);
+    if (genaiMasteryData) {
+      ensureGenAIMasteryState(commandState, genaiMasteryData);
+    }
     refreshTimerBanner = bindTimerTicker(commandState, curriculumData, () => renderActiveCommandView());
 
     const hashView = window.location.hash.replace(/^#/, "").trim();

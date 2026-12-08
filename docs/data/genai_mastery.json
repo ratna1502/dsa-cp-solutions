@@ -1,0 +1,2173 @@
+{
+  "version": 1,
+  "title": "Generative AI Mastery Tracker",
+  "statuses": [
+    "Not Started",
+    "Learning",
+    "Practised",
+    "Completed",
+    "Needs Revision"
+  ],
+  "modules": [
+    {
+      "id": "gm-m01",
+      "number": 1,
+      "title": "Python Programming for AI",
+      "description": "Core Python fluency, scientific arrays, DataFrames, APIs, async execution, and clean engineering for AI systems.",
+      "topics": [
+        {
+          "id": "gm-m01-t01",
+          "title": "Python syntax, variables, control flow & functions",
+          "description": "Clean functions, scoping, default arguments, and type annotations.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t02",
+          "title": "Core data structures: lists, tuples, dicts, sets",
+          "description": "Hash-table O(1) lookups, mutability, and comprehensions.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t03",
+          "title": "Object-Oriented Programming & dataclasses",
+          "description": "Classes, dunder methods, inheritance vs composition, @dataclass.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t04",
+          "title": "Iterators, generators, decorators & context managers",
+          "description": "Lazy memory-safe streaming with yield and deterministic cleanup.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t05",
+          "title": "Virtual environments, dependency management & packaging",
+          "description": "venv, pip/uv, requirements/pyproject.toml, and reproducible installs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t06",
+          "title": "NumPy arrays, shapes, broadcasting & vectorized math",
+          "description": "Fast tensor manipulation, dot products, norms, and numerical stability.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t07",
+          "title": "Pandas DataFrames, cleaning, groupby & merging",
+          "description": "Tabular dataset loading, filtering, aggregations, and JSONL handling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t08",
+          "title": "Data visualization with Matplotlib & Seaborn",
+          "description": "Plotting training curves, distributions, and error diagnostics.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t09",
+          "title": "Working with JSON, REST APIs, httpx & FastAPI",
+          "description": "Calling model APIs, validating schemas with Pydantic, building endpoints.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t10",
+          "title": "Asyncio, concurrency, retries & rate limiting",
+          "description": "Concurrent I/O calls with asyncio.gather, Semaphores, and backoff.",
+          "resources": []
+        },
+        {
+          "id": "gm-m01-t11",
+          "title": "Logging, debugging & automated testing with pytest",
+          "description": "Structured logging, mocking external LLM calls, and unit tests.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Fluent Python (2nd Ed.) \u2014 Luciano Ramalho",
+          "note": "Deep Python data model, iterators, and async"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Python Official Docs",
+          "url": "https://docs.python.org/3/"
+        },
+        {
+          "label": "W3Schools Python",
+          "url": "https://www.w3schools.com/python/"
+        },
+        {
+          "label": "NumPy Quickstart",
+          "url": "https://numpy.org/doc/stable/user/quickstart.html"
+        }
+      ]
+    },
+    {
+      "id": "gm-m02",
+      "number": 2,
+      "title": "Mathematics for GenAI",
+      "description": "Linear algebra, multivariable calculus, optimization, probability, and information theory underlying neural networks and LLMs.",
+      "topics": [
+        {
+          "id": "gm-m02-t01",
+          "title": "Vectors, vector spaces, norms (L1, L2) & dot products",
+          "description": "Geometric alignment and length scaling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t02",
+          "title": "Cosine similarity vs Euclidean distance vs dot product",
+          "description": "Why embedding retrieval relies on normalized inner products.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t03",
+          "title": "Matrices, matrix multiplication, transpose & rank",
+          "description": "Linear projections Wx + b and dimensional transformations.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t04",
+          "title": "Eigenvalues, eigenvectors & Singular Value Decomposition (SVD)",
+          "description": "Low-rank approximations and intuition behind LoRA.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t05",
+          "title": "Partial derivatives, gradients & directional derivatives",
+          "description": "Multivariable rate of change in parameter space.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t06",
+          "title": "Chain rule, Jacobians & backpropagation calculus",
+          "description": "Propagating gradients backward through composed layers.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t07",
+          "title": "Convexity, saddle points & gradient descent optimization",
+          "description": "SGD, Momentum, RMSprop, Adam, and AdamW weight decay.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t08",
+          "title": "Probability axioms, conditional probability & Bayes' theorem",
+          "description": "Updating beliefs and modeling generative posteriors.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t09",
+          "title": "Random variables, expectation, variance & key distributions",
+          "description": "Bernoulli, Categorical, Gaussian, and Uniform sampling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m02-t10",
+          "title": "Information theory: Entropy, Cross-Entropy & KL Divergence",
+          "description": "Why next-token prediction minimizes cross-entropy and RLHF uses KL penalties.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Mathematics for Machine Learning \u2014 Deisenroth, Faisal & Ong",
+          "note": "Free PDF/book covering linear algebra, calculus, and probability"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Mathematics for ML (Free Book)",
+          "url": "https://mml-book.github.io/"
+        },
+        {
+          "label": "GFG Linear Algebra",
+          "url": "https://www.geeksforgeeks.org/engineering-mathematics/linear-algebra/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m03",
+      "number": 3,
+      "title": "Artificial Intelligence, Machine Learning and Deep Learning",
+      "description": "Foundational ML paradigms, neural networks, activations, regularization, PyTorch mechanics, CNNs, and sequence models.",
+      "topics": [
+        {
+          "id": "gm-m03-t01",
+          "title": "AI vs ML vs Deep Learning vs Generative AI",
+          "description": "Discriminative P(y|x) vs generative P(x) / P(x,y) models.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t02",
+          "title": "Supervised, unsupervised & reinforcement learning",
+          "description": "Core problem formulations and feedback signals.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t03",
+          "title": "Train/validation/test splits, overfitting & bias-variance",
+          "description": "Generalization diagnostics and regularization.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t04",
+          "title": "Perceptrons, MLPs & universal approximation",
+          "description": "Linear layers stacked with non-linear activations.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t05",
+          "title": "Activation functions: ReLU, GELU, SiLU/Swish, Softmax",
+          "description": "Gradient behavior and modern Transformer activations.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t06",
+          "title": "Loss functions: MSE, Binary & Categorical Cross-Entropy",
+          "description": "Connecting likelihood objectives to neural training.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t07",
+          "title": "Backpropagation & vanishing/exploding gradients",
+          "description": "Gradient clipping, residual highways, and Xavier/He init.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t08",
+          "title": "Normalization: BatchNorm vs LayerNorm vs RMSNorm",
+          "description": "Stabilizing activations across deep networks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t09",
+          "title": "Dropout, weight decay & learning rate schedulers",
+          "description": "Warmup + cosine decay and generalization.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t10",
+          "title": "PyTorch tensors, GPU/CPU devices & autograd",
+          "description": "Dynamic computation graphs and backward().",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t11",
+          "title": "PyTorch nn.Module, Dataset, DataLoader & training loop",
+          "description": "zero_grad(), train()/eval(), torch.no_grad(), mixed precision.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t12",
+          "title": "Convolutional Neural Networks (CNNs) & vision backbones",
+          "description": "Spatial filters, ResNets, and patchification prep for ViTs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m03-t13",
+          "title": "RNNs, LSTMs, GRUs & Seq2Seq encoder-decoder",
+          "description": "Recurrent bottlenecks that motivated self-attention.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Deep Learning \u2014 Goodfellow, Bengio & Courville",
+          "note": "Foundational theory"
+        },
+        {
+          "title": "Dive into Deep Learning (d2l.ai)",
+          "note": "Interactive PyTorch implementations"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Dive into Deep Learning",
+          "url": "https://d2l.ai/"
+        },
+        {
+          "label": "PyTorch Tutorials",
+          "url": "https://pytorch.org/tutorials/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m04",
+      "number": 4,
+      "title": "Natural Language Processing",
+      "description": "Text processing, classical sparse representations, dense word embeddings, language modeling, and encoder models.",
+      "topics": [
+        {
+          "id": "gm-m04-t01",
+          "title": "Text normalization, regex, stemming & lemmatization",
+          "description": "Cleaning raw text corpora reliably.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t02",
+          "title": "Bag-of-Words (BoW) & TF-IDF representations",
+          "description": "Sparse lexical weighting and n-gram features.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t03",
+          "title": "BM25 lexical ranking algorithm",
+          "description": "Saturation and document-length normalization for search.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t04",
+          "title": "Word embeddings: Word2Vec (CBOW & Skip-Gram), GloVe, FastText",
+          "description": "Static dense semantics and subword handling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t05",
+          "title": "Statistical n-gram language models & smoothing",
+          "description": "Chain rule factorization P(w_1..w_T) and sparsity limits.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t06",
+          "title": "Perplexity as an intrinsic language model metric",
+          "description": "Exponential of cross-entropy loss.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t07",
+          "title": "NLP evaluation metrics: BLEU, ROUGE, METEOR & BERTScore",
+          "description": "Lexical overlap vs semantic similarity.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t08",
+          "title": "Core NLP tasks: Classification, NER, POS, QA, Summarization",
+          "description": "Framing sequence and token-level tasks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m04-t09",
+          "title": "Contextual embeddings & BERT / RoBERTa encoders",
+          "description": "Bidirectional masked language modeling and fine-tuning.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Speech and Language Processing \u2014 Jurafsky & Martin",
+          "note": "Gold-standard NLP & LLM textbook (free draft online)"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Jurafsky & Martin (Free Draft)",
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": "Hugging Face NLP Course",
+          "url": "https://huggingface.co/learn/nlp-course"
+        }
+      ]
+    },
+    {
+      "id": "gm-m05",
+      "number": 5,
+      "title": "Large Language Model Fundamentals",
+      "description": "Core mechanics of how LLMs represent text, train on massive corpora, decode probabilities, and behave during inference.",
+      "topics": [
+        {
+          "id": "gm-m05-t01",
+          "title": "What is a Large Language Model?",
+          "description": "Scale, emergent capabilities, and general-purpose sequence modeling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t02",
+          "title": "How LLMs learn language",
+          "description": "Statistical structure, syntax, semantics, and world knowledge from prediction.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t03",
+          "title": "Language modelling",
+          "description": "Estimating P(x_1, ..., x_T) via autoregressive factorization.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t04",
+          "title": "Next-token prediction",
+          "description": "Causal prediction of token t+1 given prefix 1..t.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t05",
+          "title": "Tokens and token IDs",
+          "description": "Subword units mapped to integer vocabulary indices.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t06",
+          "title": "Vocabulary and tokenization (BPE, WordPiece, SentencePiece, tiktoken)",
+          "description": "Byte-pair merges, byte-fallback, and multilingual efficiency.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t07",
+          "title": "Parameters and model size",
+          "description": "Weights, embedding tables, dense vs sparse parameter counts, VRAM footprint.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t08",
+          "title": "Context window",
+          "description": "Maximum input + output token capacity and effective attention span.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t09",
+          "title": "Pretraining",
+          "description": "Self-supervised training on trillions of web, code, and book tokens.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t10",
+          "title": "Training objectives (Causal LM vs Masked LM vs Prefix LM)",
+          "description": "Comparing GPT, BERT, and T5 objectives.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t11",
+          "title": "Logits and probability distributions",
+          "description": "Unnormalized vocabulary scores over |V| tokens.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t12",
+          "title": "Softmax",
+          "description": "Converting logits into valid probabilities summing to 1.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t13",
+          "title": "Temperature",
+          "description": "Sharpening (<1) vs flattening (>1) next-token probabilities.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t14",
+          "title": "Top-k sampling",
+          "description": "Truncating sampling pool to the k highest-probability tokens.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t15",
+          "title": "Top-p (nucleus) sampling",
+          "description": "Dynamic cutoff keeping smallest token set summing to >= p.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t16",
+          "title": "Greedy decoding",
+          "description": "Always picking argmax token \u2014 deterministic but repetitive.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t17",
+          "title": "Beam search",
+          "description": "Tracking top-B hypotheses for translation/constrained generation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t18",
+          "title": "Autoregressive generation",
+          "description": "Appending each generated token back into the input sequence.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t19",
+          "title": "Hallucinations",
+          "description": "Fluent but ungrounded fabrications caused by probabilistic completion.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t20",
+          "title": "Model limitations",
+          "description": "Knowledge cutoffs, reasoning gaps, sycophancy, and arithmetic/counting flaws.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t21",
+          "title": "Inference (Prefill vs Decode phases)",
+          "description": "Compute-bound prompt processing vs memory-bandwidth-bound token generation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m05-t22",
+          "title": "Latency and throughput (TTFT, TPOT, tokens/sec)",
+          "description": "Measuring real-time user experience vs batch capacity.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Build a Large Language Model (From Scratch) \u2014 Sebastian Raschka",
+          "note": "Crystal-clear walkthrough of tokens, embeddings, and generation"
+        }
+      ],
+      "resources": [
+        {
+          "label": "OpenAI Tokenizer",
+          "url": "https://platform.openai.com/tokenizer"
+        },
+        {
+          "label": "Andrej Karpathy Intro to LLMs",
+          "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+        }
+      ]
+    },
+    {
+      "id": "gm-m06",
+      "number": 6,
+      "title": "Transformer Architecture",
+      "description": "Complete internals of attention, positional encodings, Transformer blocks, encoder/decoder variants, and inference optimizations.",
+      "topics": [
+        {
+          "id": "gm-m06-t01",
+          "title": "Why Transformers replaced RNNs/LSTMs",
+          "description": "Parallelizable training and O(1) path length between any two tokens.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t02",
+          "title": "Token embedding & unembedding (LM head) layers",
+          "description": "Mapping token IDs to d_model vectors and back to logits.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t03",
+          "title": "Positional encodings: Sinusoidal & Learned",
+          "description": "Injecting order into permutation-invariant attention.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t04",
+          "title": "Modern positional encodings: RoPE (Rotary) & ALiBi",
+          "description": "Relative position rotation and length extrapolation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t05",
+          "title": "Self-Attention intuition & Query, Key, Value (Q, K, V) projections",
+          "description": "Content-based dynamic routing across sequence positions.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t06",
+          "title": "Scaled Dot-Product Attention & why divide by sqrt(d_k)",
+          "description": "Preventing softmax saturation as head dimension grows.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t07",
+          "title": "Causal attention mask (upper-triangular -inf)",
+          "description": "Preventing future token leakage during autoregressive training.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t08",
+          "title": "Multi-Head Attention (MHA)",
+          "description": "Attending simultaneously to syntactic, semantic, and long-range subspaces.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t09",
+          "title": "Cross-Attention in Encoder-Decoder models",
+          "description": "Conditioning decoder queries on encoder keys/values.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t10",
+          "title": "Residual connections & Pre-LN vs Post-LN",
+          "description": "Why modern LLMs use Pre-LayerNorm / Pre-RMSNorm.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t11",
+          "title": "Feed-Forward Networks (FFN) & SwiGLU / GeGLU",
+          "description": "Per-token knowledge storage and gated MLPs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t12",
+          "title": "Encoder-only vs Decoder-only vs Encoder-Decoder architectures",
+          "description": "BERT vs GPT/Llama vs T5 tradeoffs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t13",
+          "title": "KV-Cache mechanics & memory footprint",
+          "description": "Caching past K/V tensors to avoid O(T^2) recomputation per token.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t14",
+          "title": "Multi-Query Attention (MQA) & Grouped-Query Attention (GQA)",
+          "description": "Sharing K/V heads to slash KV-cache VRAM.",
+          "resources": []
+        },
+        {
+          "id": "gm-m06-t15",
+          "title": "FlashAttention (IO-aware tiling & online softmax)",
+          "description": "Exact attention without materializing O(T^2) HBM matrices.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Attention Is All You Need \u2014 Vaswani et al. (2017)",
+          "note": "Original Transformer paper"
+        }
+      ],
+      "resources": [
+        {
+          "label": "The Illustrated Transformer \u2014 Jay Alammar",
+          "url": "https://jalammar.github.io/illustrated-transformer/"
+        },
+        {
+          "label": "GFG Transformers",
+          "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m07",
+      "number": 7,
+      "title": "Build an LLM from Scratch",
+      "description": "Hands-on end-to-end engineering of a GPT-style decoder-only Transformer in PyTorch from tokenizer to text generation.",
+      "topics": [
+        {
+          "id": "gm-m07-t01",
+          "title": "Preparing & cleaning a text pretraining corpus",
+          "description": "Corpus inspection, deduplication, and train/val split.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t02",
+          "title": "Training or loading a BPE tokenizer",
+          "description": "Encoding text corpora into uint16/int64 token streams.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t03",
+          "title": "Building a sliding-window next-token Dataset & DataLoader",
+          "description": "Shifted input x = seq[:-1], target y = seq[1:].",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t04",
+          "title": "Implementing Token + Positional Embedding layers",
+          "description": "Checking tensor shapes (B, T, C).",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t05",
+          "title": "Coding Causal Self-Attention from scratch in PyTorch",
+          "description": "QKV projection, head split, causal mask, attention dropout.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t06",
+          "title": "Coding Multi-Head Attention & SwiGLU / GELU FFN block",
+          "description": "Full Transformer block with Pre-Norm and residuals.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t07",
+          "title": "Assembling the full GPT model & weight tying",
+          "description": "Sharing token embedding and output projection weights.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t08",
+          "title": "Cross-entropy loss, gradient accumulation & bf16 mixed precision",
+          "description": "Simulating larger batch sizes cleanly on consumer GPUs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t09",
+          "title": "Cosine learning rate schedule with linear warmup & AdamW",
+          "description": "Stabilizing early steps and smooth convergence.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t10",
+          "title": "Training loop, validation loss tracking & checkpointing",
+          "description": "Saving model + optimizer state and plotting loss curves.",
+          "resources": []
+        },
+        {
+          "id": "gm-m07-t11",
+          "title": "Implementing temperature, top-k & top-p text generation",
+          "description": "Autoregressive decode loop with optional KV-cache.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "Build a Large Language Model (From Scratch) \u2014 Sebastian Raschka",
+          "note": "Step-by-step PyTorch implementation"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Andrej Karpathy nanoGPT",
+          "url": "https://github.com/karpathy/nanoGPT"
+        },
+        {
+          "label": "Let's Build GPT from Scratch",
+          "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+        }
+      ]
+    },
+    {
+      "id": "gm-m08",
+      "number": 8,
+      "title": "LLM APIs and Model Ecosystems",
+      "description": "Navigating proprietary APIs, open-weight model families, structured outputs, tool calling, and local inference servers.",
+      "topics": [
+        {
+          "id": "gm-m08-t01",
+          "title": "Proprietary API landscape (OpenAI, Anthropic, Google Gemini)",
+          "description": "Capabilities, context lengths, and model tiers.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t02",
+          "title": "Message roles: system, developer, user, assistant, tool",
+          "description": "Multi-turn conversation state formatting.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t03",
+          "title": "Streaming responses with Server-Sent Events (SSE)",
+          "description": "Reducing perceived latency in chat UIs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t04",
+          "title": "Structured Outputs (JSON Mode, JSON Schema, Pydantic)",
+          "description": "Guaranteeing valid typed payloads from LLMs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t05",
+          "title": "Function / Tool Calling APIs",
+          "description": "Defining schemas, parsing tool_calls, and returning tool results.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t06",
+          "title": "Open-weights ecosystem (Llama, Qwen, Mistral, Gemma, DeepSeek)",
+          "description": "Licenses, benchmarks, and model cards.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t07",
+          "title": "Hugging Face Hub, Transformers & Safetensors",
+          "description": "AutoTokenizer, AutoModelForCausalLM, device_map='auto'.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t08",
+          "title": "Local & self-hosted inference (Ollama, llama.cpp, vLLM, TGI)",
+          "description": "Running quantized vs full-precision models locally or on GPUs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m08-t09",
+          "title": "Token pricing, rate limits, quotas & fallback routing",
+          "description": "Estimating API spend and handling 429/5xx gracefully.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Hugging Face Hub",
+          "url": "https://huggingface.co/"
+        },
+        {
+          "label": "OpenAI API Docs",
+          "url": "https://platform.openai.com/docs/"
+        },
+        {
+          "label": "Gemini API Docs",
+          "url": "https://ai.google.dev/gemini-api/docs"
+        }
+      ]
+    },
+    {
+      "id": "gm-m09",
+      "number": 9,
+      "title": "Prompt Engineering and Context Engineering",
+      "description": "Designing reliable prompts, reasoning patterns, structured delimiters, and systematic context window management.",
+      "topics": [
+        {
+          "id": "gm-m09-t01",
+          "title": "Anatomy of an effective prompt (Role, Task, Context, Constraints, Format)",
+          "description": "Removing ambiguity from instructions.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t02",
+          "title": "Zero-shot vs One-shot vs Few-shot prompting",
+          "description": "Teaching formatting and edge-case conventions via examples.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t03",
+          "title": "Chain-of-Thought (CoT) & Zero-Shot CoT reasoning",
+          "description": "Allocating intermediate tokens for multi-step problems.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t04",
+          "title": "Self-Consistency & Tree-of-Thoughts (ToT)",
+          "description": "Sampling multiple reasoning paths and aggregating.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t05",
+          "title": "ReAct prompting (Thought -> Action -> Observation)",
+          "description": "Interleaving reasoning with external tool/search calls.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t06",
+          "title": "Delimiters, XML tags & Markdown structure",
+          "description": "Separating instructions cleanly from untrusted user/document text.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t07",
+          "title": "Prompt chaining & task decomposition",
+          "description": "Splitting complex workflows into testable stages.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t08",
+          "title": "Context engineering & context window budgeting",
+          "description": "Managing system instructions, memory, tools, and retrieved chunks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t09",
+          "title": "Lost-in-the-middle phenomenon & ordering effects",
+          "description": "Placing critical instructions and top evidence at edges.",
+          "resources": []
+        },
+        {
+          "id": "gm-m09-t10",
+          "title": "Dynamic few-shot example retrieval & prompt versioning",
+          "description": "Selecting examples semantically per query and testing prompt diffs.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Prompt Engineering Guide (DAIR.AI)",
+          "url": "https://www.promptingguide.ai/"
+        },
+        {
+          "label": "Anthropic Prompt Engineering",
+          "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+        }
+      ]
+    },
+    {
+      "id": "gm-m10",
+      "number": 10,
+      "title": "Embeddings and Vector Databases",
+      "description": "Dense semantic representations, ANN indexing algorithms (HNSW, IVF), vector databases, and hybrid search.",
+      "topics": [
+        {
+          "id": "gm-m10-t01",
+          "title": "Dense embeddings vs sparse (TF-IDF / BM25 / SPLADE)",
+          "description": "Semantic generalization vs exact keyword/ID matching.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t02",
+          "title": "Choosing embedding models & reading MTEB leaderboards",
+          "description": "Domain fit, context length, multilingual support, latency.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t03",
+          "title": "Matryoshka Representation Learning (MRL)",
+          "description": "Truncating embedding dimensions with minimal quality loss.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t04",
+          "title": "Bi-Encoders vs Cross-Encoders",
+          "description": "Fast vector indexing vs accurate pair-wise reranking.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t05",
+          "title": "Exact kNN vs Approximate Nearest Neighbors (ANN)",
+          "description": "Recall vs latency vs memory tradeoffs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t06",
+          "title": "ANN index internals: IVF, HNSW & Product Quantization (PQ)",
+          "description": "Hierarchical navigable graphs and vector compression.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t07",
+          "title": "Vector databases: FAISS, Chroma, Qdrant, pgvector, Pinecone",
+          "description": "Embedded libraries vs managed/distributed vector engines.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t08",
+          "title": "Metadata filtering: pre-filtering vs post-filtering",
+          "description": "Avoiding empty results when combining ACL/date filters with ANN.",
+          "resources": []
+        },
+        {
+          "id": "gm-m10-t09",
+          "title": "Index persistence, incremental upserts & deletions",
+          "description": "Keeping embeddings synced with mutable source documents.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "MTEB Leaderboard",
+          "url": "https://huggingface.co/spaces/mteb/leaderboard"
+        },
+        {
+          "label": "FAISS Wiki",
+          "url": "https://github.com/facebookresearch/faiss/wiki"
+        },
+        {
+          "label": "GFG Vector Databases",
+          "url": "https://www.geeksforgeeks.org/dbms/what-is-a-vector-database/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m11",
+      "number": 11,
+      "title": "Retrieval-Augmented Generation (RAG)",
+      "description": "End-to-end RAG pipelines from messy document ingestion and chunking to hybrid search, reranking, and citation grounding.",
+      "topics": [
+        {
+          "id": "gm-m11-t01",
+          "title": "Why RAG? Grounding, freshness, citations & data privacy",
+          "description": "RAG vs long-context prompting vs fine-tuning.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t02",
+          "title": "Document parsing: PDFs, tables, Markdown, HTML & OCR",
+          "description": "Preserving layout, headers, and tabular structure.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t03",
+          "title": "Chunking strategies: fixed-size, recursive, semantic, Markdown",
+          "description": "Balancing self-contained meaning with retrieval precision.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t04",
+          "title": "Parent-child / small-to-big & contextual retrieval",
+          "description": "Retrieving small precise chunks while passing rich parent context.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t05",
+          "title": "Hybrid retrieval: BM25 + dense vectors + Reciprocal Rank Fusion",
+          "description": "Capturing both exact terms/SKUs and semantic intent.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t06",
+          "title": "Query transformation: rewriting, multi-query, HyDE, step-back",
+          "description": "Bridging lexical gaps between user queries and documents.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t07",
+          "title": "Reranking retrieved candidates with Cross-Encoders",
+          "description": "Boosting top-5 precision from top-50 recall.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t08",
+          "title": "Context formatting, inline citations & abstention",
+          "description": "Prompting models to cite chunk IDs and say 'Not found' when unsupported.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t09",
+          "title": "Agentic RAG & iterative retrieval",
+          "description": "Deciding when to search again, decompose, or query structured SQL.",
+          "resources": []
+        },
+        {
+          "id": "gm-m11-t10",
+          "title": "GraphRAG & Multimodal RAG overview",
+          "description": "Entity-relationship graphs and retrieving images/charts from PDFs.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "GFG RAG Guide",
+          "url": "https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/"
+        },
+        {
+          "label": "Anthropic Contextual Retrieval",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    },
+    {
+      "id": "gm-m12",
+      "number": 12,
+      "title": "Frameworks for LLM Application Development",
+      "description": "Knowing when to use clean native SDKs vs orchestration frameworks (LangChain, LangGraph, LlamaIndex, PydanticAI).",
+      "topics": [
+        {
+          "id": "gm-m12-t01",
+          "title": "Raw SDKs vs orchestration frameworks: trade-offs & abstractions",
+          "description": "Avoiding unnecessary wrapper bloat when simple loops suffice.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t02",
+          "title": "LangChain fundamentals (LCEL, Runnables, loaders, splitters)",
+          "description": "Composing prompt -> model -> parser chains.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t03",
+          "title": "LangGraph: stateful graphs, nodes, edges & cycles",
+          "description": "Checkpointing, persistence, and human-in-the-loop interrupts.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t04",
+          "title": "LlamaIndex: document connectors, indices & workflows",
+          "description": "Structured ingestion and query-engine patterns.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t05",
+          "title": "Instructor & PydanticAI for reliable structured extraction",
+          "description": "Typed retries and validation error feedback.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t06",
+          "title": "Observability & tracing (Langfuse, LangSmith, Arize Phoenix)",
+          "description": "Inspecting latency, token cost, retrieved chunks, and failures.",
+          "resources": []
+        },
+        {
+          "id": "gm-m12-t07",
+          "title": "Building responsive streaming backends & UIs",
+          "description": "FastAPI SSE / WebSockets with partial token rendering.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "LangGraph Docs",
+          "url": "https://langchain-ai.github.io/langgraph/"
+        },
+        {
+          "label": "LlamaIndex Docs",
+          "url": "https://docs.llamaindex.ai/"
+        },
+        {
+          "label": "PydanticAI Docs",
+          "url": "https://ai.pydantic.dev/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m13",
+      "number": 13,
+      "title": "Fine-Tuning and Customising LLMs",
+      "description": "Parameter-efficient fine-tuning (LoRA/QLoRA), instruction tuning, preference alignment (DPO/RLHF), and model merging.",
+      "topics": [
+        {
+          "id": "gm-m13-t01",
+          "title": "When to fine-tune vs prompt engineering vs RAG",
+          "description": "Decision criteria: format/style/latency vs dynamic knowledge.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t02",
+          "title": "Curating, cleaning & formatting SFT instruction datasets",
+          "description": "ShareGPT/Alpaca/chat templates and leakage/quality checks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t03",
+          "title": "Full fine-tuning vs Parameter-Efficient Fine-Tuning (PEFT)",
+          "description": "Memory costs of gradients and Adam states.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t04",
+          "title": "LoRA internals: low-rank adapters W + (alpha/r) B A",
+          "description": "Choosing rank r, alpha, dropout, and target linear projections.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t05",
+          "title": "QLoRA: 4-bit NormalFloat (NF4), double quantization & paged AdamW",
+          "description": "Fine-tuning 7B\u201370B models on single GPUs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t06",
+          "title": "Supervised Fine-Tuning (SFT) with Hugging Face TRL",
+          "description": "Loss masking on prompt tokens (train on completions only).",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t07",
+          "title": "RLHF (Reward Model + PPO) vs Direct Preference Optimization (DPO)",
+          "description": "Aligning style, helpfulness, and safety from chosen/rejected pairs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t08",
+          "title": "GRPO & verifiable-reward RL for reasoning",
+          "description": "Reinforcement learning on math/code correctness signals.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t09",
+          "title": "Synthetic data generation & distillation from frontier models",
+          "description": "Teacher-student pipelines and filtering bad synthetic traces.",
+          "resources": []
+        },
+        {
+          "id": "gm-m13-t10",
+          "title": "Catastrophic forgetting, adapter merging & checkpoint evals",
+          "description": "Evaluating domain gain vs general capability retention.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "LLM Engineer's Handbook \u2014 Paul Iusztin & Maxime Labonne",
+          "note": "Practical SFT, DPO, and production LLM pipelines"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Hugging Face PEFT Docs",
+          "url": "https://huggingface.co/docs/peft"
+        },
+        {
+          "label": "Hugging Face TRL Docs",
+          "url": "https://huggingface.co/docs/trl"
+        },
+        {
+          "label": "GFG LoRA Guide",
+          "url": "https://www.geeksforgeeks.org/deep-learning/low-rank-adaptation-lora-in-deep-learning/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m14",
+      "number": 14,
+      "title": "AI Agents and Agentic AI",
+      "description": "Building autonomous and semi-autonomous tool-using agents with memory, multi-agent coordination, sandboxing, and evals.",
+      "topics": [
+        {
+          "id": "gm-m14-t01",
+          "title": "Workflows vs autonomous AI agents",
+          "description": "Predictable DAGs vs dynamic LLM-controlled loops.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t02",
+          "title": "Tool use, JSON schemas & deterministic validation",
+          "description": "Designing clear tool docstrings, parameters, and error messages.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t03",
+          "title": "Agentic planning: ReAct, Plan-and-Execute & Reflection",
+          "description": "Self-critique and iterative refinement patterns.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t04",
+          "title": "Memory systems: short-term buffer, episodic & semantic memory",
+          "description": "Summarizing long histories and persisting user preferences.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t05",
+          "title": "Multi-agent patterns: supervisor, router, parallel & handoffs",
+          "description": "Specializing agents without over-complicating control flow.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t06",
+          "title": "Model Context Protocol (MCP) for standardized tools & resources",
+          "description": "Connecting models cleanly to external data and actions.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t07",
+          "title": "Code-execution agents & sandboxed environments",
+          "description": "Isolating generated code execution safely.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t08",
+          "title": "Human-in-the-loop (HITL) approvals & circuit breakers",
+          "description": "Max-step limits, token budgets, and confirmation gates.",
+          "resources": []
+        },
+        {
+          "id": "gm-m14-t09",
+          "title": "Evaluating agents: task completion, tool accuracy & trajectory cost",
+          "description": "Debugging multi-step failure propagation.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Anthropic: Building Effective Agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents"
+        },
+        {
+          "label": "GFG AI Agents",
+          "url": "https://www.geeksforgeeks.org/artificial-intelligence/ai-agents/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m15",
+      "number": 15,
+      "title": "Multimodal Generative AI",
+      "description": "Vision-language models, CLIP, document/OCR-free understanding, speech (ASR/TTS), and diffusion image generation.",
+      "topics": [
+        {
+          "id": "gm-m15-t01",
+          "title": "Vision Transformers (ViT): image patches as tokens",
+          "description": "Linear patch projections + 2D positional embeddings.",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t02",
+          "title": "CLIP & contrastive image-text alignment",
+          "description": "InfoNCE loss aligning visual and text embedding spaces.",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t03",
+          "title": "Vision-Language Models (VLMs): LLaVA, Qwen-VL, Gemini, GPT-4o",
+          "description": "Projecting vision encoder tokens into an LLM backbone.",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t04",
+          "title": "Visual Document Understanding & Multimodal RAG",
+          "description": "Answering questions over PDFs, charts, and screenshots directly.",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t05",
+          "title": "Speech & Audio: Whisper ASR, TTS & real-time voice agents",
+          "description": "Streaming audio tokenization and end-to-end speech models.",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t06",
+          "title": "Diffusion models: forward noising & reverse denoising",
+          "description": "Score matching, DDPM, and classifier-free guidance (CFG).",
+          "resources": []
+        },
+        {
+          "id": "gm-m15-t07",
+          "title": "Latent Diffusion (Stable Diffusion), DiT & ControlNet",
+          "description": "Denoising in VAE latent space and spatial conditioning.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Hugging Face Diffusers",
+          "url": "https://huggingface.co/docs/diffusers"
+        },
+        {
+          "label": "CLIP Paper (Radford et al.)",
+          "url": "https://arxiv.org/abs/2103.00020"
+        }
+      ]
+    },
+    {
+      "id": "gm-m16",
+      "number": 16,
+      "title": "Advanced LLM Concepts and Emerging Architectures",
+      "description": "Mixture-of-Experts, speculative decoding, reasoning models, SSMs/Mamba, and modern quantization techniques.",
+      "topics": [
+        {
+          "id": "gm-m16-t01",
+          "title": "Mixture of Experts (MoE): sparse routing & load balancing",
+          "description": "High total capacity with small active parameter compute per token.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t02",
+          "title": "Speculative decoding (draft + verifier models)",
+          "description": "Speeding up generation with exact output distribution preservation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t03",
+          "title": "Test-time compute & reasoning models (RL-trained CoT)",
+          "description": "Trading inference tokens for harder math/code accuracy.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t04",
+          "title": "Long-context scaling: YaRN, Ring Attention & Context Caching",
+          "description": "Handling 100k\u20131M+ token contexts economically.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t05",
+          "title": "State Space Models (Mamba) & hybrid SSM-Transformer architectures",
+          "description": "Linear-time sequence modeling alternatives.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t06",
+          "title": "Post-training quantization: GPTQ, AWQ, GGUF, FP8",
+          "description": "Compressing weights for fast, low-VRAM serving.",
+          "resources": []
+        },
+        {
+          "id": "gm-m16-t07",
+          "title": "Small Language Models (SLMs) & edge deployment",
+          "description": "On-device inference tradeoffs vs cloud APIs.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Hugging Face Quantization Guide",
+          "url": "https://huggingface.co/docs/transformers/quantization/overview"
+        },
+        {
+          "label": "Mixtral MoE Paper",
+          "url": "https://arxiv.org/abs/2401.04088"
+        }
+      ]
+    },
+    {
+      "id": "gm-m17",
+      "number": 17,
+      "title": "LLM Evaluation and Benchmarking",
+      "description": "Rigorous offline/online evaluation: retrieval metrics, RAG triad, LLM-as-a-judge calibration, benchmarks, and CI gates.",
+      "topics": [
+        {
+          "id": "gm-m17-t01",
+          "title": "Why evals are the highest-leverage GenAI skill",
+          "description": "Replacing 'vibe checks' with repeatable regression suites.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t02",
+          "title": "Public benchmarks (MMLU, HumanEval, GSM8K, GPQA) & contamination",
+          "description": "Why public leaderboards don't guarantee domain performance.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t03",
+          "title": "Building golden evaluation datasets from real user traces",
+          "description": "Stratifying easy, hard, edge-case, and unanswerable queries.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t04",
+          "title": "Deterministic & programmatic checks (JSON, regex, code execution)",
+          "description": "Fast, cheap, 100% reproducible assertions.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t05",
+          "title": "Retrieval metrics: Recall@K, Precision@K, MRR & NDCG",
+          "description": "Measuring search quality independently from generation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t06",
+          "title": "RAG evaluation triad: Context Relevance, Faithfulness, Answer Relevance",
+          "description": "Using RAGAS / TruLens / custom rubrics.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t07",
+          "title": "LLM-as-a-Judge design & bias mitigation",
+          "description": "Handling position bias, verbosity bias, and aligning with human Cohen's kappa.",
+          "resources": []
+        },
+        {
+          "id": "gm-m17-t08",
+          "title": "CI/CD evaluation gates, A/B tests & human feedback signals",
+          "description": "Measuring acceptance rate, thumbs-up/down, and edit distance.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "GFG LLM Evaluation",
+          "url": "https://www.geeksforgeeks.org/artificial-intelligence/llm-evaluation/"
+        },
+        {
+          "label": "Hamel Husain: Your AI Product Needs Evals",
+          "url": "https://hamel.dev/blog/posts/evals/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m18",
+      "number": 18,
+      "title": "AI Security, Safety and Responsible AI",
+      "description": "Defending LLM applications against prompt injection, data exfiltration, toxicity, bias, and compliance risks.",
+      "topics": [
+        {
+          "id": "gm-m18-t01",
+          "title": "OWASP Top 10 for LLM Applications",
+          "description": "Cataloging systemic vulnerabilities in GenAI apps.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t02",
+          "title": "Direct vs indirect prompt injection attacks",
+          "description": "When retrieved documents or web pages hijack agent behavior.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t03",
+          "title": "Jailbreaking & system prompt leakage defenses",
+          "description": "Separating privilege levels and never putting secrets in prompts.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t04",
+          "title": "PII detection, redaction & sensitive data handling",
+          "description": "Scrubbing inputs/outputs and zero-retention enterprise APIs.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t05",
+          "title": "Least-privilege tool permissions & SQL/code sandboxing",
+          "description": "Read-only DB roles, AST checks, and isolated containers.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t06",
+          "title": "Input & output guardrails (LlamaGuard, NeMo Guardrails, regex)",
+          "description": "Fast classifier layers before and after model generation.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t07",
+          "title": "Bias, fairness auditing & toxicity testing",
+          "description": "Measuring demographic parity and counterfactual fairness.",
+          "resources": []
+        },
+        {
+          "id": "gm-m18-t08",
+          "title": "AI governance, audit logging & EU AI Act principles",
+          "description": "Traceability, human oversight, and model documentation.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "OWASP Top 10 for LLM Apps",
+          "url": "https://owasp.org/www-project-top-ten-for-large-language-model-applications/"
+        },
+        {
+          "label": "GFG Prompt Injection",
+          "url": "https://www.geeksforgeeks.org/artificial-intelligence/prompt-injection/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m19",
+      "number": 19,
+      "title": "LLMOps and Production Deployment",
+      "description": "High-throughput serving, PagedAttention, caching, model routing, observability, cost control, and continuous improvement.",
+      "topics": [
+        {
+          "id": "gm-m19-t01",
+          "title": "Serving engines: vLLM, PagedAttention & continuous batching",
+          "description": "Eliminating KV-cache fragmentation under concurrent traffic.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t02",
+          "title": "Prompt caching & semantic response caching (Redis)",
+          "description": "Cutting cost and latency on repeated prefixes and FAQ queries.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t03",
+          "title": "Model routing & cascading (small fast model -> frontier)",
+          "description": "Dynamic difficulty routing to optimize cost/quality.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t04",
+          "title": "Resilience: timeouts, exponential backoff, circuit breakers, fallbacks",
+          "description": "Surviving upstream provider outages cleanly.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t05",
+          "title": "Observability & distributed tracing (TTFT, tokens, tool spans)",
+          "description": "Tracking per-request cost, latency, and error taxonomy.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t06",
+          "title": "Prompt, config & index versioning with canary rollouts",
+          "description": "Reproducing and rolling back prompt/chunking regressions safely.",
+          "resources": []
+        },
+        {
+          "id": "gm-m19-t07",
+          "title": "Data flywheels from production logs & user corrections",
+          "description": "Turning failure traces into golden evals and fine-tuning sets.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "vLLM Documentation",
+          "url": "https://docs.vllm.ai/"
+        },
+        {
+          "label": "Langfuse Open Source Observability",
+          "url": "https://langfuse.com/docs"
+        }
+      ]
+    },
+    {
+      "id": "gm-m20",
+      "number": 20,
+      "title": "Data Engineering for GenAI",
+      "description": "Building scalable ingestion, deduplication, PII scrubbing, incremental vector sync, and lineage pipelines for unstructured data.",
+      "topics": [
+        {
+          "id": "gm-m20-t01",
+          "title": "Unstructured ingestion pipelines (PDF, Office, HTML, Markdown, audio)",
+          "description": "Scalable parsing workers and failure dead-letter queues.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t02",
+          "title": "Document & corpus deduplication (exact hash, MinHash LSH, semantic)",
+          "description": "Preventing redundant chunks from crowding top-K retrieval.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t03",
+          "title": "PII scrubbing, access control lists (ACLs) & license filtering",
+          "description": "Propagating document permissions into vector metadata.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t04",
+          "title": "Incremental sync & Change Data Capture (CDC) for RAG",
+          "description": "Hashing documents/chunks so only changed files re-embed.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t05",
+          "title": "Chunk lineage, versioning & embedding model migrations",
+          "description": "Blue-green re-indexing when upgrading embedding models.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t06",
+          "title": "Batch embedding generation & throughput optimization",
+          "description": "Async batching, rate-limit smoothing, and Parquet storage.",
+          "resources": []
+        },
+        {
+          "id": "gm-m20-t07",
+          "title": "Storing traces, eval datasets & synthetic corpora in Lakehouse tables",
+          "description": "Versioned datasets for SFT, DPO, and regression testing.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Unstructured.io Docs",
+          "url": "https://docs.unstructured.io/"
+        },
+        {
+          "label": "GFG Data Engineering",
+          "url": "https://www.geeksforgeeks.org/data-engineering/what-is-data-engineering/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m21",
+      "number": 21,
+      "title": "GenAI System Design",
+      "description": "Architecting scalable, low-latency, cost-effective, secure real-world GenAI products end-to-end.",
+      "topics": [
+        {
+          "id": "gm-m21-t01",
+          "title": "GenAI System Design interview framework",
+          "description": "Clarifying SLA, QPS, context size, freshness, privacy, and cost budget.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t02",
+          "title": "Design 1: Enterprise Multi-Tenant RAG Knowledge Assistant",
+          "description": "ACL-enforced hybrid search, reranking, citations, and incremental sync.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t03",
+          "title": "Design 2: AI Coding Assistant / Repository Copilot",
+          "description": "AST chunking, repo-graph retrieval, speculative edits, and sandbox tests.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t04",
+          "title": "Design 3: Autonomous Customer Support & Refund Agent",
+          "description": "Policy RAG, typed CRM tools, HITL escalation, and guardrail checks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t05",
+          "title": "Design 4: Real-Time Low-Latency Voice AI Pipeline",
+          "description": "Streaming VAD -> ASR -> LLM -> streaming TTS under <500ms.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t06",
+          "title": "Design 5: Privacy-Preserving On-Premise / VPC LLM Platform",
+          "description": "Self-hosted vLLM, GQA quantized weights, audit logs, and autoscaling.",
+          "resources": []
+        },
+        {
+          "id": "gm-m21-t07",
+          "title": "Capacity estimation: GPU VRAM, KV-cache sizing & token economics",
+          "description": "Back-of-the-envelope memory and cost calculations.",
+          "resources": []
+        }
+      ],
+      "books": [],
+      "resources": [
+        {
+          "label": "Chip Huyen: Building LLM Apps for Production",
+          "url": "https://huyenchip.com/2023/04/11/llm-engineering.html"
+        },
+        {
+          "label": "GFG System Design",
+          "url": "https://www.geeksforgeeks.org/system-design/system-design-tutorial/"
+        }
+      ]
+    },
+    {
+      "id": "gm-m22",
+      "number": 22,
+      "title": "Research, Applications and Specialisation",
+      "description": "Reading papers critically, reproducing methods, domain specializations, and building a high-signal GenAI portfolio.",
+      "topics": [
+        {
+          "id": "gm-m22-t01",
+          "title": "3-pass reading method for AI/LLM research papers",
+          "description": "Extracting core hypotheses, baselines, ablations, and failure cases.",
+          "resources": []
+        },
+        {
+          "id": "gm-m22-t02",
+          "title": "Tracking foundational & frontier papers (Attention, LoRA, RAG, DPO, DeepSeek-R1)",
+          "description": "Understanding how ideas evolved.",
+          "resources": []
+        },
+        {
+          "id": "gm-m22-t03",
+          "title": "Reproducing a paper method or running controlled ablations",
+          "description": "Testing claims cleanly with fixed seeds and fair baselines.",
+          "resources": []
+        },
+        {
+          "id": "gm-m22-t04",
+          "title": "Domain specialization: FinTech / Legal / Healthcare / Code / Science",
+          "description": "Compliance, accuracy bars, and domain benchmarks.",
+          "resources": []
+        },
+        {
+          "id": "gm-m22-t05",
+          "title": "Writing technical architecture posts, model cards & eval reports",
+          "description": "Communicating engineering depth clearly.",
+          "resources": []
+        },
+        {
+          "id": "gm-m22-t06",
+          "title": "Open-source contributions & GenAI hackathons (Kaggle / Unstop / Devpost)",
+          "description": "Shipping real demos and benchmarking openly.",
+          "resources": []
+        }
+      ],
+      "books": [
+        {
+          "title": "AI Engineering \u2014 Chip Huyen (2025)",
+          "note": "Comprehensive guide to building real-world AI applications"
+        }
+      ],
+      "resources": [
+        {
+          "label": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers"
+        },
+        {
+          "label": "arXiv cs.CL",
+          "url": "https://arxiv.org/list/cs.CL/recent"
+        },
+        {
+          "label": "Kaggle Competitions",
+          "url": "https://www.kaggle.com/competitions"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "gp-01",
+      "title": "1. Basic LLM Chatbot",
+      "description": "Interactive streaming multi-turn chatbot with system persona controls, conversation history trimming, and token/cost logging.",
+      "concepts": [
+        "LLM APIs",
+        "Streaming SSE",
+        "Temperature & Top-p",
+        "Context window management"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI / Streamlit",
+        "OpenAI / Gemini API",
+        "Pydantic"
+      ],
+      "checklist": [
+        "Implement multi-turn message history buffer with token-budget trimming",
+        "Add streaming token output to the UI",
+        "Expose temperature, top-p, and system prompt controls",
+        "Log latency (TTFT), token count, and estimated cost per turn"
+      ]
+    },
+    {
+      "id": "gp-02",
+      "title": "2. Chat with Your PDFs",
+      "description": "Upload PDF documents, parse and chunk text with page numbers, store embeddings in a vector DB, and answer questions with exact page citations.",
+      "concepts": [
+        "PDF ingestion",
+        "Recursive/semantic chunking",
+        "Embeddings",
+        "Vector DB",
+        "Grounded citations"
+      ],
+      "stack": [
+        "Python",
+        "PyMuPDF",
+        "FAISS / Chroma / Qdrant",
+        "FastAPI"
+      ],
+      "checklist": [
+        "Parse multi-page PDFs preserving filename and page-number metadata",
+        "Chunk text cleanly with overlap and persist vector index locally",
+        "Retrieve top-K chunks and render clickable page citations",
+        "Enforce abstention ('Not found in document') for unsupported questions"
+      ]
+    },
+    {
+      "id": "gp-03",
+      "title": "3. Semantic Search Engine",
+      "description": "Hybrid BM25 + dense vector search engine with metadata filtering, cross-encoder reranking, and Recall@K / MRR evaluation.",
+      "concepts": [
+        "Sparse BM25 + Dense Bi-encoder",
+        "Reciprocal Rank Fusion",
+        "Cross-encoder reranking",
+        "Recall@K & MRR"
+      ],
+      "stack": [
+        "Python",
+        "Sentence-Transformers / Embeddings",
+        "BM25",
+        "FAISS / Qdrant"
+      ],
+      "checklist": [
+        "Build dual sparse (BM25) and dense vector indices over a document corpus",
+        "Implement Reciprocal Rank Fusion (RRF) combining both rankings",
+        "Add a cross-encoder reranker on top-30 candidates",
+        "Benchmark Recall@5 and MRR against pure BM25 and pure dense baselines"
+      ]
+    },
+    {
+      "id": "gp-04",
+      "title": "4. AI Research Assistant",
+      "description": "Automated paper discovery and synthesis assistant that fetches papers, runs hybrid RAG with query decomposition, and compiles cited literature briefs.",
+      "concepts": [
+        "Query rewriting & decomposition",
+        "Hybrid RAG",
+        "Structured JSON extraction",
+        "RAG evaluation triad"
+      ],
+      "stack": [
+        "Python",
+        "arXiv / Hugging Face Papers",
+        "LlamaIndex / LangGraph",
+        "Vector Store"
+      ],
+      "checklist": [
+        "Ingest multiple PDFs/abstracts by topic or arXiv ID",
+        "Decompose broad research questions into targeted sub-queries",
+        "Synthesize structured comparisons (Method, Datasets, Results, Limitations) with citations",
+        "Evaluate faithfulness and context recall on a 20-query golden set"
+      ]
+    },
+    {
+      "id": "gp-05",
+      "title": "5. AI Customer Support Agent",
+      "description": "Policy-grounded customer support agent with structured tool calls (order lookup, ticket creation), HITL escalation, and prompt-injection guardrails.",
+      "concepts": [
+        "Tool calling",
+        "Policy RAG",
+        "Input/output guardrails",
+        "Human-in-the-loop escalation"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite/PostgreSQL",
+        "Pydantic",
+        "Guardrails"
+      ],
+      "checklist": [
+        "Index company FAQ/refund policy docs for grounded retrieval",
+        "Implement typed read/write tools with strict schema validation",
+        "Require human confirmation before sensitive actions (e.g., refunds)",
+        "Add input/output prompt-injection and PII redaction checks"
+      ]
+    },
+    {
+      "id": "gp-06",
+      "title": "6. Multi-Agent Research System",
+      "description": "Coordinator-Researcher-Critic multi-agent pipeline with bounded step loops, shared state checkpoints, and full observability traces.",
+      "concepts": [
+        "Multi-agent orchestration",
+        "Stateful graphs",
+        "Critic reflection",
+        "Trajectory evaluation"
+      ],
+      "stack": [
+        "Python",
+        "LangGraph / Custom State Machine",
+        "Web/Doc Tools",
+        "Langfuse"
+      ],
+      "checklist": [
+        "Define Planner, Researcher, and Critic roles with explicit state schema",
+        "Enforce max-iteration and token-budget circuit breakers",
+        "Persist intermediate state checkpoints for resumability",
+        "Trace tool calls, latency, and critic pass rate across 10 test tasks"
+      ]
+    },
+    {
+      "id": "gp-07",
+      "title": "7. Fine-Tuned Domain-Specific LLM",
+      "description": "Curate a domain instruction dataset, fine-tune an open-weight model using QLoRA/LoRA, and benchmark it against the base model and prompting.",
+      "concepts": [
+        "SFT dataset curation",
+        "LoRA / QLoRA (NF4)",
+        "Loss masking",
+        "Before/after evaluation"
+      ],
+      "stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "PEFT",
+        "TRL"
+      ],
+      "checklist": [
+        "Prepare clean train/val/test JSONL dataset in chat-template format",
+        "Configure 4-bit QLoRA adapters targeting attention & MLP projections",
+        "Train with validation loss monitoring and save adapter weights",
+        "Compare base model vs few-shot vs fine-tuned accuracy & latency on held-out test set"
+      ]
+    },
+    {
+      "id": "gp-08",
+      "title": "8. Production-Grade GenAI Application",
+      "description": "Containerized, observable, CI-gated GenAI service with semantic caching, model fallback routing, automated eval gates, and security controls.",
+      "concepts": [
+        "LLMOps",
+        "Caching & routing",
+        "CI/CD eval gates",
+        "Security & observability"
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "Redis",
+        "GitHub Actions",
+        "Langfuse"
+      ],
+      "checklist": [
+        "Serve API in Docker with health checks, timeouts, and structured error handling",
+        "Add Redis semantic/prefix cache and primary-to-fallback model routing",
+        "Instrument distributed traces for latency, tokens, and cost per endpoint",
+        "Wire GitHub Actions CI to run unit tests and golden eval assertions before merge"
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "title": "Attention Is All You Need (Vaswani et al., 2017)",
+      "module": "Module 6",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "takeaway": "Introduced the Transformer architecture based purely on self-attention."
+    },
+    {
+      "title": "Language Models are Few-Shot Learners \u2014 GPT-3 (Brown et al., 2020)",
+      "module": "Module 5 & 9",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "takeaway": "Demonstrated in-context learning and few-shot prompting at 175B scale."
+    },
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP (Lewis et al., 2020)",
+      "module": "Module 11",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "takeaway": "Combined parametric LLM memory with non-parametric dense retrieval."
+    },
+    {
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models (Hu et al., 2021)",
+      "module": "Module 13",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "takeaway": "Showed weight updates have low intrinsic rank, cutting trainable params 10,000x."
+    },
+    {
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs (Dettmers et al., 2023)",
+      "module": "Module 13",
+      "url": "https://arxiv.org/abs/2305.14314",
+      "takeaway": "4-bit NormalFloat quantization + LoRA enabled 65B fine-tuning on a single 48GB GPU."
+    },
+    {
+      "title": "Training Language Models to Follow Instructions \u2014 InstructGPT (Ouyang et al., 2022)",
+      "module": "Module 13",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "takeaway": "Established the 3-step SFT -> Reward Model -> PPO RLHF pipeline."
+    },
+    {
+      "title": "Direct Preference Optimization \u2014 DPO (Rafailov et al., 2023)",
+      "module": "Module 13",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "takeaway": "Closed-form preference alignment eliminating separate reward models and PPO instability."
+    },
+    {
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention (Dao et al., 2022)",
+      "module": "Module 6",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "takeaway": "IO-aware SRAM tiling eliminating O(N^2) HBM reads/writes."
+    },
+    {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., 2022)",
+      "module": "Module 14",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "takeaway": "Interleaved chain-of-thought reasoning with external tool actions."
+    },
+    {
+      "title": "Efficient Memory Management for LLM Serving with PagedAttention \u2014 vLLM (Kwon et al., 2023)",
+      "module": "Module 19",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "takeaway": "Virtual-memory paging for KV-caches dramatically boosting serving throughput."
+    },
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability via RL (DeepSeek-AI, 2025)",
+      "module": "Module 16",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "takeaway": "Showed pure verifiable-reward RL (GRPO) induces emergent test-time reasoning."
+    }
+  ],
+  "books": [
+    {
+      "title": "AI Engineering",
+      "author": "Chip Huyen",
+      "modules": "Modules 8, 9, 11, 13, 17, 19, 21",
+      "url": "https://huyenchip.com/books/"
+    },
+    {
+      "title": "Build a Large Language Model (From Scratch)",
+      "author": "Sebastian Raschka",
+      "modules": "Modules 5, 6, 7, 13",
+      "url": "https://www.manning.com/books/build-a-large-language-model-from-scratch"
+    },
+    {
+      "title": "LLM Engineer's Handbook",
+      "author": "Paul Iusztin & Maxime Labonne",
+      "modules": "Modules 11, 13, 19, 20",
+      "url": "https://github.com/PacktPublishing/LLM-Engineers-Handbook"
+    },
+    {
+      "title": "Speech and Language Processing (3rd Ed. Draft)",
+      "author": "Dan Jurafsky & James H. Martin",
+      "modules": "Modules 4, 5, 6",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/"
+    },
+    {
+      "title": "Mathematics for Machine Learning",
+      "author": "Deisenroth, Faisal & Ong",
+      "modules": "Module 2",
+      "url": "https://mml-book.github.io/"
+    },
+    {
+      "title": "Dive into Deep Learning",
+      "author": "Zhang, Lipton, Li & Smola",
+      "modules": "Modules 3, 6",
+      "url": "https://d2l.ai/"
+    }
+  ],
+  "interview_questions": [
+    {
+      "id": "giq-01",
+      "module": "Module 5: LLM Fundamentals",
+      "kind": "Technical",
+      "question": "Explain Temperature, Top-k, and Top-p (nucleus) sampling and how they interact during decoding.",
+      "suggested_points": "Temperature scales logits before softmax; top-k keeps fixed k tokens; top-p dynamically keeps smallest token set with cumulative probability >= p."
+    },
+    {
+      "id": "giq-02",
+      "module": "Module 6: Transformer Architecture",
+      "kind": "Technical",
+      "question": "Why do we divide QK^T by sqrt(d_k) in Scaled Dot-Product Attention?",
+      "suggested_points": "Variance of dot product of unit-variance d_k-dim vectors is d_k; dividing by sqrt(d_k) restores variance 1 so softmax does not saturate into near-zero gradients."
+    },
+    {
+      "id": "giq-03",
+      "module": "Module 6: Transformer Architecture",
+      "kind": "Technical",
+      "question": "What is KV-Caching, why does it speed up inference, and how does GQA reduce its memory footprint?",
+      "suggested_points": "Avoids recomputing keys/values for past prefix tokens during decode; GQA shares K/V heads across groups of query heads."
+    },
+    {
+      "id": "giq-04",
+      "module": "Module 6 & 7: Transformers & Build LLM",
+      "kind": "Technical",
+      "question": "Compare Pre-LN vs Post-LN, Sinusoidal vs RoPE, and why causal masking sets upper-triangular entries to -inf.",
+      "suggested_points": "Pre-LN stabilizes deep gradient flow; RoPE encodes relative distance via rotation; -inf forces softmax attention weights on future tokens to exact 0."
+    },
+    {
+      "id": "giq-05",
+      "module": "Module 10: Embeddings & Vector DBs",
+      "kind": "Technical",
+      "question": "Compare HNSW vs IVF-PQ for billion-scale vector search, and explain pre-filtering vs post-filtering.",
+      "suggested_points": "HNSW gives fast high-recall graph search at higher RAM cost; IVF-PQ compresses vectors for lower RAM; post-filtering risks returning <K items on selective ACL filters."
+    },
+    {
+      "id": "giq-06",
+      "module": "Module 11: RAG",
+      "kind": "Technical",
+      "question": "How do you diagnose whether a RAG failure comes from retrieval or generation, and how do you fix each?",
+      "suggested_points": "Measure retrieval Context Recall@K first (fix with chunking, metadata, hybrid BM25+dense, query rewriting, cross-encoder rerank) before tuning prompts/grounding for Faithfulness."
+    },
+    {
+      "id": "giq-07",
+      "module": "Module 13: Fine-Tuning",
+      "kind": "Technical",
+      "question": "Explain LoRA and QLoRA mathematically, and when you would choose RAG vs LoRA vs DPO.",
+      "suggested_points": "Delta W = (alpha/r) * B A with frozen W; QLoRA uses 4-bit NF4 + double quantization; RAG for dynamic facts, SFT/LoRA for format/domain skill, DPO for preference alignment."
+    },
+    {
+      "id": "giq-08",
+      "module": "Module 14: AI Agents",
+      "kind": "Technical",
+      "question": "When should you prefer a deterministic workflow over an autonomous agent, and how do you prevent runaway loops?",
+      "suggested_points": "Use workflows when steps are known upfront; bound agents with max steps, token budgets, strict Pydantic tool schemas, and HITL gates."
+    },
+    {
+      "id": "giq-09",
+      "module": "Module 17: LLM Evaluation",
+      "kind": "Technical",
+      "question": "How do you design a trustworthy LLM-as-a-Judge evaluation pipeline and guard against judge biases?",
+      "suggested_points": "Calibrate against human-labeled golden examples (Cohen's kappa), swap A/B positions for pairwise judging, use explicit rubrics, and pair with deterministic assertions."
+    },
+    {
+      "id": "giq-10",
+      "module": "Module 18: AI Security & Safety",
+      "kind": "Technical",
+      "question": "How does indirect prompt injection happen in a RAG/Agent app and what layered defenses prevent damage?",
+      "suggested_points": "Malicious instructions inside retrieved docs hijack tool calls; defend via XML/context isolation, least-privilege read-only tools, HITL approvals, and output/action validation."
+    },
+    {
+      "id": "giq-11",
+      "module": "Module 19: LLMOps",
+      "kind": "System Design",
+      "question": "Explain TTFT vs TPOT, continuous batching, and PagedAttention in vLLM.",
+      "suggested_points": "TTFT is prefill-bound; TPOT is memory-bandwidth decode-bound; continuous batching schedules per-iteration without waiting for longest sequence; PagedAttention eliminates KV-cache fragmentation."
+    },
+    {
+      "id": "giq-12",
+      "module": "Module 21: GenAI System Design",
+      "kind": "System Design",
+      "question": "Design a multi-tenant Enterprise RAG Assistant for 10M documents with strict document ACLs and <1.5s p95 latency.",
+      "suggested_points": "Cover incremental CDC ingestion + dedup, ACL-filtered hybrid BM25+HNSW retrieval, fast cross-encoder rerank, semantic caching, citation grounding, and continuous eval/tracing."
+    },
+    {
+      "id": "giq-13",
+      "module": "Module 21: GenAI System Design",
+      "kind": "System Design",
+      "question": "Design a Text-to-SQL AI Assistant over a 200-table data warehouse that prevents destructive queries and hallucinations.",
+      "suggested_points": "Schema linking via table/column retrieval + sample rows, read-only DB role + SQL AST validator blocking non-SELECT, execution error self-correction loop, and execution-accuracy golden evals."
+    },
+    {
+      "id": "giq-14",
+      "module": "Module 21: GenAI System Design",
+      "kind": "System Design",
+      "question": "Design a cost-optimized AI Customer Support platform combining deterministic caching, model routing, and human escalation.",
+      "suggested_points": "Semantic cache for FAQs, small classifier/SLM router for simple intents, policy-grounded RAG + typed tools for actions, confidence-based HITL handoff, and cost/CSAT telemetry."
+    }
+  ]
+}

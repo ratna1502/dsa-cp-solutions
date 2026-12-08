@@ -130,6 +130,7 @@ export function createInitialState(curriculum) {
       accumulated_ms: 0,
       running: false,
     },
+    genaiMastery: null,
     legacyPreserved: {},
   };
 }
@@ -247,6 +248,7 @@ export function loadState(curriculum) {
     base.interviews.selected_role = saved.interviews?.selected_role || base.interviews.selected_role;
     base.interviews.mocks = Array.isArray(saved.interviews?.mocks) ? saved.interviews.mocks : [];
     base.activeTimer = { ...base.activeTimer, ...(saved.activeTimer || {}) };
+    base.genaiMastery = saved.genaiMastery && typeof saved.genaiMastery === "object" ? saved.genaiMastery : null;
 
     // Preserve any unreferenced prior fields (reminders/planner/subjectSettings) cleanly
     base.legacyPreserved = {

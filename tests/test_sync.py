@@ -337,6 +337,31 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(len(curr.get("interview_roles", [])), 9)
         self.assertEqual(len(curr.get("interview_rounds", [])), 14)
 
+    def test_genai_mastery_json_has_all_22_modules_and_8_projects(self) -> None:
+        gm_path = ROOT_DIR / "docs" / "data" / "genai_mastery.json"
+        self.assertTrue(gm_path.exists())
+        gm = json.loads(gm_path.read_text(encoding="utf-8"))
+
+        modules = gm.get("modules", [])
+        self.assertEqual(len(modules), 22)
+        self.assertEqual([m["number"] for m in modules], list(range(1, 23)))
+
+        topic_ids = []
+        for mod in modules:
+            self.assertGreaterEqual(len(mod.get("topics", [])), 6)
+            for top in mod["topics"]:
+                self.assertTrue(top.get("id"))
+                self.assertTrue(top.get("title"))
+                topic_ids.append(top["id"])
+        self.assertEqual(len(topic_ids), len(set(topic_ids)))
+        self.assertGreaterEqual(len(topic_ids), 200)
+        self.assertEqual(len(modules[4]["topics"]), 22)
+
+        self.assertEqual(len(gm.get("projects", [])), 8)
+        self.assertGreaterEqual(len(gm.get("interview_questions", [])), 14)
+        self.assertGreaterEqual(len(gm.get("papers", [])), 10)
+        self.assertGreaterEqual(len(gm.get("books", [])), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
