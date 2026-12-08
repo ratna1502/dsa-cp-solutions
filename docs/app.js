@@ -2,7 +2,6 @@ import { loadState } from "./js/store.js";
 import { bindTimerTicker } from "./js/timer.js";
 import { renderOverviewView } from "./js/views_overview.js";
 import { renderSubjectView } from "./js/views_subjects.js";
-import { renderPlannerAndRemindersView } from "./js/views_planner.js";
 import { renderRevisionCentreView } from "./js/views_revision.js";
 import { renderQuestionBankView } from "./js/views_qbank.js";
 import { renderProjectsView } from "./js/views_projects.js";
@@ -628,41 +627,44 @@ let refreshTimerBanner = () => {};
 
 const NAV_GROUPS = [
   {
-    title: "Command Centre",
+    title: "LUNA's Centre",
     items: [
-      { id: "overview", label: "1. Overview" },
-      { id: "cp-hub", label: "2. Daily CP & DSA Hub" },
+      { id: "overview", label: "Overview" },
+      { id: "cp-hub", label: "CP & DSA Practice" },
     ],
   },
   {
-    title: "Subjects (650h Plan)",
+    title: "Sequential Subjects",
     items: [
-      { id: "subject:python", label: "3. Python Programming" },
-      { id: "subject:sql", label: "4. SQL & Databases" },
-      { id: "subject:math", label: "5. Mathematics for Data Science" },
-      { id: "subject:stats", label: "6. Probability & Statistics" },
-      { id: "subject:data_analysis", label: "7. Data Analysis" },
-      { id: "subject:ml", label: "8. Machine Learning" },
-      { id: "subject:dl", label: "9. Deep Learning" },
-      { id: "subject:genai", label: "10. Generative AI & LLMs" },
-      { id: "subject:mlops", label: "11. Production ML & MLOps" },
-      { id: "subject:data_eng", label: "12. Data Engineering" },
-      { id: "subject:ml_sys", label: "13. ML System Design" },
-      { id: "subject:research", label: "14. Research & Applied Science" },
-      { id: "subject:product", label: "15. Product & Business Analytics" },
-      { id: "subject:dsa", label: "DSA Topic Tracker (65h)" },
+      { id: "subject:python", label: "Python" },
+      { id: "subject:dsa", label: "DSA" },
+      { id: "subject:sql", label: "SQL" },
+      { id: "subject:linear_algebra", label: "Linear Algebra" },
+      { id: "subject:calculus", label: "Calculus" },
+      { id: "subject:probability", label: "Probability" },
+      { id: "subject:statistics", label: "Statistics" },
+      { id: "subject:data_analysis", label: "Data Analysis" },
+      { id: "subject:ml", label: "Machine Learning" },
+      { id: "subject:dl", label: "Deep Learning" },
+      { id: "subject:genai", label: "Generative AI" },
+      { id: "subject:llm_eng", label: "LLM Engineering" },
+      { id: "subject:prod_ml", label: "Production ML" },
+      { id: "subject:mlops", label: "MLOps" },
+      { id: "subject:data_eng", label: "Data Engineering" },
+      { id: "subject:ml_sys", label: "ML System Design" },
+      { id: "subject:research", label: "Research" },
+      { id: "subject:product", label: "Product Analytics" },
     ],
   },
   {
-    title: "Career, Notes & Systems",
+    title: "Practice, Notes & Revision",
     items: [
-      { id: "interviews", label: "16. Technical Interview Prep" },
-      { id: "projects", label: "17. Projects & Portfolio" },
-      { id: "notes", label: "18. Notes & Knowledge Library" },
-      { id: "revision", label: "19. Revision Centre" },
-      { id: "planner", label: "20. Study Planner & Reminders" },
-      { id: "analytics", label: "21. Progress Analytics" },
-      { id: "qbank", label: "Unified Question Bank" },
+      { id: "qbank", label: "Question Bank" },
+      { id: "revision", label: "Revision Centre" },
+      { id: "notes", label: "Notes & Resources" },
+      { id: "interviews", label: "Technical Interviews" },
+      { id: "projects", label: "Projects" },
+      { id: "analytics", label: "Summary & Backup" },
     ],
   },
 ];
@@ -729,9 +731,7 @@ function renderActiveCommandView() {
   if (currentViewKey === "overview") {
     renderOverviewView(dynEl, sharedCtx);
   } else if (currentViewKey.startsWith("subject:")) {
-    renderSubjectView(dynEl, { ...sharedCtx, subjectId: currentViewKey.split(":")[1] });
-  } else if (currentViewKey === "planner") {
-    renderPlannerAndRemindersView(dynEl, sharedCtx);
+    renderSubjectView(dynEl, { ...sharedCtx, subjectId: currentViewKey.split(":")[1], params: currentViewParams });
   } else if (currentViewKey === "revision") {
     renderRevisionCentreView(dynEl, sharedCtx);
   } else if (currentViewKey === "qbank") {

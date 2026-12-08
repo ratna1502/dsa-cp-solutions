@@ -1,8 +1,8 @@
 /**
- * Notes & Knowledge Library (Global Index View) + Progress Analytics + Backup/Restore & Optional Supabase Sync.
+ * Notes & Knowledge Library + Simple Backup / Export / Optional Sync (zero forced metrics or dates).
  */
 
-import { computeAnalytics } from "./engine.js";
+import { computeSelfPacedSummary } from "./engine.js";
 import {
   exportBackupPayload,
   getSupabaseConfig,
@@ -19,29 +19,47 @@ function collectAllKnowledgeEntries(curriculum, state) {
 
   for (const subj of curriculum.subjects || []) {
     const sn = state.subjectNotes[subj.id];
-    entries.push({
-      kind: "Subject",
-      nav: `subject:${subj.id}`,
-      parent: subj.title,
-      title: `${subj.title} (Subject Notes)`,
-      notes: sn.notes,
-      links: sn.links,
-    });
-    for (const top of subj.topics || []) {
-      const ts = state.topics[top.id];
+    if (sn) {
       entries.push({
-        kind: "Topic",
+        kind: "Subject",
         nav: `subject:${subj.id}`,
         parent: subj.title,
-        title: top.title,
-        notes: ts.notes,
-        links: ts.links,
+        title: `${subj.title} (Subject Notes)`,
+        notes: sn.notes,
+        links: sn.links,
       });
+    }
+    for (const ch of subj.chapters || []) {
+      const cn = state.chapterNotes[ch.id];
+      if (cn) {
+        entries.push({
+          kind: "Chapter",
+          nav: `subject:${subj.id}`,
+          parent: subj.title,
+          title: `${ch.title} (Chapter Notes)`,
+          notes: cn.notes,
+          links: cn.links,
+        });
+      }
+      for (const top of ch.topics || []) {
+        const ts = state.topics[top.id];
+        if (!ts) continue;
+        entries.push({
+          kind: "Topic",
+          nav: `subject:${subj.id}`,
+          topicId: top.id,
+          parent: `${subj.title} · ${ch.title}`,
+          title: top.title,
+          notes: ts.notes,
+          links: ts.links,
+        });
+      }
     }
   }
 
   for (const proj of curriculum.projects || []) {
     const ps = state.projects[proj.id];
+    if (!ps) continue;
     entries.push({
       kind: "Project",
       nav: "projects",
@@ -54,10 +72,11 @@ function collectAllKnowledgeEntries(curriculum, state) {
 
   for (const r of curriculum.interview_rounds || []) {
     const rs = state.interviews.rounds[r.id];
+    if (!rs) continue;
     entries.push({
       kind: "Interview",
       nav: "interviews",
-      parent: "Interview Prep",
+      parent: "Technical Interviews",
       title: `${r.name} Round`,
       notes: rs.notes,
       links: rs.links,
@@ -85,15 +104,15 @@ export function renderNotesLibraryView(root, { curriculum, state, onNavigate }) 
       <div class="card-header">
         <div>
           <h2>📚 Notes &amp; Knowledge Library</h2>
-          <p class="muted">Aggregated index of notes, formula sheets, code snippets, favourites &amp; external document links stored per topic</p>
+          <p class="muted">All Subject, Chapter, Topic, Project &amp; Interview notes, formulas, snippets, and external document links</p>
         </div>
         <div class="archive-controls">
           <input id="lib-search" type="search" placeholder="Search notes or links…" />
           <select id="lib-filter">
-            <option value="ALL">Populated items (${withContent.length})</option>
+            <option value="ALL">Saved items (${withContent.length})</option>
             <option value="FAV">★ Favourites only</option>
             <option value="LINKS">Has External Links</option>
-            <option value="FORMULAS">Has Formulas</option>
+            <option value="FORMULAS">Has Formula Sheets</option>
             <option value="CODE">Has Code Snippets</option>
           </select>
         </div>
@@ -120,7 +139,7 @@ export function renderNotesLibraryView(root, { curriculum, state, onNavigate }) 
 
     const container = document.getElementById("lib-list");
     if (!list.length) {
-      container.innerHTML = `<p class="muted">No saved notes or external document links match yet. Open any Subject, Topic, Project, or Interview Round to add internal notes or paste Google Docs/Notion/GitHub/PDF links.</p>`;
+      container.innerHTML = `<p class="muted">No saved notes or external document links yet. Open any Subject, Chapter, Topic, or Project to write notes or attach Google Docs/Drive/Notion/GitHub/PDF links.</p>`;
       return;
     }
 
@@ -156,7 +175,9 @@ export function renderNotesLibraryView(root, { curriculum, state, onNavigate }) 
             : ""
         }
       `;
-      card.querySelector(".lib-jump-btn")?.addEventListener("click", () => onNavigate(e.nav));
+      card.querySelector(".lib-jump-btn")?.addEventListener("click", () => {
+        onNavigate(e.nav, e.topicId ? { topicId: e.topicId } : {});
+      });
       container.appendChild(card);
     }
   };
@@ -166,41 +187,38 @@ export function renderNotesLibraryView(root, { curriculum, state, onNavigate }) 
   renderList();
 }
 
-export function renderAnalyticsAndBackupView(root, { curriculum, state, submissions, onStateReload }) {
-  const analytics = computeAnalytics(curriculum, state, submissions);
-  const supaCfg = getSupabaseConfig() || { url: "", anonKey: "", table: "command_centre_backups", userKey: "ratna1502" };
+export function renderAnalyticsAndBackupView(root, { curriculum, state, onStateReload }) {
+  const summary = computeSelfPacedSummary(curriculum, state);
+  const supaCfg = getSupabaseConfig() || { url: "", anonKey: "", table: "command_centre_backups", userKey: "owner" };
 
   root.innerHTML = `
     <section class="card">
       <div class="card-header">
         <div>
-          <h2>📊 Progress Analytics &amp; Time Distribution</h2>
-          <p class="muted">Planned vs actual hours across your 650-hour curriculum, weekly velocity, and backup/sync</p>
+          <h2>Study Summary &amp; Backup</h2>
+          <p class="muted">Self-paced progress across subjects, exportable JSON backup &amp; optional cloud sync</p>
         </div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card"><span class="kpi-label">Total Planned</span><strong class="kpi-val">${analytics.totalPlannedHours}h</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Completed</span><strong class="kpi-val">${analytics.totalActualHours}h</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Remaining</span><strong class="kpi-val">${analytics.remainingHours}h</strong></div>
-        <div class="kpi-card"><span class="kpi-label">This Week</span><strong class="kpi-val">${analytics.hoursThisWeek}h</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Avg Daily (30d)</span><strong class="kpi-val">${analytics.avgDailyHours}h/d</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Readiness Score</span><strong class="kpi-val">${analytics.industryReadiness}%</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Topics Completed</span><strong class="kpi-val">${summary.completedTopics} / ${summary.totalTopics}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Questions Solved</span><strong class="kpi-val">${summary.solvedQuestions} / ${summary.totalQuestions}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Bookmarked Questions</span><strong class="kpi-val">${summary.bookmarkedQuestions}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Total Study Hours</span><strong class="kpi-val">${summary.totalStudyHours}h</strong></div>
       </div>
 
-      <div class="subject-dist-list">
-        ${analytics.subjectStats
-          .map((s) => {
-            const hrsPct = s.target_hours ? Math.min(100, Math.round((s.actual_hours / s.target_hours) * 100)) : 0;
-            return `
-            <div class="dist-row">
-              <div class="dist-label">
-                <strong>${escapeHtml(s.title)}</strong>
-                <span class="muted">${s.actual_hours}h / ${s.target_hours}h (${hrsPct}%) · Topics ${s.completion_pct}%</span>
-              </div>
-              <div class="progress-bar"><div class="progress-fill" style="width:${hrsPct}%"></div></div>
-            </div>`;
-          })
+      <div class="subject-dist-list" style="margin-top:1rem">
+        ${summary.subjectSummaries
+          .map(
+            (s) => `
+          <div class="dist-row">
+            <div class="dist-label">
+              <strong>${escapeHtml(s.title)}</strong>
+              <span class="muted">${s.topics_done}/${s.topics_total} topics (${s.pct}%) · ${s.questions_solved}/${s.questions_total} Qs · ${s.actual_hours}h</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${s.pct}%"></div></div>
+          </div>`
+          )
           .join("")}
       </div>
     </section>
@@ -209,8 +227,8 @@ export function renderAnalyticsAndBackupView(root, { curriculum, state, submissi
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>💾 Export &amp; Restore Backup (JSON)</h2>
-            <p class="muted">Download your entire learning state, notes, links, timers &amp; revisions anytime</p>
+            <h2>Export &amp; Restore Backup (JSON)</h2>
+            <p class="muted">Save or restore all notes, external links, question statuses, hours &amp; bookmarks</p>
           </div>
         </div>
         <div class="day-nav-btns">
@@ -226,19 +244,19 @@ export function renderAnalyticsAndBackupView(root, { curriculum, state, submissi
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>☁️ Optional Cloud Sync (Bring Your Own Supabase)</h2>
-            <p class="muted">Stored only in your browser's localStorage (no keys in repo code)</p>
+            <h2>Optional Cloud Sync (Bring Your Own Supabase)</h2>
+            <p class="muted">Stored only in your browser localStorage (zero secrets in source code)</p>
           </div>
         </div>
         <div class="add-q-form">
           <input id="supa-url" type="url" placeholder="https://YOUR_PROJECT.supabase.co" value="${escapeHtml(supaCfg.url || "")}" />
-          <input id="supa-key" type="password" placeholder="Supabase Anon Public Key" value="${escapeHtml(supaCfg.anonKey || "")}" />
-          <input id="supa-table" type="text" placeholder="Table (default: command_centre_backups)" value="${escapeHtml(supaCfg.table || "command_centre_backups")}" />
-          <input id="supa-user" type="text" placeholder="User Key (default: ratna1502)" value="${escapeHtml(supaCfg.userKey || "ratna1502")}" />
+          <input id="supa-key" type="password" placeholder="Supabase Anon Key" value="${escapeHtml(supaCfg.anonKey || "")}" />
+          <input id="supa-table" type="text" placeholder="Table (command_centre_backups)" value="${escapeHtml(supaCfg.table || "command_centre_backups")}" />
+          <input id="supa-user" type="text" placeholder="Profile Key" value="${escapeHtml(supaCfg.userKey || "owner")}" />
           <div class="day-nav-btns">
             <button id="save-supa-btn" class="btn btn-secondary btn-sm" type="button">Save Config</button>
-            <button id="push-supa-btn" class="btn btn-primary btn-sm" type="button">↑ Push Snapshot</button>
-            <button id="pull-supa-btn" class="btn btn-secondary btn-sm" type="button">↓ Pull Snapshot</button>
+            <button id="push-supa-btn" class="btn btn-primary btn-sm" type="button">↑ Push</button>
+            <button id="pull-supa-btn" class="btn btn-secondary btn-sm" type="button">↓ Pull</button>
           </div>
         </div>
         <p id="supa-msg" class="muted" style="margin-top:0.65rem"></p>
@@ -251,7 +269,7 @@ export function renderAnalyticsAndBackupView(root, { curriculum, state, submissi
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `ratna1502-command-centre-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `lunas-centre-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     document.getElementById("backup-msg").textContent = "Backup JSON downloaded.";
@@ -281,12 +299,12 @@ export function renderAnalyticsAndBackupView(root, { curriculum, state, submissi
     url: document.getElementById("supa-url").value.trim(),
     anonKey: document.getElementById("supa-key").value.trim(),
     table: document.getElementById("supa-table").value.trim() || "command_centre_backups",
-    userKey: document.getElementById("supa-user").value.trim() || "ratna1502",
+    userKey: document.getElementById("supa-user").value.trim() || "owner",
   });
 
   document.getElementById("save-supa-btn")?.addEventListener("click", () => {
     saveSupabaseConfig(readSupaInputs());
-    document.getElementById("supa-msg").textContent = "Supabase config saved to this browser's localStorage.";
+    document.getElementById("supa-msg").textContent = "Sync config saved locally.";
   });
 
   document.getElementById("push-supa-btn")?.addEventListener("click", async () => {
@@ -294,7 +312,7 @@ export function renderAnalyticsAndBackupView(root, { curriculum, state, submissi
     try {
       saveSupabaseConfig(readSupaInputs());
       await pushToSupabase(state);
-      msg.textContent = "Snapshot pushed to Supabase!";
+      msg.textContent = "Snapshot pushed to cloud!";
     } catch (err) {
       msg.textContent = `Push failed: ${err.message}`;
     }

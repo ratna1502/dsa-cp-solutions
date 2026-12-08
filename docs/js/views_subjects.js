@@ -1,32 +1,62 @@
 /**
- * Parts B, C & D: Subject-Wise Learning Dashboard + Individual Topic Tracking + Notes/Links + Study Timer.
+ * Sequential Self-Paced Subject View + Clean 8-Section Topic Page & Sequential Question Runner.
  */
 
-import { applyTopicStatusChange, computeAnalytics } from "./engine.js";
-import { saveState, todayIso } from "./store.js";
+import {
+  classifySubjectSequence,
+  getNextTopicInSubject,
+  getSubjectTopics,
+  getTopicQuestionCounts,
+} from "./engine.js";
+import { saveState } from "./store.js";
 import { formatDurationMs, getElapsedMs, pauseTopicTimer, startTopicTimer, stopAndLogTimer } from "./timer.js";
 import { escapeHtml, mountNotesAndLinksEditor } from "./ui_shared.js";
 
-export function renderSubjectView(root, { subjectId, curriculum, state, submissions, onStateChange, onNavigate }) {
+function getOrCreateQuestionProgress(state, qid) {
+  if (!state.questionProgress[qid]) {
+    state.questionProgress[qid] = { status: "Not attempted", notes: "", bookmarked: false };
+  }
+  return state.questionProgress[qid];
+}
+
+export function renderSubjectView(root, { subjectId, params = {}, curriculum, state, onStateChange }) {
   const subj = (curriculum.subjects || []).find((s) => s.id === subjectId);
   if (!subj) {
     root.innerHTML = `<section class="card"><p>Subject not found.</p></section>`;
     return;
   }
 
-  const analytics = computeAnalytics(curriculum, state, submissions);
-  const sStat = analytics.subjectStats.find((s) => s.id === subjectId) || {
-    target_hours: subj.target_hours,
-    actual_hours: 0,
-    remaining_hours: subj.target_hours,
-    completion_pct: 0,
-    avg_confidence: 3,
-    topics_done: 0,
-    topics_total: subj.topics.length,
-  };
+  const allEntries = getSubjectTopics(subj);
+  let selectedTopicId = params.topicId;
+  if (!selectedTopicId || !allEntries.some((e) => e.topic.id === selectedTopicId)) {
+    if (state.lastPosition?.subjectId === subjectId && allEntries.some((e) => e.topic.id === state.lastPosition.topicId)) {
+      selectedTopicId = state.lastPosition.topicId;
+    } else {
+      const firstIncomplete = allEntries.find((e) => !state.topics[e.topic.id]?.completed);
+      selectedTopicId = (firstIncomplete || allEntries[0])?.topic.id;
+    }
+  }
 
-  const subjNotesContainerState = state.subjectNotes[subjectId];
-  const subjQuestions = (curriculum.questions || []).filter((q) => q.subject_id === subjectId);
+  const activeEntry = allEntries.find((e) => e.topic.id === selectedTopicId) || allEntries[0];
+  if (!activeEntry) return;
+
+  // Save resume position seamlessly
+  state.lastPosition = {
+    subjectId,
+    chapterId: activeEntry.chapter.id,
+    topicId: activeEntry.topic.id,
+    questionIndex: Number(params.questionIndex ?? state.lastPosition?.questionIndex ?? 0),
+  };
+  saveState(state);
+
+  const seqMap = classifySubjectSequence(subj, state, activeEntry.topic.id);
+  const totalTopics = allEntries.length;
+  const doneTopics = allEntries.filter((e) => state.topics[e.topic.id]?.completed).length;
+  const subjHours = allEntries.reduce((acc, e) => acc + Number(state.topics[e.topic.id]?.actual_hours || 0), 0);
+  const subjPct = totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0;
+
+  let qIdx = Math.max(0, Math.min((activeEntry.topic.questions || []).length - 1, Number(params.questionIndex || 0)));
+  let revisitIncorrectOnly = Boolean(params.revisitIncorrectOnly);
 
   root.innerHTML = `
     <section class="card">
@@ -35,249 +65,426 @@ export function renderSubjectView(root, { subjectId, curriculum, state, submissi
           <h2>${escapeHtml(subj.title)}</h2>
           <p class="muted">${escapeHtml(subj.description)}</p>
         </div>
-        <div class="subj-target-editor">
-          <label for="subj-target-hours-input">Target Hours:</label>
-          <input id="subj-target-hours-input" type="number" min="1" step="1" value="${sStat.target_hours}" />
-          <button id="save-subj-hours-btn" class="btn btn-primary btn-sm" type="button">Save Target</button>
+        <div class="day-nav-btns">
+          <span class="total-badge"><strong>${doneTopics}</strong> / ${totalTopics} topics (${subjPct}%)</span>
+          <span class="total-badge"><strong>${subjHours.toFixed(2)}h</strong> logged</span>
+          <button id="toggle-subj-notes-btn" type="button" class="btn btn-secondary btn-sm">
+            📝 Subject Notes (${(state.subjectNotes[subjectId]?.links || []).length} links)
+          </button>
         </div>
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Completion</span>
-          <strong class="kpi-val">${sStat.completion_pct}%</strong>
-          <span class="muted">${sStat.topics_done} / ${sStat.topics_total} topics completed</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Actual vs Planned</span>
-          <strong class="kpi-val">${sStat.actual_hours}h / ${sStat.target_hours}h</strong>
-          <span class="muted">${sStat.remaining_hours}h remaining</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Confidence Avg</span>
-          <strong class="kpi-val">${sStat.avg_confidence} / 5</strong>
-          <span class="muted">Priority ${subj.priority}/5</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Practice Questions</span>
-          <strong class="kpi-val">${subjQuestions.length}</strong>
-          <button type="button" class="chip-link" id="open-subj-qbank-btn">Open in Question Bank →</button>
-        </div>
-      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${subjPct}%"></div></div>
+      <div id="subj-notes-drawer" hidden style="margin-top:0.9rem"></div>
     </section>
 
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <h2>Topics &amp; Individual Progress (${subj.topics.length})</h2>
-          <p class="muted">Track hours, live study timer, status, revision dates, notes &amp; document links per topic</p>
+    <div class="subject-layout">
+      <!-- Ordered Sequential Syllabus (Chapters -> Topics) -->
+      <aside class="card syllabus-sidebar" aria-label="Ordered Syllabus">
+        <div class="card-header" style="margin-bottom:0.65rem">
+          <div>
+            <h3>Sequential Syllabus</h3>
+            <p class="muted">Beginner → Advanced order</p>
+          </div>
         </div>
-        <div class="archive-controls">
-          <input id="topic-search-input" type="search" placeholder="Filter topics…" />
-          <select id="topic-status-filter">
-            <option value="ALL">All statuses</option>
-            ${(curriculum.statuses || []).map((st) => `<option value="${st}">${st}</option>`).join("")}
-          </select>
-        </div>
-      </div>
-      <div id="topic-cards-list" class="topic-cards-list"></div>
-      <div id="topic-feedback-msg" class="muted"></div>
-    </section>
+        <div id="syllabus-chapters" class="syllabus-chapters"></div>
+      </aside>
 
-    <section class="card" id="subject-notes-mount"></section>
+      <!-- Simple 8-Section Topic Page -->
+      <section class="topic-workspace" id="topic-workspace"></section>
+    </div>
   `;
 
-  document.getElementById("save-subj-hours-btn")?.addEventListener("click", () => {
-    const val = Math.max(1, Number(document.getElementById("subj-target-hours-input").value || subj.target_hours));
-    state.subjectSettings[subjectId].target_hours = val;
-    saveState(state);
-    onStateChange();
+  // Subject notes drawer
+  const subjDrawer = document.getElementById("subj-notes-drawer");
+  document.getElementById("toggle-subj-notes-btn")?.addEventListener("click", () => {
+    subjDrawer.hidden = !subjDrawer.hidden;
+    if (!subjDrawer.hidden && !subjDrawer.dataset.mounted) {
+      subjDrawer.dataset.mounted = "1";
+      mountNotesAndLinksEditor(subjDrawer, {
+        title: `${subj.title} — Subject Notes & Links`,
+        noteObj: state.subjectNotes[subjectId].notes,
+        linksArr: state.subjectNotes[subjectId].links,
+        onSave: () => saveState(state),
+      });
+    }
   });
 
-  document.getElementById("open-subj-qbank-btn")?.addEventListener("click", () => {
-    onNavigate("qbank", { subjectId });
-  });
+  // Render Chapters & Topics sequence
+  const chapMount = document.getElementById("syllabus-chapters");
+  for (const ch of subj.chapters || []) {
+    const chTopics = ch.topics || [];
+    const chDone = chTopics.filter((t) => state.topics[t.id]?.completed).length;
+    const isCurrentChapter = ch.id === activeEntry.chapter.id;
 
-  mountNotesAndLinksEditor(document.getElementById("subject-notes-mount"), {
-    title: `${subj.title} — Subject-Level Notes & Links`,
-    noteObj: subjNotesContainerState.notes,
-    linksArr: subjNotesContainerState.links,
-    onSave: () => saveState(state),
-  });
+    const details = document.createElement("details");
+    details.className = "chapter-block";
+    details.open = isCurrentChapter || chDone < chTopics.length;
+    details.innerHTML = `
+      <summary class="chapter-summary">
+        <span><strong>${escapeHtml(ch.title)}</strong></span>
+        <span class="muted">${chDone}/${chTopics.length}</span>
+      </summary>
+      <div class="chapter-inner">
+        <div class="chapter-notes-bar">
+          <button type="button" class="btn btn-secondary btn-xs toggle-chap-notes-btn">
+            📝 Chapter Notes (${(state.chapterNotes[ch.id]?.links || []).length} links)
+          </button>
+        </div>
+        <div class="chap-notes-drawer" hidden></div>
+        <div class="chapter-topic-list"></div>
+      </div>
+    `;
 
-  const renderTopics = () => {
-    const list = document.getElementById("topic-cards-list");
-    const q = (document.getElementById("topic-search-input").value || "").trim().toLowerCase();
-    const stFilter = document.getElementById("topic-status-filter").value;
-
-    const filtered = (subj.topics || []).filter((t) => {
-      const ts = state.topics[t.id];
-      if (stFilter !== "ALL" && ts.status !== stFilter) return false;
-      if (!q) return true;
-      return `${t.title} ${(t.subtopics || []).join(" ")}`.toLowerCase().includes(q);
+    const chapDrawer = details.querySelector(".chap-notes-drawer");
+    details.querySelector(".toggle-chap-notes-btn")?.addEventListener("click", () => {
+      chapDrawer.hidden = !chapDrawer.hidden;
+      if (!chapDrawer.hidden && !chapDrawer.dataset.mounted) {
+        chapDrawer.dataset.mounted = "1";
+        mountNotesAndLinksEditor(chapDrawer, {
+          title: `${ch.title} — Chapter Notes & Links`,
+          noteObj: state.chapterNotes[ch.id].notes,
+          linksArr: state.chapterNotes[ch.id].links,
+          onSave: () => saveState(state),
+        });
+      }
     });
 
-    if (filtered.length === 0) {
-      list.innerHTML = `<p class="muted">No topics match this filter.</p>`;
-      return;
+    const tList = details.querySelector(".chapter-topic-list");
+    for (const top of chTopics) {
+      const seqLabel = seqMap.get(top.id) || "Remaining";
+      const qc = getTopicQuestionCounts(top, state);
+      const isSelected = top.id === activeEntry.topic.id;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `syllabus-topic-btn${isSelected ? " active" : ""}`;
+      const badgeCls =
+        seqLabel === "Completed"
+          ? "ok"
+          : seqLabel === "Current topic"
+          ? "accent"
+          : seqLabel === "Up next"
+          ? "warn"
+          : "";
+      btn.innerHTML = `
+        <div class="syl-top-title">${escapeHtml(top.title)}</div>
+        <div class="syl-top-meta">
+          <span class="badge-pill ${badgeCls}">${escapeHtml(seqLabel)}</span>
+          <span class="muted">Qs: ${qc.solved}/${qc.total}</span>
+        </div>
+      `;
+      btn.addEventListener("click", () => {
+        renderSubjectView(root, {
+          subjectId,
+          params: { topicId: top.id, questionIndex: 0 },
+          curriculum,
+          state,
+          onStateChange,
+        });
+      });
+      tList.appendChild(btn);
     }
 
-    list.innerHTML = "";
-    for (const t of filtered) {
-      const ts = state.topics[t.id];
-      const isTimerActive = state.activeTimer.topic_id === t.id;
-      const clockText = isTimerActive ? formatDurationMs(getElapsedMs(state.activeTimer)) : "00:00:00";
+    chapMount.appendChild(details);
+  }
 
-      const card = document.createElement("article");
-      card.className = "topic-card";
-      card.innerHTML = `
+  // Render the Clean 8-Section Topic Page
+  const renderTopicPage = () => {
+    const t = activeEntry.topic;
+    const ts = state.topics[t.id];
+    const seqLabel = seqMap.get(t.id) || "Remaining";
+    const qc = getTopicQuestionCounts(t, state);
+    const nextEntry = getNextTopicInSubject(subj, t.id);
+
+    const allQuestions = t.questions || [];
+    const displayPool = revisitIncorrectOnly
+      ? allQuestions.filter((q) => {
+          const st = state.questionProgress[q.id]?.status;
+          return st === "Needs revision" || st === "Attempted";
+        })
+      : allQuestions;
+
+    if (qIdx >= displayPool.length) qIdx = Math.max(0, displayPool.length - 1);
+    const activeQ = displayPool[qIdx] || null;
+    const activeQP = activeQ ? getOrCreateQuestionProgress(state, activeQ.id) : null;
+
+    const isTimerActive = state.activeTimer.topic_id === t.id;
+    const clockText = isTimerActive ? formatDurationMs(getElapsedMs(state.activeTimer)) : "00:00:00";
+
+    const ws = document.getElementById("topic-workspace");
+    ws.innerHTML = `
+      <article class="card">
         <div class="topic-card-top">
           <div>
-            <h3>${escapeHtml(t.title)}</h3>
-            <div class="topic-subtopics">
-              ${(t.subtopics || []).map((sub) => `<span class="badge-pill">${escapeHtml(sub)}</span>`).join("")}
+            <div class="qbank-badges">
+              <span class="badge-pill">${escapeHtml(activeEntry.chapter.title)}</span>
+              <span class="badge-pill">${escapeHtml(seqLabel)}</span>
+              ${ts.needs_revision ? `<span class="badge-pill diff-medium">Flagged for Revision</span>` : ""}
+              <span class="badge-pill">${Number(ts.actual_hours || 0).toFixed(2)}h spent</span>
             </div>
-            <p class="muted topic-assign">Assignment: ${escapeHtml(t.assignment || "")}</p>
+            <h2 style="margin-top:0.35rem">${escapeHtml(t.title)}</h2>
           </div>
+
           <div class="topic-timer-box">
             <span class="timer-clock" data-topic-clock="${escapeHtml(t.id)}">${clockText}</span>
-            <button type="button" class="btn btn-primary btn-xs topic-timer-start">
-              ${isTimerActive && state.activeTimer.running ? "⏸ Pause" : "▶ Study Timer"}
+            <button id="t-timer-toggle" type="button" class="btn btn-secondary btn-xs">
+              ${isTimerActive && state.activeTimer.running ? "⏸ Pause" : "▶ Optional Timer"}
             </button>
-            ${
-              isTimerActive
-                ? `<button type="button" class="btn btn-secondary btn-xs topic-timer-stop">⏹ Log</button>`
-                : ""
-            }
+            ${isTimerActive ? `<button id="t-timer-stop" type="button" class="btn btn-primary btn-xs">⏹ Log</button>` : ""}
           </div>
         </div>
+      </article>
 
-        <div class="topic-fields-grid">
-          <label>Status
-            <select class="t-field" data-prop="status">
-              ${(curriculum.statuses || [])
-                .map((st) => `<option value="${st}" ${ts.status === st ? "selected" : ""}>${st}</option>`)
-                .join("")}
-            </select>
-          </label>
-          <label>Planned (h)
-            <input type="number" step="0.5" min="0" class="t-field" data-prop="planned_hours" value="${ts.planned_hours}" />
-          </label>
-          <label>Actual (h)
-            <input type="number" step="0.1" min="0" class="t-field" data-prop="actual_hours" value="${ts.actual_hours}" />
-          </label>
-          <label>Completion %
-            <input type="number" min="0" max="100" class="t-field" data-prop="completion_pct" value="${ts.completion_pct}" />
-          </label>
-          <label>Start Date
-            <input type="date" class="t-field" data-prop="start_date" value="${escapeHtml(ts.start_date || "")}" />
-          </label>
-          <label>Target Date
-            <input type="date" class="t-field" data-prop="target_date" value="${escapeHtml(ts.target_date || "")}" />
-          </label>
-          <label>Q Attempted
-            <input type="number" min="0" class="t-field" data-prop="questions_attempted" value="${ts.questions_attempted}" />
-          </label>
-          <label>Q Solved
-            <input type="number" min="0" class="t-field" data-prop="questions_solved" value="${ts.questions_solved}" />
-          </label>
-          <label>Confidence (1–5)
-            <input type="number" min="1" max="5" class="t-field" data-prop="confidence" value="${ts.confidence}" />
-          </label>
-          <label>Last Studied
-            <input type="date" class="t-field" data-prop="last_studied" value="${escapeHtml(ts.last_studied || "")}" />
-          </label>
-          <label>Next Revision
-            <input type="date" class="t-field" data-prop="next_revision" value="${escapeHtml(ts.next_revision || "")}" />
-          </label>
-          <label class="assess-check">
-            <input type="checkbox" class="t-assess-check" ${ts.assessment_passed ? "checked" : ""} />
-            Assessment Passed (needed for MASTERED)
+      <!-- 1. Learn Concept -->
+      <article class="card">
+        <h3>1. Learn Concept</h3>
+        <div class="topic-subtopics" style="margin-bottom:0.65rem">
+          ${(t.subtopics || []).map((s) => `<span class="badge-pill">${escapeHtml(s)}</span>`).join("")}
+        </div>
+        <p>${escapeHtml(t.concept_lesson)}</p>
+        <details>
+          <summary>Revision Summary &amp; Curated Resources</summary>
+          <p class="muted" style="margin-top:0.45rem">${escapeHtml(t.revision_summary)}</p>
+          ${
+            (t.resources || []).length
+              ? `<div class="platform-links" style="margin-top:0.5rem">
+                  ${t.resources.map((r) => `<a class="chip-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>`).join("")}
+                </div>`
+              : ""
+          }
+        </details>
+      </article>
+
+      <!-- 2. Examples -->
+      <article class="card">
+        <h3>2. Examples</h3>
+        <pre class="qb-code"><code>${escapeHtml(t.example)}</code></pre>
+      </article>
+
+      <!-- 3. Practice Questions (Sequential Runner) -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3>3. Practice Questions (${qc.solved} / ${qc.total} solved)</h3>
+            <p class="muted">Sequential mastery — work through each question and mark your status manually</p>
+          </div>
+          <label class="assess-check" style="font-size:0.82rem; display:flex; align-items:center; gap:0.4rem;">
+            <input id="revisit-wrong-chk" type="checkbox" ${revisitIncorrectOnly ? "checked" : ""} />
+            Revisit Incorrect / Needs Revision Only
           </label>
         </div>
 
         ${
-          (t.resources || []).length
-            ? `<div class="platform-links">
-                <span class="muted">Curated Resources:</span>
-                ${t.resources
-                  .map(
-                    (r) =>
-                      `<a class="chip-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>`
-                  )
-                  .join("")}
-              </div>`
-            : ""
+          !activeQ
+            ? `<p class="muted">${
+                revisitIncorrectOnly
+                  ? "No questions marked Attempted or Needs revision in this topic."
+                  : "No questions listed for this topic."
+              }</p>`
+            : `
+          <div class="q-runner-box">
+            <div class="q-runner-head">
+              <div class="qbank-badges">
+                <span class="badge-pill">Question ${qIdx + 1} of ${displayPool.length}</span>
+                <span class="badge-pill diff-${String(activeQ.difficulty || "medium").toLowerCase()}">${escapeHtml(activeQ.difficulty)}</span>
+                <span class="badge-pill">${escapeHtml(activeQ.source)}</span>
+              </div>
+              <div class="day-nav-btns">
+                <button id="q-bookmark-btn" type="button" class="btn btn-secondary btn-xs">
+                  ${activeQP.bookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+                </button>
+                <a class="btn btn-primary btn-xs" href="${escapeHtml(activeQ.url)}" target="_blank" rel="noopener noreferrer">
+                  Solve Practice Link ↗
+                </a>
+              </div>
+            </div>
+
+            <h4 class="q-runner-title">${escapeHtml(activeQ.title)}</h4>
+
+            <div class="q-runner-controls">
+              <label>My Attempt Status:
+                <select id="q-status-sel">
+                  ${(curriculum.question_statuses || ["Not attempted", "Attempted", "Solved", "Needs revision"])
+                    .map((st) => `<option value="${st}" ${activeQP.status === st ? "selected" : ""}>${st}</option>`)
+                    .join("")}
+                </select>
+              </label>
+            </div>
+
+            <details>
+              <summary>Show Explanation / Solution Approach</summary>
+              <p style="margin-top:0.45rem">${escapeHtml(activeQ.explanation)}</p>
+            </details>
+
+            <div class="note-field" style="margin-top:0.65rem">
+              <label>My Notes for Question ${qIdx + 1}:</label>
+              <textarea id="q-note-input" rows="2" placeholder="Approach, edge cases, mistakes made...">${escapeHtml(activeQP.notes || "")}</textarea>
+            </div>
+
+            <div class="q-runner-nav">
+              <button id="q-prev-btn" type="button" class="btn btn-secondary btn-sm" ${qIdx <= 0 ? "disabled" : ""}>← Previous Question</button>
+              <button id="q-next-btn" type="button" class="btn btn-secondary btn-sm" ${qIdx >= displayPool.length - 1 ? "disabled" : ""}>Next Question →</button>
+            </div>
+          </div>
+        `
         }
 
-        <div class="topic-card-actions">
-          <button type="button" class="btn btn-secondary btn-sm toggle-topic-notes-btn">
-            📝 Notes &amp; MY NOTES Links (${(ts.links || []).length} links)
-          </button>
+        <details style="margin-top:0.85rem">
+          <summary>View All ${allQuestions.length} Questions in This Topic</summary>
+          <div class="rev-list" style="margin-top:0.55rem">
+            ${allQuestions
+              .map((qItem, i) => {
+                const st = state.questionProgress[qItem.id]?.status || "Not attempted";
+                return `
+                <div class="rev-item-row">
+                  <span><strong>#${i + 1}</strong> ${escapeHtml(qItem.title)} <span class="muted">(${escapeHtml(qItem.difficulty)} · ${escapeHtml(qItem.source)})</span></span>
+                  <div class="day-nav-btns">
+                    <span class="badge-pill">${escapeHtml(st)}</span>
+                    <button type="button" class="btn btn-secondary btn-xs jump-q-btn" data-qidx="${i}">Open</button>
+                  </div>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </details>
+      </article>
+
+      <!-- 4. Interview Questions -->
+      <article class="card">
+        <h3>4. Interview Questions</h3>
+        <ul style="margin:0.4rem 0 0; padding-left:1.2rem;">
+          ${(t.interview_questions || []).map((iq) => `<li>${escapeHtml(iq)}</li>`).join("")}
+        </ul>
+      </article>
+
+      <!-- 5. Practical Assignment -->
+      <article class="card">
+        <h3>5. Practical Assignment</h3>
+        <p>${escapeHtml(t.practical_exercise)}</p>
+      </article>
+
+      <!-- 6. My Notes & 7. My Resource Links -->
+      <article class="card" id="topic-notes-mount"></article>
+
+      <!-- 8. Mark Complete -->
+      <article class="card topic-complete-bar">
+        <div>
+          <h3>8. Mark Complete</h3>
+          <p class="muted">Move forward when you are ready — self-paced with no forced schedule</p>
         </div>
-        <div class="topic-notes-drawer" hidden></div>
-      `;
-
-      card.querySelector(".topic-timer-start")?.addEventListener("click", () => {
-        if (state.activeTimer.topic_id === t.id && state.activeTimer.running) {
-          pauseTopicTimer(state);
-        } else {
-          startTopicTimer(state, subjectId, t.id);
-        }
-        onStateChange();
-      });
-
-      card.querySelector(".topic-timer-stop")?.addEventListener("click", () => {
-        stopAndLogTimer(state);
-        onStateChange();
-      });
-
-      card.querySelectorAll(".t-field").forEach((inp) => {
-        inp.addEventListener("change", () => {
-          const prop = inp.getAttribute("data-prop");
-          if (prop === "status") {
-            const res = applyTopicStatusChange(ts, inp.value, state.revisionIntervals, todayIso());
-            const msgEl = document.getElementById("topic-feedback-msg");
-            if (!res.allowed && msgEl) {
-              msgEl.textContent = `⚠ ${t.title}: ${res.reason}`;
-              inp.value = ts.status;
-            } else if (msgEl) {
-              msgEl.textContent = "";
-            }
-          } else if (inp.type === "number") {
-            ts[prop] = Number(inp.value || 0);
-          } else {
-            ts[prop] = inp.value;
+        <div class="day-nav-btns">
+          <button id="flag-rev-btn" type="button" class="btn btn-secondary">
+            ${ts.needs_revision ? "✓ Flagged for Revision" : "Flag for Revision"}
+          </button>
+          <button id="mark-complete-btn" type="button" class="btn ${ts.completed ? "btn-secondary" : "btn-primary"}">
+            ${ts.completed ? "✓ Topic Completed" : "Mark Topic Complete"}
+          </button>
+          ${
+            nextEntry
+              ? `<button id="go-next-topic-btn" type="button" class="btn btn-primary">Next: ${escapeHtml(nextEntry.topic.title)} →</button>`
+              : ""
           }
-          saveState(state);
-          renderTopics();
-        });
-      });
+        </div>
+      </article>
+    `;
 
-      card.querySelector(".t-assess-check")?.addEventListener("change", (ev) => {
-        ts.assessment_passed = ev.target.checked;
+    // Wire timer
+    document.getElementById("t-timer-toggle")?.addEventListener("click", () => {
+      if (state.activeTimer.topic_id === t.id && state.activeTimer.running) {
+        pauseTopicTimer(state);
+      } else {
+        startTopicTimer(state, subjectId, t.id);
+      }
+      renderTopicPage();
+    });
+    document.getElementById("t-timer-stop")?.addEventListener("click", () => {
+      stopAndLogTimer(state);
+      onStateChange();
+    });
+
+    // Wire Question Runner
+    document.getElementById("revisit-wrong-chk")?.addEventListener("change", (ev) => {
+      revisitIncorrectOnly = ev.target.checked;
+      qIdx = 0;
+      renderTopicPage();
+    });
+
+    if (activeQ && activeQP) {
+      document.getElementById("q-status-sel")?.addEventListener("change", (ev) => {
+        activeQP.status = ev.target.value;
+        saveState(state);
+        renderTopicPage();
+      });
+      document.getElementById("q-bookmark-btn")?.addEventListener("click", () => {
+        activeQP.bookmarked = !activeQP.bookmarked;
+        saveState(state);
+        renderTopicPage();
+      });
+      document.getElementById("q-note-input")?.addEventListener("input", (ev) => {
+        activeQP.notes = ev.target.value;
         saveState(state);
       });
-
-      const drawer = card.querySelector(".topic-notes-drawer");
-      card.querySelector(".toggle-topic-notes-btn")?.addEventListener("click", () => {
-        drawer.hidden = !drawer.hidden;
-        if (!drawer.hidden && !drawer.dataset.mounted) {
-          drawer.dataset.mounted = "1";
-          mountNotesAndLinksEditor(drawer, {
-            title: `${t.title} — Topic Notes & Document Links`,
-            noteObj: ts.notes,
-            linksArr: ts.links,
-            onSave: () => saveState(state),
-          });
+      document.getElementById("q-prev-btn")?.addEventListener("click", () => {
+        if (qIdx > 0) {
+          qIdx -= 1;
+          renderTopicPage();
         }
       });
-
-      list.appendChild(card);
+      document.getElementById("q-next-btn")?.addEventListener("click", () => {
+        if (qIdx < displayPool.length - 1) {
+          qIdx += 1;
+          renderTopicPage();
+        }
+      });
     }
+
+    ws.querySelectorAll(".jump-q-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        revisitIncorrectOnly = false;
+        qIdx = Number(b.getAttribute("data-qidx") || 0);
+        renderTopicPage();
+      });
+    });
+
+    // Wire 6 & 7: My Notes & My Resource Links
+    mountNotesAndLinksEditor(document.getElementById("topic-notes-mount"), {
+      title: `6. My Notes & 7. My Resource Links — ${t.title}`,
+      noteObj: ts.notes,
+      linksArr: ts.links,
+      onSave: () => saveState(state),
+    });
+
+    // Wire 8: Mark Complete & Flag for Revision
+    document.getElementById("flag-rev-btn")?.addEventListener("click", () => {
+      ts.needs_revision = !ts.needs_revision;
+      saveState(state);
+      renderTopicPage();
+    });
+
+    document.getElementById("mark-complete-btn")?.addEventListener("click", () => {
+      ts.completed = !ts.completed;
+      if (ts.completed && nextEntry) {
+        state.lastPosition = {
+          subjectId,
+          chapterId: nextEntry.chapter.id,
+          topicId: nextEntry.topic.id,
+          questionIndex: 0,
+        };
+      }
+      saveState(state);
+      onStateChange();
+    });
+
+    document.getElementById("go-next-topic-btn")?.addEventListener("click", () => {
+      if (!nextEntry) return;
+      renderSubjectView(root, {
+        subjectId,
+        params: { topicId: nextEntry.topic.id, questionIndex: 0 },
+        curriculum,
+        state,
+        onStateChange,
+      });
+    });
   };
 
-  document.getElementById("topic-search-input")?.addEventListener("input", renderTopics);
-  document.getElementById("topic-status-filter")?.addEventListener("change", renderTopics);
-  renderTopics();
+  renderTopicPage();
 }

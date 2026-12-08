@@ -1,70 +1,68 @@
 /**
- * Part K: Command Centre Overview Dashboard + Quick Subject & Module Cards.
+ * Simple Self-Paced Main Dashboard for LUNA's Centre.
  */
 
-import { computeAnalytics, getRevisionBuckets, recommendNextActions } from "./engine.js";
-import { todayIso } from "./store.js";
+import { computeSelfPacedSummary, getContinueTarget, getTopicQuestionCounts } from "./engine.js";
+import { saveState } from "./store.js";
 import { escapeHtml } from "./ui_shared.js";
 
-export function renderOverviewView(root, { curriculum, state, submissions, onNavigate }) {
-  const today = todayIso();
-  const analytics = computeAnalytics(curriculum, state, submissions);
-  const revisions = getRevisionBuckets(curriculum, state, today);
-  const nextActions = recommendNextActions(curriculum, state, today);
-
-  const overdueReminders = (state.reminders || []).filter(
-    (r) => !r.completed && r.due_at && r.due_at.slice(0, 10) < today
-  );
-  const todayReminders = (state.reminders || []).filter(
-    (r) => !r.completed && r.due_at && r.due_at.slice(0, 10) === today
-  );
-  const upcomingMocks = (state.reminders || []).filter(
-    (r) => !r.completed && /interview|assessment|contest|deadline/i.test(`${r.category} ${r.title}`)
-  );
+export function renderOverviewView(root, { curriculum, state, onNavigate, onStateChange }) {
+  const summary = computeSelfPacedSummary(curriculum, state);
+  const target = getContinueTarget(curriculum, state);
+  const qCounts = target ? getTopicQuestionCounts(target.topic, state) : { solved: 0, total: 0 };
 
   root.innerHTML = `
-    <section class="card hero-overview">
-      <div class="card-header">
+    <section class="card hero-continue-card">
+      <div class="continue-main">
         <div>
-          <h2>Command Centre Overview</h2>
-          <p class="muted">Industry-readiness telemetry across all 16 subjects, projects, revisions, and interviews</p>
+          <span class="badge-pill">Resume From Last Position</span>
+          <h2>${target ? escapeHtml(target.topic.title) : "All Topics Completed"}</h2>
+          <p class="muted">
+            ${
+              target
+                ? `Current Subject: <strong>${escapeHtml(target.subject.title)}</strong> · Current Chapter: <strong>${escapeHtml(target.chapter.title)}</strong> · Questions: ${qCounts.solved} / ${qCounts.total} solved`
+                : "You have completed the full syllabus. Revisit any topic or question at your own pace."
+            }
+          </p>
         </div>
-        <div class="readiness-pill">
-          Industry Readiness: <strong>${analytics.industryReadiness}%</strong>
-        </div>
+        ${
+          target
+            ? `<button id="continue-learning-btn" type="button" class="btn btn-primary">▶ Continue Learning</button>`
+            : `<button id="continue-learning-btn" type="button" class="btn btn-primary">Open Revision</button>`
+        }
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Planned Hours</span>
-          <strong class="kpi-val">${analytics.totalPlannedHours}h</strong>
-          <span class="muted">Editable across 16 subjects</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Completed Hours</span>
-          <strong class="kpi-val">${analytics.totalActualHours}h</strong>
-          <span class="muted">${analytics.remainingHours}h remaining</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Weekly Hours</span>
-          <strong class="kpi-val">${analytics.hoursThisWeek}h</strong>
-          <span class="muted">Target ${state.planner.weekly_target_hours}h/wk · ${analytics.avgDailyHours}h/day avg</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Syllabus Completion</span>
-          <strong class="kpi-val">${analytics.syllabusPct}%</strong>
-          <span class="muted">${analytics.masteredTopics} / ${analytics.totalTopics} topics mastered</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Questions Tracked</span>
-          <strong class="kpi-val">${analytics.qMastered} / ${analytics.qTotal}</strong>
-          <span class="muted">${analytics.qAttempted} attempted · ${analytics.cpSolved} CP synced</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Projects Completed</span>
-          <strong class="kpi-val">${analytics.projectsCompleted} / ${analytics.projectsTotal}</strong>
-          <span class="muted">Flagships + ML/GenAI builds</span>
-        </div>
+      <div class="progress-wrap" style="margin-top:0.85rem; margin-bottom:0;">
+        <div class="progress-bar"><div class="progress-fill" style="width:${summary.overallPct}%"></div></div>
+        <span class="progress-text">Overall Learning Progress: <strong>${summary.overallPct}%</strong> (${summary.completedTopics} / ${summary.totalTopics} topics)</span>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Overall Progress</span>
+        <strong class="kpi-val">${summary.overallPct}%</strong>
+        <span class="muted">${summary.completedTopics} / ${summary.totalTopics} topics complete</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Questions Completed</span>
+        <strong class="kpi-val">${summary.solvedQuestions} / ${summary.totalQuestions}</strong>
+        <span class="muted">${summary.wrongOrReviseQuestions} to revisit</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Bookmarked Questions</span>
+        <strong class="kpi-val">${summary.bookmarkedQuestions}</strong>
+        <button type="button" class="chip-link nav-jump-btn" data-nav="revision">Open Bookmarks →</button>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Topics Needing Revision</span>
+        <strong class="kpi-val">${summary.topicsNeedingRevision}</strong>
+        <button type="button" class="chip-link nav-jump-btn" data-nav="revision">Revise When Ready →</button>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Study Hours</span>
+        <strong class="kpi-val">${summary.totalStudyHours}h</strong>
+        <span class="muted">Today: ${summary.todayStudyHours}h${state.optionalDailyHours > 0 ? ` · Optional goal: ${state.optionalDailyHours}h` : ""}</span>
       </div>
     </section>
 
@@ -72,24 +70,32 @@ export function renderOverviewView(root, { curriculum, state, submissions, onNav
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>🎯 WHAT SHOULD I DO NEXT?</h2>
-            <p class="muted">Prioritized automatically from overdue revisions, weak subjects, and pending topics</p>
+            <h2>All Subjects (${summary.subjectSummaries.length})</h2>
+            <p class="muted">Ordered self-paced syllabus — pick up anywhere at your own pace</p>
+          </div>
+          <div class="subj-target-editor">
+            <label title="Optional personal daily study goal (0 = none)">Optional Daily Goal (h):
+              <input id="opt-daily-goal-inp" type="number" min="0" max="16" step="0.5" value="${state.optionalDailyHours || 0}" />
+            </label>
+            <button id="save-opt-goal-btn" type="button" class="btn btn-secondary btn-xs">Save</button>
           </div>
         </div>
-        <div class="action-feed">
-          ${nextActions
+
+        <div class="subject-nav-grid">
+          ${summary.subjectSummaries
             .map(
-              (act) => `
-            <div class="action-card">
-              <div>
-                <span class="badge-pill">${escapeHtml(act.priority)}</span>
-                <div class="action-title">${escapeHtml(act.title)}</div>
-                <div class="muted">${escapeHtml(act.reason)}</div>
+              (s) => `
+            <button type="button" class="subj-dash-card nav-jump-btn" data-nav="subject:${escapeHtml(s.id)}">
+              <div class="subj-dash-top">
+                <strong>${escapeHtml(s.nav_label)}</strong>
+                <span class="badge-pill">${s.pct}%</span>
               </div>
-              <button type="button" class="btn btn-primary btn-sm nav-jump-btn" data-nav="${escapeHtml(act.targetView)}">
-                ${escapeHtml(act.cta)} →
-              </button>
-            </div>`
+              <div class="progress-bar"><div class="progress-fill" style="width:${s.pct}%"></div></div>
+              <div class="subj-dash-meta">
+                <span>${s.topics_done}/${s.topics_total} topics</span>
+                <span>${s.questions_solved}/${s.questions_total} Qs · ${s.actual_hours}h</span>
+              </div>
+            </button>`
             )
             .join("")}
         </div>
@@ -98,83 +104,52 @@ export function renderOverviewView(root, { curriculum, state, submissions, onNav
       <article class="card">
         <div class="card-header">
           <div>
-            <h2>Today's Pulse &amp; Deadlines</h2>
-            <p class="muted">${today}</p>
+            <h2>CP, Contests &amp; Practice Portals</h2>
+            <p class="muted">Your connected coding accounts, solved archive, hackathons &amp; tutorials</p>
           </div>
         </div>
         <div class="pulse-list">
           <div class="pulse-row">
-            <span>Today's Revisions</span>
-            <button type="button" class="chip-link nav-jump-btn" data-nav="revision">${revisions.today.length} due today · ${revisions.overdue.length} overdue →</button>
+            <span><strong>CP &amp; DSA Practice Dashboard</strong></span>
+            <button type="button" class="btn btn-primary btn-sm nav-jump-btn" data-nav="cp-hub">Open CP &amp; DSA →</button>
           </div>
           <div class="pulse-row">
-            <span>Overdue &amp; Today Reminders</span>
-            <button type="button" class="chip-link nav-jump-btn" data-nav="planner">${overdueReminders.length} overdue · ${todayReminders.length} today →</button>
+            <span><strong>All Questions (Sequential Search)</strong></span>
+            <button type="button" class="btn btn-secondary btn-sm nav-jump-btn" data-nav="qbank">Question Bank →</button>
           </div>
           <div class="pulse-row">
-            <span>Upcoming Assessments / Interviews</span>
-            <button type="button" class="chip-link nav-jump-btn" data-nav="interviews">${upcomingMocks.length} scheduled →</button>
+            <span><strong>Simple Revision (3 Queues)</strong></span>
+            <button type="button" class="btn btn-secondary btn-sm nav-jump-btn" data-nav="revision">Revision →</button>
           </div>
           <div class="pulse-row">
-            <span>Daily CP &amp; Hackathons Hub</span>
-            <button type="button" class="chip-link nav-jump-btn" data-nav="cp-hub">Open CP, Kaggle &amp; Unstop →</button>
+            <span><strong>Notes &amp; Resource Library</strong></span>
+            <button type="button" class="btn btn-secondary btn-sm nav-jump-btn" data-nav="notes">Notes Library →</button>
           </div>
-        </div>
-
-        <h3 class="subhead-sm">Weakest Subjects</h3>
-        <div class="weak-list">
-          ${analytics.weakestSubjects
-            .map(
-              (s) => `
-            <button type="button" class="weak-row nav-jump-btn" data-nav="subject:${escapeHtml(s.id)}">
-              <span>${escapeHtml(s.title)}</span>
-              <span class="muted">Conf ${s.avg_confidence}/5 · ${s.completion_pct}%</span>
-            </button>`
-            )
-            .join("")}
+          <div class="pulse-row">
+            <span><strong>Projects &amp; Interviews</strong></span>
+            <div class="day-nav-btns">
+              <button type="button" class="btn btn-secondary btn-xs nav-jump-btn" data-nav="projects">Projects</button>
+              <button type="button" class="btn btn-secondary btn-xs nav-jump-btn" data-nav="interviews">Interviews</button>
+            </div>
+          </div>
         </div>
       </article>
     </section>
-
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <h2>Subject-Wise Progress &amp; Command Navigation</h2>
-          <p class="muted">Click any subject or workspace module to open its dashboard</p>
-        </div>
-      </div>
-
-      <div class="subject-nav-grid">
-        ${analytics.subjectStats
-          .map(
-            (s) => `
-          <button type="button" class="subj-dash-card nav-jump-btn" data-nav="${s.id === "dsa" ? "cp-hub" : `subject:${escapeHtml(s.id)}`}">
-            <div class="subj-dash-top">
-              <strong>${escapeHtml(s.nav_label)}</strong>
-              <span class="badge-pill">${s.completion_pct}%</span>
-            </div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${s.completion_pct}%"></div></div>
-            <div class="subj-dash-meta">
-              <span>${s.actual_hours}h / ${s.target_hours}h</span>
-              <span>${s.topics_done}/${s.topics_total} topics</span>
-            </div>
-          </button>`
-          )
-          .join("")}
-      </div>
-
-      <div class="module-shortcuts">
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="cp-hub">⚡ Daily CP &amp; DSA Hub</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="qbank">❓ Unified Question Bank</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="projects">🚀 Projects &amp; Portfolio</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="interviews">🎤 Interview Prep</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="notes">📚 Notes &amp; Knowledge Library</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="revision">🔁 Revision Centre</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="planner">📅 Study Planner &amp; Reminders</button>
-        <button type="button" class="btn btn-secondary nav-jump-btn" data-nav="analytics">📊 Progress Analytics</button>
-      </div>
-    </section>
   `;
+
+  document.getElementById("continue-learning-btn")?.addEventListener("click", () => {
+    if (target) {
+      onNavigate(`subject:${target.subject.id}`, { topicId: target.topic.id });
+    } else {
+      onNavigate("revision");
+    }
+  });
+
+  document.getElementById("save-opt-goal-btn")?.addEventListener("click", () => {
+    state.optionalDailyHours = Math.max(0, Number(document.getElementById("opt-daily-goal-inp").value || 0));
+    saveState(state);
+    onStateChange();
+  });
 
   root.querySelectorAll(".nav-jump-btn").forEach((btn) => {
     btn.addEventListener("click", () => {

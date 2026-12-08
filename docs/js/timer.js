@@ -1,5 +1,5 @@
 /**
- * Persistent study-session timer that logs actual minutes into both topic actual_hours and studyLogs.
+ * Optional self-paced study timer. Never enforces deadlines or daily quotas.
  */
 
 import { saveState, todayIso } from "./store.js";
@@ -56,17 +56,12 @@ export function stopAndLogTimer(state) {
   if (topicId && elapsedMs >= 5000 && state.topics[topicId]) {
     const ts = state.topics[topicId];
     ts.actual_hours = Number((Number(ts.actual_hours || 0) + minutes / 60).toFixed(2));
-    ts.last_studied = todayIso();
-    if (!ts.start_date) ts.start_date = todayIso();
-    if (ts.status === "NOT STARTED") ts.status = "LEARNING";
-
     state.studyLogs.push({
       id: `log-${Date.now()}`,
       date: todayIso(),
       subject_id: subjectId,
       topic_id: topicId,
       minutes,
-      note: "Timed study session",
     });
   }
 
@@ -94,11 +89,18 @@ export function bindTimerTicker(state, curriculum, onLogged) {
     }
     banner.hidden = false;
     const subj = (curriculum.subjects || []).find((s) => s.id === t.subject_id);
-    const top = subj?.topics?.find((x) => x.id === t.topic_id);
+    let topTitle = t.topic_id;
+    for (const ch of subj?.chapters || []) {
+      const found = (ch.topics || []).find((x) => x.id === t.topic_id);
+      if (found) {
+        topTitle = found.title;
+        break;
+      }
+    }
     const labelEl = document.getElementById("global-timer-topic");
     const clockEl = document.getElementById("global-timer-clock");
     const pauseBtn = document.getElementById("global-timer-pause");
-    if (labelEl) labelEl.textContent = `${subj?.nav_label || t.subject_id} · ${top?.title || t.topic_id}`;
+    if (labelEl) labelEl.textContent = `${subj?.nav_label || t.subject_id} · ${topTitle}`;
     if (clockEl) clockEl.textContent = formatDurationMs(getElapsedMs(t));
     if (pauseBtn) pauseBtn.textContent = t.running ? "⏸ Pause" : "▶ Resume";
 
@@ -109,20 +111,27 @@ export function bindTimerTicker(state, curriculum, onLogged) {
     });
   };
 
-  document.getElementById("global-timer-pause")?.addEventListener("click", () => {
-    if (state.activeTimer.running) {
-      pauseTopicTimer(state);
-    } else if (state.activeTimer.topic_id) {
-      startTopicTimer(state, state.activeTimer.subject_id, state.activeTimer.topic_id);
-    }
-    renderBanner();
-  });
-
-  document.getElementById("global-timer-stop")?.addEventListener("click", () => {
-    stopAndLogTimer(state);
-    renderBanner();
-    if (onLogged) onLogged();
-  });
+  const pauseBtn = document.getElementById("global-timer-pause");
+  const stopBtn = document.getElementById("global-timer-stop");
+  if (pauseBtn && !pauseBtn.dataset.bound) {
+    pauseBtn.dataset.bound = "1";
+    pauseBtn.addEventListener("click", () => {
+      if (state.activeTimer.running) {
+        pauseTopicTimer(state);
+      } else if (state.activeTimer.topic_id) {
+        startTopicTimer(state, state.activeTimer.subject_id, state.activeTimer.topic_id);
+      }
+      renderBanner();
+    });
+  }
+  if (stopBtn && !stopBtn.dataset.bound) {
+    stopBtn.dataset.bound = "1";
+    stopBtn.addEventListener("click", () => {
+      stopAndLogTimer(state);
+      renderBanner();
+      if (onLogged) onLogged();
+    });
+  }
 
   renderBanner();
   intervalHandle = setInterval(renderBanner, 1000);

@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
-// Minimal in-memory localStorage polyfill for testing store.js in Node
 const memStorage = new Map();
 globalThis.localStorage = {
   getItem: (k) => (memStorage.has(k) ? memStorage.get(k) : null),
@@ -29,81 +28,78 @@ test("URL validation rejects unsafe/invalid links and accepts https", () => {
   assert.equal(store.validateHttpUrl("not-a-url").valid, false);
 });
 
-test("Persistence round-trips notes, external links, and topic updates", () => {
+test("Migrates and preserves existing v1 notes, links, hours, and progress", () => {
   localStorage.clear();
-  const state = store.loadState(curriculum);
-  state.topics["ml-05"].notes.body = "# Logistic Regression\n- Sigmoid output";
-  state.topics["ml-05"].notes.favorite = true;
-  state.topics["ml-05"].links.push({
-    id: "lk-1",
-    label: "Open my Google Docs notes",
-    url: "https://docs.google.com/document/d/demo",
-    category: "Google Docs",
-  });
-  store.saveState(state);
-
-  const reloaded = store.loadState(curriculum);
-  assert.equal(reloaded.topics["ml-05"].notes.favorite, true);
-  assert.equal(reloaded.topics["ml-05"].links.length, 1);
-  assert.equal(reloaded.topics["ml-05"].links[0].label, "Open my Google Docs notes");
-});
-
-test("MASTERED status enforces learning, practice, and assessment requirements", () => {
-  const state = store.createInitialState(curriculum);
-  const ts = state.topics["ml-04"];
-  const blocked = engine.applyTopicStatusChange(ts, "MASTERED", state.revisionIntervals, "2026-12-09");
-  assert.equal(blocked.allowed, false);
-  assert.equal(ts.status, "COMPLETED");
-
-  ts.completion_pct = 95;
-  ts.questions_solved = 2;
-  ts.assessment_passed = true;
-  const ok = engine.applyTopicStatusChange(ts, "MASTERED", state.revisionIntervals, "2026-12-09");
-  assert.equal(ok.allowed, true);
-  assert.equal(ts.status, "MASTERED");
-});
-
-test("Spaced repetition schedules intervals and flags weak <3 ratings", () => {
-  const state = store.createInitialState(curriculum);
-  const mlSubj = curriculum.subjects.find((s) => s.id === "ml");
-  const ml05 = mlSubj.topics.find((t) => t.id === "ml-05");
-  const ts = state.topics["ml-05"];
-
-  const weakOutcome = engine.recordTopicRevision(
-    ml05,
-    ts,
-    2,
-    state.revisionIntervals,
-    curriculum,
-    "2026-12-09"
+  localStorage.setItem(
+    store.STORAGE_KEY,
+    JSON.stringify({
+      version: 1,
+      topics: {
+        "ml-05": {
+          status: "COMPLETED",
+          actual_hours: 2.5,
+          notes: { body: "# Saved v1 Note", favorite: true },
+          links: [{ id: "l1", label: "My Doc", url: "https://docs.google.com/d/1", category: "Google Docs" }],
+        },
+      },
+      questionProgress: {
+        "ml-q5": { status: "MASTERED", notes: "Solved cleanly" },
+      },
+    })
   );
-  assert.equal(weakOutcome.needsRevision, true);
-  assert.equal(ts.status, "NEEDS REVISION");
-  assert.equal(weakOutcome.nextRevision, "2026-12-10");
-  assert.ok(weakOutcome.recommendedPrereqs.some((p) => p.id === "ml-04"));
-  assert.ok(weakOutcome.queuedQuestions.includes("qb-ml-1"));
 
-  const strongOutcome = engine.recordTopicRevision(
-    ml05,
-    ts,
-    5,
-    state.revisionIntervals,
-    curriculum,
-    "2026-12-10"
-  );
-  assert.equal(strongOutcome.needsRevision, false);
-  assert.equal(ts.status, "COMPLETED");
-  assert.equal(strongOutcome.nextRevision, "2026-12-13");
+  const migrated = store.loadState(curriculum);
+  assert.equal(migrated.topics["ml-05"].completed, true);
+  assert.equal(migrated.topics["ml-05"].actual_hours, 2.5);
+  assert.equal(migrated.topics["ml-05"].notes.body, "# Saved v1 Note");
+  assert.equal(migrated.topics["ml-05"].notes.favorite, true);
+  assert.equal(migrated.topics["ml-05"].links.length, 1);
+  assert.equal(migrated.questionProgress["ml-q5"].status, "Solved");
 });
 
-test("Weekly schedule respects daily available hours and generates next actions", () => {
+test("Sequential progression classifies Completed, Current topic, Up next, Remaining", () => {
+  localStorage.clear();
   const state = store.createInitialState(curriculum);
-  const schedule = engine.generateWeeklySchedule(curriculum, state, "2026-12-09");
-  assert.equal(Object.keys(schedule).length, 7);
-  for (const dayInfo of Object.values(schedule)) {
-    assert.ok(dayInfo.planned_minutes <= dayInfo.available_minutes);
-    assert.ok(dayInfo.sessions.length > 0);
-  }
-  const actions = engine.recommendNextActions(curriculum, state, "2026-12-09");
-  assert.ok(actions.length >= 2);
+  const py = curriculum.subjects.find((s) => s.id === "python");
+  state.topics["py-core"].completed = true;
+
+  const seq = engine.classifySubjectSequence(py, state);
+  assert.equal(seq.get("py-core"), "Completed");
+  assert.equal(seq.get("py-collections"), "Current topic");
+  assert.equal(seq.get("py-oop"), "Up next");
+  assert.equal(seq.get("py-func"), "Remaining");
+
+  const resume = engine.getContinueTarget(curriculum, state);
+  assert.equal(resume.topic.id, "py-collections");
+  state.lastPosition.topicId = "py-oop";
+  const resume2 = engine.getContinueTarget(curriculum, state);
+  assert.equal(resume2.topic.id, "py-oop");
+});
+
+test("Three-category Revision Centre and optional spaced repetition work without forced dates", () => {
+  const state = store.createInitialState(curriculum);
+  state.topics["ml-05"].needs_revision = true;
+  state.questionProgress["py-q2"] = { status: "Needs revision", notes: "Check O(n)", bookmarked: true };
+
+  const queues = engine.getRevisionQueues(curriculum, state);
+  assert.equal(queues.revisionTopics.length, 1);
+  assert.equal(queues.wrongQuestions.length, 1);
+  assert.equal(queues.bookmarkedQuestions.length, 1);
+
+  const res = engine.recordOptionalRevision(state.topics["ml-05"], 4, state.revisionIntervals);
+  assert.equal(res.needsRevision, false);
+  assert.equal(res.suggestedGapDays, 3);
+});
+
+test("Self-paced summary aggregates topic, question, bookmark, and hour counts", () => {
+  const state = store.createInitialState(curriculum);
+  state.topics["py-core"].completed = true;
+  state.topics["py-core"].actual_hours = 1.5;
+  state.questionProgress["py-q1"] = { status: "Solved", notes: "", bookmarked: true };
+
+  const summary = engine.computeSelfPacedSummary(curriculum, state);
+  assert.equal(summary.completedTopics, 1);
+  assert.equal(summary.solvedQuestions, 1);
+  assert.equal(summary.bookmarkedQuestions, 1);
+  assert.equal(summary.totalStudyHours, 1.5);
 });

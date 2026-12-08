@@ -297,21 +297,34 @@ class SyncTests(unittest.TestCase):
                 self.assertTrue(q.get(field))
             self.assertTrue(q["url"].startswith("https://"))
 
-    def test_curriculum_json_schema_and_650h_allocation(self) -> None:
+    def test_curriculum_json_schema_and_20_subjects(self) -> None:
         curr_path = ROOT_DIR / "docs" / "data" / "curriculum.json"
         self.assertTrue(curr_path.exists())
         curr = json.loads(curr_path.read_text(encoding="utf-8"))
 
-        self.assertEqual(curr.get("total_target_hours"), 650)
-        self.assertEqual(curr.get("weekly_target_hours"), 25)
-        self.assertEqual(curr.get("revision_intervals_days"), [1, 3, 7, 14, 30])
+        self.assertEqual(curr.get("brand"), "LUNA's Centre")
+        self.assertEqual(curr.get("owner"), "Ratna Singh")
+        self.assertEqual(
+            curr.get("question_statuses"),
+            ["Not attempted", "Attempted", "Solved", "Needs revision"],
+        )
 
         subjects = curr.get("subjects", [])
-        self.assertEqual(len(subjects), 16)
-        self.assertEqual(sum(s["target_hours"] for s in subjects), 650)
+        self.assertEqual(len(subjects), 20)
+        for subj in subjects:
+            chapters = subj.get("chapters", [])
+            self.assertGreaterEqual(len(chapters), 1)
+            for ch in chapters:
+                for top in ch.get("topics", []):
+                    for field in ("id", "title", "concept_lesson", "example", "practical_exercise", "revision_summary"):
+                        self.assertTrue(top.get(field))
+                    self.assertGreaterEqual(len(top.get("questions", [])), 1)
+                    for q in top["questions"]:
+                        self.assertTrue(q["url"].startswith("https://"))
 
         ml = next(s for s in subjects if s["id"] == "ml")
-        self.assertEqual(len(ml["topics"]), 30)
+        ml_topics = [t for ch in ml["chapters"] for t in ch["topics"]]
+        self.assertEqual(len(ml_topics), 30)
 
         proj_names = {p["name"] for p in curr.get("projects", [])}
         for required in ("TalentBridge AI", "LUNA", "IIT Ropar InstiMart", "AegisAML"):

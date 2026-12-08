@@ -1,174 +1,206 @@
 /**
- * Part G: Spaced Repetition & Revision Centre (1, 3, 7, 14, 30 days adjustable + 1-5 rating + Weakest 10 + SVG accuracy chart).
+ * Simple Revision Centre: 3 categories (Wrong/Needs Revision Questions, Topics to Revise, Bookmarked Questions)
+ * + optional spaced-repetition self-check without forced dates or overdue warnings.
  */
 
-import { getRevisionBuckets, recordTopicRevision } from "./engine.js";
-import { saveState, todayIso } from "./store.js";
+import { getRevisionQueues, recordOptionalRevision } from "./engine.js";
+import { saveState } from "./store.js";
 import { escapeHtml } from "./ui_shared.js";
 
-function renderAccuracySvg(ratings) {
-  if (!ratings.length) {
-    return `<p class="muted">Complete your first revision check-in below to populate your revision accuracy chart.</p>`;
-  }
-  const recent = ratings.slice(-20);
-  const w = 480;
-  const h = 110;
-  const step = recent.length > 1 ? (w - 40) / (recent.length - 1) : 0;
-  const pts = recent
-    .map((r, i) => {
-      const x = 20 + i * step;
-      const y = h - 18 - ((Number(r.rating || 3) - 1) / 4) * (h - 36);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-
-  return `
-    <svg viewBox="0 0 ${w} ${h}" class="rev-chart" role="img" aria-label="Revision rating trend">
-      <line x1="20" y1="${h - 18}" x2="${w - 20}" y2="${h - 18}" stroke="var(--border)" />
-      <line x1="20" y1="${h / 2}" x2="${w - 20}" y2="${h / 2}" stroke="var(--border)" stroke-dasharray="4 4" />
-      <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts}" />
-      ${recent
-        .map((r, i) => {
-          const x = 20 + i * step;
-          const y = h - 18 - ((Number(r.rating || 3) - 1) / 4) * (h - 36);
-          const color = r.rating < 3 ? "#f43f5e" : "var(--ok)";
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${color}" />`;
-        })
-        .join("")}
-    </svg>
-  `;
-}
-
 export function renderRevisionCentreView(root, { curriculum, state, onStateChange, onNavigate }) {
-  const today = todayIso();
-  const buckets = getRevisionBuckets(curriculum, state, today);
-
-  const renderBucketList = (entries, emptyLabel) => {
-    if (!entries.length) return `<p class="muted">${emptyLabel}</p>`;
-    return entries
-      .map(
-        (e) => `
-      <div class="rev-item-row">
-        <div>
-          <strong>${escapeHtml(e.topic.title)}</strong>
-          <div class="muted">
-            ${escapeHtml(e.subjectTitle)} · Status: ${escapeHtml(e.state.status)} ·
-            Confidence: ${e.state.confidence}/5 · Next: ${escapeHtml(e.state.next_revision || "Immediate")}
-          </div>
-        </div>
-        <div class="day-nav-btns">
-          <span class="muted">Rate 1–5:</span>
-          ${[1, 2, 3, 4, 5]
-            .map(
-              (score) =>
-                `<button type="button" class="btn btn-secondary btn-xs rate-rev-btn" data-subj="${escapeHtml(e.subjectId)}" data-top="${escapeHtml(e.topic.id)}" data-score="${score}">${score}</button>`
-            )
-            .join("")}
-        </div>
-      </div>`
-      )
-      .join("");
-  };
+  const queues = getRevisionQueues(curriculum, state);
 
   root.innerHTML = `
     <section class="card">
       <div class="card-header">
         <div>
-          <h2>🔁 Spaced Repetition &amp; Revision Centre</h2>
-          <p class="muted">Automatic Day 1, 3, 7, 14, 30 intervals · Rating &lt; 3 marks Needs Revision, queues questions &amp; suggests prerequisites</p>
+          <h2>🔁 Simple Revision Centre</h2>
+          <p class="muted">Revise whenever you want — zero forced dates or overdue pressure</p>
         </div>
         <div class="subj-target-editor">
-          <label>Intervals (days):
-            <input id="rev-intervals-input" type="text" value="${escapeHtml((state.revisionIntervals || [1, 3, 7, 14, 30]).join(","))}" />
+          <label>Optional Spaced Intervals (days):
+            <input id="opt-rev-intervals" type="text" value="${escapeHtml((state.revisionIntervals || [1, 3, 7, 14, 30]).join(","))}" />
           </label>
-          <button id="save-intervals-btn" class="btn btn-primary btn-sm" type="button">Save Intervals</button>
+          <button id="save-opt-rev-btn" type="button" class="btn btn-secondary btn-sm">Save</button>
         </div>
       </div>
 
-      <div id="rev-action-feedback" class="rev-feedback-banner" hidden></div>
-
       <div class="kpi-grid">
-        <div class="kpi-card"><span class="kpi-label">Today's Revisions</span><strong class="kpi-val">${buckets.today.length}</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Overdue Revisions</span><strong class="kpi-val">${buckets.overdue.length}</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Upcoming Scheduled</span><strong class="kpi-val">${buckets.upcoming.length}</strong></div>
-        <div class="kpi-card"><span class="kpi-label">Logged Reviews</span><strong class="kpi-val">${buckets.historyRatings.length}</strong></div>
+        <div class="kpi-card">
+          <span class="kpi-label">Questions I Got Wrong / Revise</span>
+          <strong class="kpi-val">${queues.wrongQuestions.length}</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Topics I Want to Revise</span>
+          <strong class="kpi-val">${queues.revisionTopics.length}</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Bookmarked Questions</span>
+          <strong class="kpi-val">${queues.bookmarkedQuestions.length}</strong>
+        </div>
+      </div>
+      <p id="rev-gentle-msg" class="muted" style="margin-top:0.65rem"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3>1. Questions I Got Wrong / Need Revision (${queues.wrongQuestions.length})</h3>
+          <p class="muted">Questions marked Attempted or Needs revision</p>
+        </div>
+      </div>
+      <div class="rev-list">
+        ${
+          queues.wrongQuestions.length === 0
+            ? `<p class="muted">None right now. Any question marked "Attempted" or "Needs revision" appears here automatically.</p>`
+            : queues.wrongQuestions
+                .map(
+                  (item) => `
+                <div class="rev-item-row">
+                  <div>
+                    <strong>${escapeHtml(item.question.title)}</strong>
+                    <div class="muted">${escapeHtml(item.subject.title)} · ${escapeHtml(item.topic.title)} · Status: ${escapeHtml(item.progress.status)}</div>
+                    ${item.progress.notes ? `<div class="muted">Note: ${escapeHtml(item.progress.notes)}</div>` : ""}
+                  </div>
+                  <div class="day-nav-btns">
+                    <a class="chip-link" href="${escapeHtml(item.question.url)}" target="_blank" rel="noopener noreferrer">Practice ↗</a>
+                    <button type="button" class="btn btn-secondary btn-xs mark-q-solved-btn" data-qid="${escapeHtml(item.question.id)}">Mark Solved</button>
+                    <button type="button" class="btn btn-primary btn-xs open-q-topic-btn" data-subj="${escapeHtml(item.subject.id)}" data-top="${escapeHtml(item.topic.id)}">Open Topic →</button>
+                  </div>
+                </div>`
+                )
+                .join("")
+        }
       </div>
     </section>
 
     <section class="panel-grid">
       <article class="card">
-        <div class="card-header"><div><h2>Overdue Revisions</h2><p class="muted">Needs immediate attention or rated &lt; 3</p></div></div>
-        <div class="rev-list">${renderBucketList(buckets.overdue, "No overdue revisions!")}</div>
-
-        <div class="card-header" style="margin-top:1.1rem"><div><h2>Today's Revision List</h2><p class="muted">Due ${today}</p></div></div>
-        <div class="rev-list">${renderBucketList(buckets.today, "No revisions due today. Rate any topic below to schedule it.")}</div>
+        <div class="card-header">
+          <div>
+            <h3>2. Topics I Want to Revise (${queues.revisionTopics.length})</h3>
+            <p class="muted">Optional self-rating (1–5) suggests your next review cadence</p>
+          </div>
+        </div>
+        <div class="rev-list">
+          ${
+            queues.revisionTopics.length === 0
+              ? `<p class="muted">No topics flagged for revision. Use "Flag for Revision" inside any topic anytime.</p>`
+              : queues.revisionTopics
+                  .map(
+                    (item) => `
+                  <div class="rev-item-row">
+                    <div>
+                      <strong>${escapeHtml(item.topic.title)}</strong>
+                      <div class="muted">${escapeHtml(item.subject.title)}</div>
+                    </div>
+                    <div class="day-nav-btns">
+                      <span class="muted">Rate 1–5:</span>
+                      ${[1, 2, 3, 4, 5]
+                        .map(
+                          (sc) =>
+                            `<button type="button" class="btn btn-secondary btn-xs rate-topic-rev-btn" data-top="${escapeHtml(item.topic.id)}" data-score="${sc}">${sc}</button>`
+                        )
+                        .join("")}
+                      <button type="button" class="btn btn-primary btn-xs open-q-topic-btn" data-subj="${escapeHtml(item.subject.id)}" data-top="${escapeHtml(item.topic.id)}">Open →</button>
+                    </div>
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>
       </article>
 
       <article class="card">
-        <div class="card-header"><div><h2>Revision Accuracy Chart</h2><p class="muted">Understanding ratings (1–5) across recent sessions</p></div></div>
-        ${renderAccuracySvg(buckets.historyRatings)}
-
-        <div class="card-header" style="margin-top:1rem"><div><h2>Weakest 10 Topics</h2><p class="muted">Lowest confidence scores</p></div></div>
-        <div class="rev-list">${renderBucketList(buckets.weakest10, "No topics tracked yet.")}</div>
+        <div class="card-header">
+          <div>
+            <h3>3. Bookmarked Questions (${queues.bookmarkedQuestions.length})</h3>
+            <p class="muted">Your starred questions for quick review</p>
+          </div>
+        </div>
+        <div class="rev-list">
+          ${
+            queues.bookmarkedQuestions.length === 0
+              ? `<p class="muted">Bookmark any question inside a topic to save it here.</p>`
+              : queues.bookmarkedQuestions
+                  .map(
+                    (item) => `
+                  <div class="rev-item-row">
+                    <div>
+                      <strong>${escapeHtml(item.question.title)}</strong>
+                      <div class="muted">${escapeHtml(item.subject.title)} · ${escapeHtml(item.question.difficulty)} · ${escapeHtml(item.progress.status)}</div>
+                    </div>
+                    <div class="day-nav-btns">
+                      <a class="chip-link" href="${escapeHtml(item.question.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                      <button type="button" class="btn btn-secondary btn-xs unbookmark-btn" data-qid="${escapeHtml(item.question.id)}">Remove ★</button>
+                    </div>
+                  </div>`
+                  )
+                  .join("")
+          }
+        </div>
       </article>
-    </section>
-
-    <section class="card">
-      <div class="card-header"><div><h2>Upcoming Revision Schedule</h2><p class="muted">Next 20 scheduled spaced-repetition checkpoints</p></div></div>
-      <div class="rev-list">${renderBucketList(buckets.upcoming, "Complete any topic inside a subject dashboard to schedule Day 1 / 3 / 7 / 14 / 30 reviews.")}</div>
     </section>
   `;
 
-  document.getElementById("save-intervals-btn")?.addEventListener("click", () => {
+  document.getElementById("save-opt-rev-btn")?.addEventListener("click", () => {
     const parsed = document
-      .getElementById("rev-intervals-input")
+      .getElementById("opt-rev-intervals")
       .value.split(",")
       .map((x) => Math.max(1, parseInt(x.trim(), 10)))
       .filter((n) => !Number.isNaN(n));
     if (parsed.length) {
       state.revisionIntervals = parsed;
       saveState(state);
-      onStateChange();
+      document.getElementById("rev-gentle-msg").textContent = `Saved optional intervals: ${parsed.join(", ")} days.`;
     }
   });
 
-  root.querySelectorAll(".rate-rev-btn").forEach((btn) => {
+  root.querySelectorAll(".mark-q-solved-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const sid = btn.getAttribute("data-subj");
-      const tid = btn.getAttribute("data-top");
-      const score = Number(btn.getAttribute("data-score"));
-      const subj = (curriculum.subjects || []).find((s) => s.id === sid);
-      const topMeta = subj?.topics?.find((t) => t.id === tid);
-      const tState = state.topics[tid];
-      if (!tState) return;
-
-      const outcome = recordTopicRevision(topMeta, tState, score, state.revisionIntervals, curriculum, today);
-
-      // Queue related questions into revision status
-      for (const qid of outcome.queuedQuestions) {
-        const qp = state.questionProgress[qid] || { status: "TODO", confidence: 2, attempts: [] };
-        qp.status = "NEEDS REVISION";
-        state.questionProgress[qid] = qp;
-      }
-
-      saveState(state);
-
-      const banner = document.getElementById("rev-action-feedback");
-      if (outcome.needsRevision) {
-        const prereqText = outcome.recommendedPrereqs.length
-          ? ` Recommended prerequisites: ${outcome.recommendedPrereqs.map((p) => p.title).join(", ")}.`
-          : "";
-        const qText = outcome.queuedQuestions.length
-          ? ` Added ${outcome.queuedQuestions.length} related question(s) to your revision queue.`
-          : "";
-        banner.hidden = false;
-        banner.innerHTML = `<strong>Marked NEEDS REVISION:</strong> "${escapeHtml(topMeta?.title || tid)}" rated ${score}/5. Rescheduled for ${outcome.nextRevision}.${escapeHtml(prereqText + qText)}`;
-      } else {
+      const qid = btn.getAttribute("data-qid");
+      if (state.questionProgress[qid]) {
+        state.questionProgress[qid].status = "Solved";
+        saveState(state);
         onStateChange();
       }
     });
   });
 
-  // Allow quick jump to question bank if needed
-  void onNavigate;
+  root.querySelectorAll(".unbookmark-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const qid = btn.getAttribute("data-qid");
+      if (state.questionProgress[qid]) {
+        state.questionProgress[qid].bookmarked = false;
+        saveState(state);
+        onStateChange();
+      }
+    });
+  });
+
+  root.querySelectorAll(".rate-topic-rev-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tid = btn.getAttribute("data-top");
+      const score = Number(btn.getAttribute("data-score"));
+      const ts = state.topics[tid];
+      if (!ts) return;
+      const res = recordOptionalRevision(ts, score, state.revisionIntervals);
+      saveState(state);
+      onStateChange();
+      const msg = document.getElementById("rev-gentle-msg");
+      if (msg) {
+        msg.textContent = res.needsRevision
+          ? `Kept in revision queue (rating ${res.rating}/5). Optional suggested revisit: ~${res.suggestedGapDays} day(s).`
+          : `Marked reviewed (rating ${res.rating}/5). Optional next check-in suggestion: ~${res.suggestedGapDays} day(s).`;
+      }
+    });
+  });
+
+  root.querySelectorAll(".open-q-topic-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      onNavigate(`subject:${btn.getAttribute("data-subj")}`, {
+        topicId: btn.getAttribute("data-top"),
+      });
+    });
+  });
 }
