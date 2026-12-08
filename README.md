@@ -10,10 +10,10 @@ Automated archive and progress tracker syncing **LeetCode**, **Codeforces**, **A
 | **LeetCode** | [Quantumluna](https://leetcode.com/u/Quantumluna/) | 0 | - | E:0 M:0 H:0 | ✅ Synced |
 | **Codeforces** | [Quantumluna](https://codeforces.com/profile/Quantumluna) | 0 | Unrated | - | ✅ Synced |
 | **AtCoder** | [Quantumluna](https://atcoder.jp/users/Quantumluna) | 0 | - | - | ✅ Synced |
-| **CodeChef** | [savvy_craft_77](https://www.codechef.com/users/savvy_craft_77) | - | - | - | ✅ Synced |
+| **CodeChef** | [savvy_craft_77](https://www.codechef.com/users/savvy_craft_77) | - | - | unrated | ✅ Synced |
 | **GeeksforGeeks** | [2026dsx4sf](https://www.geeksforgeeks.org/user/2026dsx4sf/) | - | - | - | ✅ Synced |
 
-_Last synced: 2026-12-07 18:13 UTC_
+_Last synced: 2026-12-08 09:07 UTC_
 <!-- SYNC_STATS_END -->
 
 ## Recently Synced Accepted Problems

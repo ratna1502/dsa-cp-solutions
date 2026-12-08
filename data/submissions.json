@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:13:41Z",
+  "updated_at": "2026-12-08T09:07:42Z",
   "platforms": {
     "leetcode": {
       "platform": "leetcode",
@@ -37,7 +37,7 @@
       "profile_url": "https://www.codechef.com/users/savvy_craft_77",
       "solved_count": null,
       "rating": "-",
-      "extra": "",
+      "extra": "unrated",
       "status": "ok",
       "error": ""
     },
