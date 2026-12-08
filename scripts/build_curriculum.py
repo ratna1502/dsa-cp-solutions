@@ -2,6 +2,13 @@
 
 import json
 from pathlib import Path
+import sys
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from extra_questions import EXTRA_TOPIC_QUESTIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "docs" / "data" / "curriculum.json"
@@ -1057,6 +1064,16 @@ INTERVIEW_ROUNDS = [
 
 
 def main() -> None:
+    for subj in SUBJECTS:
+        for ch in subj["chapters"]:
+            for top in ch["topics"]:
+                extras = EXTRA_TOPIC_QUESTIONS.get(top["id"], [])
+                seen_ids = {item["id"] for item in top["questions"]}
+                for item in extras:
+                    if item["id"] not in seen_ids:
+                        top["questions"].append(item)
+                        seen_ids.add(item["id"])
+
     total_chapters = sum(len(s["chapters"]) for s in SUBJECTS)
     total_topics = sum(len(ch["topics"]) for s in SUBJECTS for ch in s["chapters"])
     total_questions = sum(len(t["questions"]) for s in SUBJECTS for ch in s["chapters"] for t in ch["topics"])

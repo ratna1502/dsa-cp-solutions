@@ -103,3 +103,28 @@ test("Self-paced summary aggregates topic, question, bookmark, and hour counts",
   assert.equal(summary.bookmarkedQuestions, 1);
   assert.equal(summary.totalStudyHours, 1.5);
 });
+
+test("Practice streak, daily streak questions, and practiced count work across subjects", () => {
+  const state = store.createInitialState(curriculum);
+  store.recordPracticeDay(state, "py-q1", "Attempted", "2026-12-08");
+  store.recordPracticeDay(state, "sql-q1", "Solved", "2026-12-09");
+  const s = engine.computePracticeStreak(state, "2026-12-09");
+  assert.equal(s.streak, 2);
+  assert.equal(s.practicedToday, 1);
+
+  const picks = engine.getDailyStreakQuestions(curriculum, state, "2026-12-09");
+  assert.equal(picks.length, 5);
+  assert.deepEqual(
+    picks.map((p) => p.pillar),
+    ["Python", "DSA", "SQL", "Math / Stats / Data", "ML / AI / Systems"]
+  );
+
+  const pySubj = curriculum.subjects.find((x) => x.id === "python");
+  const pyCore = pySubj.chapters[0].topics[0];
+  state.questionProgress[pyCore.questions[0].id] = { status: "Attempted", notes: "", bookmarked: false };
+  state.questionProgress[pyCore.questions[1].id] = { status: "Solved", notes: "", bookmarked: false };
+  const counts = engine.getTopicQuestionCounts(pyCore, state);
+  assert.equal(counts.practiced, 2);
+  assert.equal(counts.solved, 1);
+  assert.ok(counts.total >= 6);
+});

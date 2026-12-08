@@ -54,15 +54,87 @@ export function classifySubjectSequence(subj, state, activeTopicId = "") {
   return result;
 }
 
+export function getTopicAllQuestions(topic, state) {
+  const base = topic?.questions || [];
+  const custom = state?.customTopicQuestions?.[topic?.id] || [];
+  return [...base, ...custom];
+}
+
 export function getTopicQuestionCounts(topic, state) {
-  const questions = topic?.questions || [];
+  const questions = getTopicAllQuestions(topic, state);
   let solved = 0;
+  let practiced = 0;
   for (const q of questions) {
-    if (state.questionProgress[q.id]?.status === "Solved") {
+    const st = state.questionProgress[q.id]?.status;
+    if (st && st !== "Not attempted") {
+      practiced += 1;
+    }
+    if (st === "Solved") {
       solved += 1;
     }
   }
-  return { total: questions.length, solved };
+  return { total: questions.length, practiced, solved };
+}
+
+function shiftIsoDate(dateStr, deltaDays) {
+  const d = new Date(`${dateStr}T00:00:00`);
+  d.setDate(d.getDate() + deltaDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function computePracticeStreak(state, today = todayIso()) {
+  const days = state.practiceDays || {};
+  const todayList = Array.isArray(days[today]) ? days[today] : [];
+  const practicedToday = todayList.length;
+
+  let streak = 0;
+  let cursor = practicedToday > 0 ? today : shiftIsoDate(today, -1);
+  while (Array.isArray(days[cursor]) && days[cursor].length > 0) {
+    streak += 1;
+    cursor = shiftIsoDate(cursor, -1);
+  }
+  return { streak, practicedToday };
+}
+
+export function getDailyStreakQuestions(curriculum, state, today = todayIso()) {
+  const pillars = [
+    { label: "Python", subjectIds: ["python"] },
+    { label: "DSA", subjectIds: ["dsa"] },
+    { label: "SQL", subjectIds: ["sql"] },
+    { label: "Math / Stats / Data", subjectIds: ["linear_algebra", "calculus", "probability", "statistics", "data_analysis"] },
+    { label: "ML / AI / Systems", subjectIds: ["ml", "dl", "genai", "llm_eng", "prod_ml", "mlops", "data_eng", "ml_sys", "research", "product", "interview_prep", "projects"] },
+  ];
+
+  // Deterministic day offset from YYYY-MM-DD
+  const daySeed = Number(today.replaceAll("-", "")) || 20261209;
+  const picks = [];
+
+  pillars.forEach((pillar, pIdx) => {
+    const pool = [];
+    for (const subj of curriculum.subjects || []) {
+      if (!pillar.subjectIds.includes(subj.id)) continue;
+      for (const ch of subj.chapters || []) {
+        for (const top of ch.topics || []) {
+          for (const q of getTopicAllQuestions(top, state)) {
+            pool.push({ pillar: pillar.label, subject: subj, chapter: ch, topic: top, question: q });
+          }
+        }
+      }
+    }
+    if (!pool.length) return;
+    const unattempted = pool.filter((item) => {
+      const st = state.questionProgress[item.question.id]?.status;
+      return !st || st === "Not attempted";
+    });
+    const sourcePool = unattempted.length ? unattempted : pool;
+    const pick = sourcePool[(daySeed + pIdx * 7) % sourcePool.length];
+    picks.push(pick);
+  });
+
+  return picks;
 }
 
 export function findTopicContext(curriculum, topicId) {
@@ -130,6 +202,7 @@ export function computeSelfPacedSummary(curriculum, state) {
     let subjDone = 0;
     let subjHours = 0;
     let subjQTotal = 0;
+    let subjQPracticed = 0;
     let subjQSolved = 0;
 
     for (const { topic } of items) {
@@ -146,10 +219,13 @@ export function computeSelfPacedSummary(curriculum, state) {
       totalHours += hrs;
       subjHours += hrs;
 
-      for (const q of topic.questions || []) {
+      for (const q of getTopicAllQuestions(topic, state)) {
         totalQuestions += 1;
         subjQTotal += 1;
         const qp = state.questionProgress[q.id];
+        if (qp?.status && qp.status !== "Not attempted") {
+          subjQPracticed += 1;
+        }
         if (qp?.status === "Solved") {
           solvedQuestions += 1;
           subjQSolved += 1;
@@ -174,6 +250,7 @@ export function computeSelfPacedSummary(curriculum, state) {
       pct,
       actual_hours: Number(subjHours.toFixed(2)),
       questions_total: subjQTotal,
+      questions_practiced: subjQPracticed,
       questions_solved: subjQSolved,
     });
   }
@@ -194,6 +271,8 @@ export function computeSelfPacedSummary(curriculum, state) {
 
   const overallPct = totalTopics ? Math.round((completedTopics / totalTopics) * 100) : 0;
 
+  const { streak, practicedToday } = computePracticeStreak(state, today);
+
   return {
     overallPct,
     totalTopics,
@@ -205,6 +284,8 @@ export function computeSelfPacedSummary(curriculum, state) {
     wrongOrReviseQuestions,
     totalStudyHours: Number(totalHours.toFixed(2)),
     todayStudyHours: Number((todayMinutes / 60).toFixed(2)),
+    streakDays: streak,
+    practicedToday,
     subjectSummaries,
   };
 }
@@ -221,7 +302,7 @@ export function getRevisionQueues(curriculum, state) {
         if (ts.needs_revision) {
           revisionTopics.push({ subject: subj, chapter: ch, topic: top, state: ts });
         }
-        for (const q of top.questions || []) {
+        for (const q of getTopicAllQuestions(top, state)) {
           const qp = state.questionProgress[q.id];
           if (qp?.status === "Needs revision" || qp?.status === "Attempted") {
             wrongQuestions.push({ subject: subj, chapter: ch, topic: top, question: q, progress: qp });

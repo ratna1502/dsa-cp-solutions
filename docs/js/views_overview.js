@@ -1,15 +1,21 @@
 /**
- * Simple Self-Paced Main Dashboard for LUNA's Centre.
+ * Simple Self-Paced Main Dashboard for LUNA's Centre with Daily Practice Streak Questions.
  */
 
-import { computeSelfPacedSummary, getContinueTarget, getTopicQuestionCounts } from "./engine.js";
-import { saveState } from "./store.js";
+import {
+  computeSelfPacedSummary,
+  getContinueTarget,
+  getDailyStreakQuestions,
+  getTopicQuestionCounts,
+} from "./engine.js";
+import { recordPracticeDay, saveState } from "./store.js";
 import { escapeHtml } from "./ui_shared.js";
 
 export function renderOverviewView(root, { curriculum, state, onNavigate, onStateChange }) {
   const summary = computeSelfPacedSummary(curriculum, state);
   const target = getContinueTarget(curriculum, state);
-  const qCounts = target ? getTopicQuestionCounts(target.topic, state) : { solved: 0, total: 0 };
+  const qCounts = target ? getTopicQuestionCounts(target.topic, state) : { practiced: 0, solved: 0, total: 0 };
+  const streakPicks = getDailyStreakQuestions(curriculum, state);
 
   root.innerHTML = `
     <section class="card hero-continue-card">
@@ -20,7 +26,7 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
           <p class="muted">
             ${
               target
-                ? `Current Subject: <strong>${escapeHtml(target.subject.title)}</strong> · Current Chapter: <strong>${escapeHtml(target.chapter.title)}</strong> · Questions: ${qCounts.solved} / ${qCounts.total} solved`
+                ? `Current Subject: <strong>${escapeHtml(target.subject.title)}</strong> · Current Chapter: <strong>${escapeHtml(target.chapter.title)}</strong> · Questions: ${qCounts.practiced} practiced · ${qCounts.solved} / ${qCounts.total} solved`
                 : "You have completed the full syllabus. Revisit any topic or question at your own pace."
             }
           </p>
@@ -39,6 +45,11 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
     </section>
 
     <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Practice Streak</span>
+        <strong class="kpi-val">🔥 ${summary.streakDays}d</strong>
+        <span class="muted">${summary.practicedToday} question(s) practiced today</span>
+      </div>
       <div class="kpi-card">
         <span class="kpi-label">Overall Progress</span>
         <strong class="kpi-val">${summary.overallPct}%</strong>
@@ -62,7 +73,46 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
       <div class="kpi-card">
         <span class="kpi-label">Total Study Hours</span>
         <strong class="kpi-val">${summary.totalStudyHours}h</strong>
-        <span class="muted">Today: ${summary.todayStudyHours}h${state.optionalDailyHours > 0 ? ` · Optional goal: ${state.optionalDailyHours}h` : ""}</span>
+        <span class="muted">Today: ${summary.todayStudyHours}h${state.optionalDailyHours > 0 ? ` · Goal: ${state.optionalDailyHours}h` : ""}</span>
+      </div>
+    </section>
+
+    <!-- Today's Streak Questions across Python, DSA, SQL, Math/Data & ML/AI -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>🔥 Today's Streak Questions (Keep Your Daily Momentum)</h2>
+          <p class="muted">Solve or attempt at least 1 question across Python, DSA, SQL, Math/Data, or ML/AI to extend your streak</p>
+        </div>
+        <span class="streak-badge">🔥 ${summary.streakDays}d streak · ${summary.practicedToday} today</span>
+      </div>
+      <div class="streak-questions-grid">
+        ${streakPicks
+          .map((item) => {
+            const qp = state.questionProgress[item.question.id] || { status: "Not attempted" };
+            return `
+            <article class="streak-q-card">
+              <div class="qbank-badges">
+                <span class="badge-pill accent">${escapeHtml(item.pillar)}</span>
+                <span class="badge-pill diff-${String(item.question.difficulty || "medium").toLowerCase()}">${escapeHtml(item.question.difficulty)}</span>
+                <span class="badge-pill">${escapeHtml(item.question.source)}</span>
+              </div>
+              <a class="topic-q-link" href="${escapeHtml(item.question.url)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(item.question.title)} ↗
+              </a>
+              <span class="muted">${escapeHtml(item.subject.nav_label)} · ${escapeHtml(item.topic.title)}</span>
+              <div class="topic-q-actions" style="margin-top:auto;">
+                <select class="streak-q-status" data-qid="${escapeHtml(item.question.id)}" aria-label="Status for ${escapeHtml(item.question.title)}">
+                  ${(curriculum.question_statuses || ["Not attempted", "Attempted", "Solved", "Needs revision"])
+                    .map((st) => `<option value="${st}" ${qp.status === st ? "selected" : ""}>${st}</option>`)
+                    .join("")}
+                </select>
+                <button type="button" class="btn btn-secondary btn-xs streak-open-topic" data-subj="${escapeHtml(item.subject.id)}" data-top="${escapeHtml(item.topic.id)}">Topic →</button>
+                <a class="btn btn-primary btn-xs" href="${escapeHtml(item.question.url)}" target="_blank" rel="noopener noreferrer">Solve ↗</a>
+              </div>
+            </article>`;
+          })
+          .join("")}
       </div>
     </section>
 
@@ -93,7 +143,7 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
               <div class="progress-bar"><div class="progress-fill" style="width:${s.pct}%"></div></div>
               <div class="subj-dash-meta">
                 <span>${s.topics_done}/${s.topics_total} topics</span>
-                <span>${s.questions_solved}/${s.questions_total} Qs · ${s.actual_hours}h</span>
+                <span>${s.questions_practiced} prac · ${s.questions_solved}/${s.questions_total} Qs · ${s.actual_hours}h</span>
               </div>
             </button>`
             )
@@ -114,7 +164,7 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
             <button type="button" class="btn btn-primary btn-sm nav-jump-btn" data-nav="cp-hub">Open CP &amp; DSA →</button>
           </div>
           <div class="pulse-row">
-            <span><strong>All Questions (Sequential Search)</strong></span>
+            <span><strong>All ${summary.totalQuestions} Questions (Search &amp; Filter)</strong></span>
             <button type="button" class="btn btn-secondary btn-sm nav-jump-btn" data-nav="qbank">Question Bank →</button>
           </div>
           <div class="pulse-row">
@@ -149,6 +199,28 @@ export function renderOverviewView(root, { curriculum, state, onNavigate, onStat
     state.optionalDailyHours = Math.max(0, Number(document.getElementById("opt-daily-goal-inp").value || 0));
     saveState(state);
     onStateChange();
+  });
+
+  root.querySelectorAll(".streak-q-status").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const qid = sel.getAttribute("data-qid");
+      if (!state.questionProgress[qid]) {
+        state.questionProgress[qid] = { status: "Not attempted", notes: "", bookmarked: false };
+      }
+      state.questionProgress[qid].status = sel.value;
+      recordPracticeDay(state, qid, sel.value);
+      saveState(state);
+      window.dispatchEvent(new CustomEvent("luna:streak-updated"));
+      onStateChange();
+    });
+  });
+
+  root.querySelectorAll(".streak-open-topic").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      onNavigate(`subject:${btn.getAttribute("data-subj")}`, {
+        topicId: btn.getAttribute("data-top"),
+      });
+    });
   });
 
   root.querySelectorAll(".nav-jump-btn").forEach((btn) => {

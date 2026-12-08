@@ -6,9 +6,10 @@ import {
   classifySubjectSequence,
   getNextTopicInSubject,
   getSubjectTopics,
+  getTopicAllQuestions,
   getTopicQuestionCounts,
 } from "./engine.js";
-import { saveState } from "./store.js";
+import { recordPracticeDay, saveState, validateHttpUrl } from "./store.js";
 import { formatDurationMs, getElapsedMs, pauseTopicTimer, startTopicTimer, stopAndLogTimer } from "./timer.js";
 import { escapeHtml, mountNotesAndLinksEditor } from "./ui_shared.js";
 
@@ -169,7 +170,7 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
         <div class="syl-top-title">${escapeHtml(top.title)}</div>
         <div class="syl-top-meta">
           <span class="badge-pill ${badgeCls}">${escapeHtml(seqLabel)}</span>
-          <span class="muted">Qs: ${qc.solved}/${qc.total}</span>
+          <span class="muted" data-syl-qcount="${escapeHtml(top.id)}">${qc.practiced} prac · ${qc.solved}/${qc.total}</span>
         </div>
       `;
       btn.addEventListener("click", () => {
@@ -195,7 +196,7 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
     const qc = getTopicQuestionCounts(t, state);
     const nextEntry = getNextTopicInSubject(subj, t.id);
 
-    const allQuestions = t.questions || [];
+    const allQuestions = getTopicAllQuestions(t, state);
     const displayPool = revisitIncorrectOnly
       ? allQuestions.filter((q) => {
           const st = state.questionProgress[q.id]?.status;
@@ -206,6 +207,12 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
     if (qIdx >= displayPool.length) qIdx = Math.max(0, displayPool.length - 1);
     const activeQ = displayPool[qIdx] || null;
     const activeQP = activeQ ? getOrCreateQuestionProgress(state, activeQ.id) : null;
+
+    // Update live sidebar count for this topic
+    const sylCountEl = document.querySelector(`[data-syl-qcount="${t.id}"]`);
+    if (sylCountEl) {
+      sylCountEl.textContent = `${qc.practiced} prac · ${qc.solved}/${qc.total}`;
+    }
 
     const isTimerActive = state.activeTimer.topic_id === t.id;
     const clockText = isTimerActive ? formatDurationMs(getElapsedMs(state.activeTimer)) : "00:00:00";
@@ -260,31 +267,92 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
         <pre class="qb-code"><code>${escapeHtml(t.example)}</code></pre>
       </article>
 
-      <!-- 3. Practice Questions (Sequential Runner) -->
+      <!-- 3. Practice Questions (Complete Visible List + Focused Runner) -->
       <article class="card">
         <div class="card-header">
           <div>
-            <h3>3. Practice Questions (${qc.solved} / ${qc.total} solved)</h3>
-            <p class="muted">Sequential mastery — work through each question and mark your status manually</p>
+            <h3>3. Practice Questions (${qc.practiced} practiced · ${qc.solved} solved / ${qc.total} total)</h3>
+            <p class="muted">All questions for this topic with direct practice links — update status inline to maintain your streak</p>
           </div>
-          <label class="assess-check" style="font-size:0.82rem; display:flex; align-items:center; gap:0.4rem;">
-            <input id="revisit-wrong-chk" type="checkbox" ${revisitIncorrectOnly ? "checked" : ""} />
-            Revisit Incorrect / Needs Revision Only
-          </label>
+          <div class="day-nav-btns">
+            <label class="assess-check" style="font-size:0.82rem; display:flex; align-items:center; gap:0.4rem;">
+              <input id="revisit-wrong-chk" type="checkbox" ${revisitIncorrectOnly ? "checked" : ""} />
+              Revisit Incorrect Only
+            </label>
+            <button id="toggle-add-topic-q-btn" type="button" class="btn btn-secondary btn-xs">+ Add Question</button>
+          </div>
+        </div>
+
+        <form id="add-topic-q-form" class="add-q-form" hidden style="margin-bottom:0.85rem">
+          <input id="tq-title" type="text" placeholder="Question title (e.g. Subarray Product Less Than K)" required />
+          <input id="tq-url" type="url" placeholder="https://leetcode.com/problems/..." required />
+          <select id="tq-diff">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <input id="tq-source" type="text" placeholder="Source (LeetCode, Codeforces, SQLBolt...)" />
+          <button type="submit" class="btn btn-primary btn-xs">Save to Topic</button>
+          <span id="tq-err" class="form-error"></span>
+        </form>
+
+        <!-- Complete Visible Question List -->
+        <div class="all-topic-q-list" style="margin-bottom:0.95rem">
+          ${
+            displayPool.length === 0
+              ? `<p class="muted">${
+                  revisitIncorrectOnly
+                    ? "No questions marked Attempted or Needs revision in this topic."
+                    : "No questions listed for this topic yet."
+                }</p>`
+              : displayPool
+                  .map((qItem, i) => {
+                    const qp = getOrCreateQuestionProgress(state, qItem.id);
+                    const isFocused = activeQ && activeQ.id === qItem.id;
+                    return `
+                    <div class="topic-q-row${isFocused ? " focused" : ""}${qp.status === "Solved" ? " solved" : ""}">
+                      <div class="topic-q-main">
+                        <span class="badge-pill">#${i + 1}</span>
+                        <div class="topic-q-info">
+                          <a class="topic-q-link" href="${escapeHtml(qItem.url)}" target="_blank" rel="noopener noreferrer">
+                            ${escapeHtml(qItem.title)} ↗
+                          </a>
+                          <div class="qbank-badges" style="margin-top:0.2rem">
+                            <span class="badge-pill diff-${String(qItem.difficulty || "medium").toLowerCase()}">${escapeHtml(qItem.difficulty)}</span>
+                            <span class="badge-pill">${escapeHtml(qItem.source)}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="topic-q-actions">
+                        <select class="inline-q-status" data-qid="${escapeHtml(qItem.id)}" aria-label="Status for ${escapeHtml(qItem.title)}">
+                          ${(curriculum.question_statuses || ["Not attempted", "Attempted", "Solved", "Needs revision"])
+                            .map((st) => `<option value="${st}" ${qp.status === st ? "selected" : ""}>${st}</option>`)
+                            .join("")}
+                        </select>
+                        <button type="button" class="btn btn-secondary btn-xs inline-q-bm" data-qid="${escapeHtml(qItem.id)}" title="Bookmark">
+                          ${qp.bookmarked ? "★" : "☆"}
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-xs jump-q-btn" data-qidx="${i}">
+                          Notes / Explain
+                        </button>
+                        <a class="btn btn-primary btn-xs" href="${escapeHtml(qItem.url)}" target="_blank" rel="noopener noreferrer">
+                          Solve ↗
+                        </a>
+                      </div>
+                    </div>`;
+                  })
+                  .join("")
+          }
         </div>
 
         ${
           !activeQ
-            ? `<p class="muted">${
-                revisitIncorrectOnly
-                  ? "No questions marked Attempted or Needs revision in this topic."
-                  : "No questions listed for this topic."
-              }</p>`
+            ? ""
             : `
           <div class="q-runner-box">
             <div class="q-runner-head">
               <div class="qbank-badges">
-                <span class="badge-pill">Question ${qIdx + 1} of ${displayPool.length}</span>
+                <span class="badge-pill">Focused: Question ${qIdx + 1} of ${displayPool.length}</span>
                 <span class="badge-pill diff-${String(activeQ.difficulty || "medium").toLowerCase()}">${escapeHtml(activeQ.difficulty)}</span>
                 <span class="badge-pill">${escapeHtml(activeQ.source)}</span>
               </div>
@@ -310,8 +378,8 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
               </label>
             </div>
 
-            <details>
-              <summary>Show Explanation / Solution Approach</summary>
+            <details open>
+              <summary>Explanation / Solution Approach</summary>
               <p style="margin-top:0.45rem">${escapeHtml(activeQ.explanation)}</p>
             </details>
 
@@ -327,25 +395,6 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
           </div>
         `
         }
-
-        <details style="margin-top:0.85rem">
-          <summary>View All ${allQuestions.length} Questions in This Topic</summary>
-          <div class="rev-list" style="margin-top:0.55rem">
-            ${allQuestions
-              .map((qItem, i) => {
-                const st = state.questionProgress[qItem.id]?.status || "Not attempted";
-                return `
-                <div class="rev-item-row">
-                  <span><strong>#${i + 1}</strong> ${escapeHtml(qItem.title)} <span class="muted">(${escapeHtml(qItem.difficulty)} · ${escapeHtml(qItem.source)})</span></span>
-                  <div class="day-nav-btns">
-                    <span class="badge-pill">${escapeHtml(st)}</span>
-                    <button type="button" class="btn btn-secondary btn-xs jump-q-btn" data-qidx="${i}">Open</button>
-                  </div>
-                </div>`;
-              })
-              .join("")}
-          </div>
-        </details>
       </article>
 
       <!-- 4. Interview Questions -->
@@ -401,18 +450,69 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
       onStateChange();
     });
 
-    // Wire Question Runner
+    // Wire Question Runner & Inline Question List
     document.getElementById("revisit-wrong-chk")?.addEventListener("change", (ev) => {
       revisitIncorrectOnly = ev.target.checked;
       qIdx = 0;
       renderTopicPage();
     });
 
+    document.getElementById("toggle-add-topic-q-btn")?.addEventListener("click", () => {
+      const f = document.getElementById("add-topic-q-form");
+      f.hidden = !f.hidden;
+    });
+
+    document.getElementById("add-topic-q-form")?.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const title = document.getElementById("tq-title").value.trim();
+      const urlCheck = validateHttpUrl(document.getElementById("tq-url").value);
+      const errEl = document.getElementById("tq-err");
+      if (!urlCheck.valid) {
+        errEl.textContent = urlCheck.error;
+        return;
+      }
+      if (!state.customTopicQuestions[t.id]) state.customTopicQuestions[t.id] = [];
+      state.customTopicQuestions[t.id].push({
+        id: `tq-${Date.now()}`,
+        title,
+        difficulty: document.getElementById("tq-diff").value,
+        source: document.getElementById("tq-source").value.trim() || "Custom Link",
+        url: urlCheck.url,
+        explanation: "Added directly by you for this topic.",
+      });
+      saveState(state);
+      renderTopicPage();
+    });
+
+    ws.querySelectorAll(".inline-q-status").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const qid = sel.getAttribute("data-qid");
+        const qp = getOrCreateQuestionProgress(state, qid);
+        qp.status = sel.value;
+        recordPracticeDay(state, qid, sel.value);
+        saveState(state);
+        renderTopicPage();
+        window.dispatchEvent(new CustomEvent("luna:streak-updated"));
+      });
+    });
+
+    ws.querySelectorAll(".inline-q-bm").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.getAttribute("data-qid");
+        const qp = getOrCreateQuestionProgress(state, qid);
+        qp.bookmarked = !qp.bookmarked;
+        saveState(state);
+        renderTopicPage();
+      });
+    });
+
     if (activeQ && activeQP) {
       document.getElementById("q-status-sel")?.addEventListener("change", (ev) => {
         activeQP.status = ev.target.value;
+        recordPracticeDay(state, activeQ.id, ev.target.value);
         saveState(state);
         renderTopicPage();
+        window.dispatchEvent(new CustomEvent("luna:streak-updated"));
       });
       document.getElementById("q-bookmark-btn")?.addEventListener("click", () => {
         activeQP.bookmarked = !activeQP.bookmarked;
@@ -439,7 +539,6 @@ export function renderSubjectView(root, { subjectId, params = {}, curriculum, st
 
     ws.querySelectorAll(".jump-q-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        revisitIncorrectOnly = false;
         qIdx = Number(b.getAttribute("data-qidx") || 0);
         renderTopicPage();
       });

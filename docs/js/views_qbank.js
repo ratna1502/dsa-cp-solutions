@@ -2,7 +2,8 @@
  * Complete Sequential Question Index across all 20 subjects (no invented company provenance).
  */
 
-import { saveState } from "./store.js";
+import { getTopicAllQuestions } from "./engine.js";
+import { recordPracticeDay, saveState } from "./store.js";
 import { escapeHtml } from "./ui_shared.js";
 
 export function renderQuestionBankView(root, { curriculum, state, initialFilter = {}, onStateChange, onNavigate }) {
@@ -10,7 +11,7 @@ export function renderQuestionBankView(root, { curriculum, state, initialFilter 
   for (const subj of curriculum.subjects || []) {
     for (const ch of subj.chapters || []) {
       for (const top of ch.topics || []) {
-        (top.questions || []).forEach((q, idx) => {
+        getTopicAllQuestions(top, state).forEach((q, idx) => {
           allQuestions.push({
             ...q,
             subject_id: subj.id,
@@ -186,7 +187,9 @@ export function renderQuestionBankView(root, { curriculum, state, initialFilter 
 
       card.querySelector(".qb-status-sel")?.addEventListener("change", (ev) => {
         qp.status = ev.target.value;
+        recordPracticeDay(state, q.id, ev.target.value);
         saveState(state);
+        window.dispatchEvent(new CustomEvent("luna:streak-updated"));
       });
       card.querySelector(".qb-bm-btn")?.addEventListener("click", () => {
         qp.bookmarked = !qp.bookmarked;

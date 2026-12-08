@@ -311,6 +311,7 @@ class SyncTests(unittest.TestCase):
 
         subjects = curr.get("subjects", [])
         self.assertEqual(len(subjects), 20)
+        total_topic_questions = 0
         for subj in subjects:
             chapters = subj.get("chapters", [])
             self.assertGreaterEqual(len(chapters), 1)
@@ -318,9 +319,12 @@ class SyncTests(unittest.TestCase):
                 for top in ch.get("topics", []):
                     for field in ("id", "title", "concept_lesson", "example", "practical_exercise", "revision_summary"):
                         self.assertTrue(top.get(field))
-                    self.assertGreaterEqual(len(top.get("questions", [])), 1)
-                    for q in top["questions"]:
+                    q_list = top.get("questions", [])
+                    self.assertGreaterEqual(len(q_list), 2)
+                    total_topic_questions += len(q_list)
+                    for q in q_list:
                         self.assertTrue(q["url"].startswith("https://"))
+        self.assertGreaterEqual(total_topic_questions, 350)
 
         ml = next(s for s in subjects if s["id"] == "ml")
         ml_topics = [t for ch in ml["chapters"] for t in ch["topics"]]

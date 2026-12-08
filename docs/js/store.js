@@ -115,6 +115,8 @@ export function createInitialState(curriculum) {
     revisionIntervals: [...(curriculum.revision_intervals_days || [1, 3, 7, 14, 30])],
     questionProgress: {},
     customQuestions: [],
+    customTopicQuestions: {},
+    practiceDays: {},
     projects,
     interviews: {
       selected_role: (curriculum.interview_roles || ["Data Scientist"])[0],
@@ -240,6 +242,8 @@ export function loadState(curriculum) {
         ? saved.revisionIntervals
         : base.revisionIntervals;
     base.customQuestions = Array.isArray(saved.customQuestions) ? saved.customQuestions : [];
+    base.customTopicQuestions = saved.customTopicQuestions && typeof saved.customTopicQuestions === "object" ? saved.customTopicQuestions : {};
+    base.practiceDays = saved.practiceDays && typeof saved.practiceDays === "object" ? saved.practiceDays : {};
     base.interviews.selected_role = saved.interviews?.selected_role || base.interviews.selected_role;
     base.interviews.mocks = Array.isArray(saved.interviews?.mocks) ? saved.interviews.mocks : [];
     base.activeTimer = { ...base.activeTimer, ...(saved.activeTimer || {}) };
@@ -261,6 +265,19 @@ export function loadState(curriculum) {
 export function saveState(state) {
   state.updated_at = new Date().toISOString();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+export function recordPracticeDay(state, qid, status, dateStr = todayIso()) {
+  if (!state.practiceDays || typeof state.practiceDays !== "object") {
+    state.practiceDays = {};
+  }
+  if (status && status !== "Not attempted") {
+    const arr = Array.isArray(state.practiceDays[dateStr]) ? state.practiceDays[dateStr] : [];
+    if (!arr.includes(qid)) {
+      arr.push(qid);
+    }
+    state.practiceDays[dateStr] = arr;
+  }
 }
 
 export function exportBackupPayload(state) {

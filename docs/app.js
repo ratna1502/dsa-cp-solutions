@@ -1,3 +1,4 @@
+import { computePracticeStreak } from "./js/engine.js";
 import { loadState } from "./js/store.js";
 import { bindTimerTicker } from "./js/timer.js";
 import { renderOverviewView } from "./js/views_overview.js";
@@ -699,6 +700,13 @@ function renderSidebarNav() {
   }
 }
 
+function updateGlobalStreakPill() {
+  const pill = document.getElementById("global-streak-pill");
+  if (!pill || !commandState) return;
+  const { streak, practicedToday } = computePracticeStreak(commandState);
+  pill.textContent = `🔥 ${streak}d streak · ${practicedToday} today`;
+}
+
 function renderActiveCommandView() {
   if (!curriculumData || !commandState) return;
   const cpHubEl = document.getElementById("view-cp-hub");
@@ -706,6 +714,7 @@ function renderActiveCommandView() {
 
   renderSidebarNav();
   refreshTimerBanner();
+  updateGlobalStreakPill();
 
   if (currentViewKey === "cp-hub") {
     cpHubEl.hidden = false;
@@ -810,6 +819,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (bd) bd.hidden = !document.getElementById("app-sidebar")?.classList.contains("open");
   });
   document.getElementById("sidebar-backdrop")?.addEventListener("click", closeMobileSidebar);
+  window.addEventListener("luna:streak-updated", updateGlobalStreakPill);
   window.addEventListener("hashchange", () => {
     const hv = window.location.hash.replace(/^#/, "").trim();
     if (hv && hv !== currentViewKey) {

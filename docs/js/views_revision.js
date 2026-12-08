@@ -4,7 +4,7 @@
  */
 
 import { getRevisionQueues, recordOptionalRevision } from "./engine.js";
-import { saveState } from "./store.js";
+import { recordPracticeDay, saveState } from "./store.js";
 import { escapeHtml } from "./ui_shared.js";
 
 export function renderRevisionCentreView(root, { curriculum, state, onStateChange, onNavigate }) {
@@ -161,7 +161,9 @@ export function renderRevisionCentreView(root, { curriculum, state, onStateChang
       const qid = btn.getAttribute("data-qid");
       if (state.questionProgress[qid]) {
         state.questionProgress[qid].status = "Solved";
+        recordPracticeDay(state, qid, "Solved");
         saveState(state);
+        window.dispatchEvent(new CustomEvent("luna:streak-updated"));
         onStateChange();
       }
     });

@@ -1000,6 +1000,89 @@ td a {
   gap: 0.85rem;
 }
 
+.all-topic-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.topic-q-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.58rem 0.75rem;
+}
+
+.topic-q-row.focused {
+  border-color: var(--accent);
+}
+
+.topic-q-row.solved {
+  border-left: 3px solid var(--ok);
+}
+
+.topic-q-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.topic-q-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.topic-q-link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.topic-q-link:hover {
+  color: var(--accent);
+}
+
+.topic-q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.inline-q-status,
+.streak-q-status {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  padding: 0.28rem 0.45rem;
+  font-size: 0.78rem;
+  font-family: inherit;
+}
+
+.streak-questions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.streak-q-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
 @media (max-width: 1050px) {
   .subject-layout {
     grid-template-columns: 1fr;
