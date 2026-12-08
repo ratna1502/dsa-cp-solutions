@@ -2,6 +2,8 @@
 
 Automated archive and progress tracker syncing **LeetCode**, **Codeforces**, **AtCoder**, **CodeChef**, and **GeeksforGeeks** to GitHub.
 
+> 🌐 **Daily Practice Hub Website:** [https://ratna1502.github.io/dsa-cp-solutions/](https://ratna1502.github.io/dsa-cp-solutions/)
+
 ## Platform Overview
 
 <!-- SYNC_STATS_START -->

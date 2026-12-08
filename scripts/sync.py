@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -80,6 +81,10 @@ def run_sync(
     if not dry_run:
         saved_code_count = save_solution_files(root_dir / "solutions", incoming_subs)
         merged_summaries = save_index(index_path, summaries, existing_summaries, merged_subs)
+        docs_index = root_dir / "docs" / "data" / "submissions.json"
+        if (root_dir / "docs").exists():
+            docs_index.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(index_path, docs_index)
         update_readme(
             root_dir / "README.md",
             list(platforms_cfg.keys()),

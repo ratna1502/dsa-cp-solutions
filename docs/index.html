@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily CP &amp; DSA Hub — ratna1502</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">&lt;/&gt;</div>
+        <div>
+          <h1>Daily CP &amp; DSA Hub</h1>
+          <p class="subtitle">
+            Unified launchpad &amp; progress tracker for <strong>ratna1502</strong>
+            <span id="last-synced" class="sync-pill">Loading sync status…</span>
+          </p>
+        </div>
+      </div>
+
+      <nav class="top-actions" aria-label="GitHub Links">
+        <button id="live-refresh-btn" class="btn btn-secondary" type="button" title="Fetch fresh public stats from Codeforces &amp; AtCoder">
+          ↻ Live Refresh
+        </button>
+        <a class="btn btn-secondary" href="https://github.com/ratna1502/dsa-cp-solutions/actions/workflows/sync.yml" target="_blank" rel="noopener noreferrer">
+          ⚡ Sync Action
+        </a>
+        <a class="btn btn-primary" href="https://github.com/ratna1502/dsa-cp-solutions" target="_blank" rel="noopener noreferrer">
+          GitHub Repo
+        </a>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          ☀
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <!-- Daily Launchpad & Checklist -->
+    <section class="panel-grid" aria-label="Daily Practice">
+      <article class="card launchpad-card">
+        <div class="card-header">
+          <div>
+            <h2>Daily Solve Launchpad</h2>
+            <p class="muted">One-click jump directly to today's practice queues</p>
+          </div>
+        </div>
+        <div class="quick-links-grid">
+          <a class="quick-link lc" href="https://leetcode.com/problemset/" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">LeetCode Daily</span>
+            <span class="ql-sub">Interview prep &amp; daily challenge</span>
+          </a>
+          <a class="quick-link gfg" href="https://www.geeksforgeeks.org/problem-of-the-day" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">GeeksforGeeks POTD</span>
+            <span class="ql-sub">Problem of the day &amp; DSA</span>
+          </a>
+          <a class="quick-link cf" href="https://codeforces.com/problemset" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">Codeforces Problemset</span>
+            <span class="ql-sub">Rated CP practice &amp; ladders</span>
+          </a>
+          <a class="quick-link ac" href="https://kenkoooo.com/atcoder/#/table/Quantumluna" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">AtCoder Problems</span>
+            <span class="ql-sub">ABC/ARC tracker for Quantumluna</span>
+          </a>
+          <a class="quick-link cc" href="https://www.codechef.com/practice" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">CodeChef Practice</span>
+            <span class="ql-sub">Difficulty-wise CP practice</span>
+          </a>
+          <a class="quick-link gh" href="https://github.com/ratna1502" target="_blank" rel="noopener noreferrer">
+            <span class="ql-title">GitHub Profile</span>
+            <span class="ql-sub">ratna1502 repositories</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card checklist-card">
+        <div class="card-header">
+          <div>
+            <h2>Today's Checklist</h2>
+            <p class="muted" id="today-date-label">Daily routine</p>
+          </div>
+          <div class="streak-badge" id="streak-badge" title="Consecutive days with at least one completed task">
+            🔥 <span id="streak-count">0</span>d streak
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Daily progress">
+          <div class="progress-bar">
+            <div id="daily-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="daily-progress-text" class="progress-text">0 / 5 done</span>
+        </div>
+
+        <ul id="daily-checklist" class="checklist"></ul>
+      </article>
+    </section>
+
+    <!-- Connected Accounts -->
+    <section aria-label="Connected Platforms">
+      <div class="section-head">
+        <div>
+          <h2>Connected Coding Accounts</h2>
+          <p class="muted">Linked handles from <code>config.json</code> and synced stats</p>
+        </div>
+        <div class="total-badge">
+          Total Solved Tracked: <strong id="total-solved-count">0</strong>
+        </div>
+      </div>
+      <div id="platforms-grid" class="platforms-grid"></div>
+    </section>
+
+    <!-- Upcoming Contests + Submissions Archive -->
+    <section class="bottom-grid">
+      <article class="card contests-card">
+        <div class="card-header">
+          <div>
+            <h2>Upcoming Contests</h2>
+            <p class="muted">Live Codeforces schedule &amp; contest portals</p>
+          </div>
+        </div>
+        <div id="contests-list" class="contests-list">
+          <p class="muted">Loading upcoming Codeforces contests…</p>
+        </div>
+        <div class="contest-portals">
+          <a href="https://leetcode.com/contest/" target="_blank" rel="noopener noreferrer">LeetCode Contests ↗</a>
+          <a href="https://www.codechef.com/contests" target="_blank" rel="noopener noreferrer">CodeChef Contests ↗</a>
+          <a href="https://atcoder.jp/contests/" target="_blank" rel="noopener noreferrer">AtCoder Contests ↗</a>
+        </div>
+      </article>
+
+      <article class="card archive-card">
+        <div class="card-header archive-header">
+          <div>
+            <h2>Solved Problem Archive</h2>
+            <p class="muted">Synced accepted submissions across all 5 platforms</p>
+          </div>
+          <div class="archive-controls">
+            <input id="search-input" type="search" placeholder="Search title or tag…" aria-label="Search solved problems" />
+            <select id="platform-filter" aria-label="Filter by platform">
+              <option value="all">All platforms</option>
+              <option value="leetcode">LeetCode</option>
+              <option value="codeforces">Codeforces</option>
+              <option value="atcoder">AtCoder</option>
+              <option value="codechef">CodeChef</option>
+              <option value="geeksforgeeks">GeeksforGeeks</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Platform</th>
+                <th>Problem</th>
+                <th>Language</th>
+                <th>Difficulty</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody">
+              <tr>
+                <td colspan="5" class="empty-cell">Loading synced submissions…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Built for <strong>ratna1502</strong> · Auto-updated by GitHub Actions every 6 hours</span>
+    <a href="https://github.com/ratna1502/dsa-cp-solutions/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Setup &amp; Secrets Guide</a>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

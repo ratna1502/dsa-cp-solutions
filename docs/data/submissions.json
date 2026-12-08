@@ -1,0 +1,56 @@
+{
+  "updated_at": "2026-12-08T09:07:42Z",
+  "platforms": {
+    "leetcode": {
+      "platform": "leetcode",
+      "handle": "Quantumluna",
+      "profile_url": "https://leetcode.com/u/Quantumluna/",
+      "solved_count": 0,
+      "rating": "-",
+      "extra": "E:0 M:0 H:0",
+      "status": "ok",
+      "error": ""
+    },
+    "codeforces": {
+      "platform": "codeforces",
+      "handle": "Quantumluna",
+      "profile_url": "https://codeforces.com/profile/Quantumluna",
+      "solved_count": 0,
+      "rating": "Unrated",
+      "extra": "",
+      "status": "ok",
+      "error": ""
+    },
+    "atcoder": {
+      "platform": "atcoder",
+      "handle": "Quantumluna",
+      "profile_url": "https://atcoder.jp/users/Quantumluna",
+      "solved_count": 0,
+      "rating": "-",
+      "extra": "",
+      "status": "ok",
+      "error": ""
+    },
+    "codechef": {
+      "platform": "codechef",
+      "handle": "savvy_craft_77",
+      "profile_url": "https://www.codechef.com/users/savvy_craft_77",
+      "solved_count": null,
+      "rating": "-",
+      "extra": "unrated",
+      "status": "ok",
+      "error": ""
+    },
+    "geeksforgeeks": {
+      "platform": "geeksforgeeks",
+      "handle": "2026dsx4sf",
+      "profile_url": "https://www.geeksforgeeks.org/user/2026dsx4sf/",
+      "solved_count": null,
+      "rating": "-",
+      "extra": "",
+      "status": "ok",
+      "error": ""
+    }
+  },
+  "submissions": []
+}

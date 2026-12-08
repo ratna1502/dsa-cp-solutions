@@ -61,6 +61,7 @@ class SyncTests(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp(prefix="sync_cp_test_"))
         (self.tmp / "data").mkdir()
         (self.tmp / "solutions").mkdir()
+        (self.tmp / "docs").mkdir()
         shutil.copy2(ROOT_DIR / "config.json", self.tmp / "config.json")
         shutil.copy2(ROOT_DIR / "README.md", self.tmp / "README.md")
 
@@ -227,8 +228,9 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(atcoder_file.exists())
         self.assertIn("#include <iostream>", atcoder_file.read_text(encoding="utf-8"))
 
-        # Verify submissions.json & README.md updated
+        # Verify submissions.json, docs/data/submissions.json & README.md updated
         index_data = json.loads((self.tmp / "data" / "submissions.json").read_text(encoding="utf-8"))
+        self.assertTrue((self.tmp / "docs" / "data" / "submissions.json").exists())
         self.assertEqual(index_data["platforms"]["codeforces"]["rating"], "1450")
         self.assertEqual(index_data["platforms"]["codechef"]["rating"], "1612")
         self.assertEqual(index_data["platforms"]["geeksforgeeks"]["solved_count"], 15)
