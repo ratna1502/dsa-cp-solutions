@@ -267,6 +267,36 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(by_platform["codechef"].solved_count, 28)
         self.assertEqual(by_platform["geeksforgeeks"].solved_count, 9)
 
+    def test_roadmap_json_is_complete_and_valid(self) -> None:
+        roadmap_path = ROOT_DIR / "docs" / "data" / "roadmap.json"
+        self.assertTrue(roadmap_path.exists())
+        roadmap = json.loads(roadmap_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(roadmap.get("duration_days"), 84)
+        self.assertEqual(len(roadmap.get("months", [])), 3)
+        weeks = roadmap.get("weeks", [])
+        self.assertEqual(len(weeks), 12)
+
+        seen_days: list[int] = []
+        for week in weeks:
+            for day in week.get("days", []):
+                seen_days.append(day["day"])
+                self.assertTrue(day["python_dsa"])
+                self.assertTrue(day["sql"])
+                self.assertTrue(day["ai_ds"])
+                self.assertTrue(day["url"].startswith("https://"))
+                self.assertTrue(day["sql_url"].startswith("https://"))
+        self.assertEqual(seen_days, list(range(1, 85)))
+
+        questions = roadmap.get("questions", [])
+        self.assertGreaterEqual(len(questions), 50)
+        q_ids = [q["id"] for q in questions]
+        self.assertEqual(len(q_ids), len(set(q_ids)))
+        for q in questions:
+            for field in ("id", "track", "difficulty", "title", "source", "url", "hint"):
+                self.assertTrue(q.get(field))
+            self.assertTrue(q["url"].startswith("https://"))
+
 
 if __name__ == "__main__":
     unittest.main()

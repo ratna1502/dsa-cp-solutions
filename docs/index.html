@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily CP &amp; DSA Hub — ratna1502</title>
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -164,6 +164,55 @@
       </div>
     </section>
 
+    <!-- 2–3 Month AI / DS / SQL / Python Mastery Plan -->
+    <section id="roadmap-section" class="card roadmap-section" aria-label="12-Week AI and Data Science Mastery Plan">
+      <div class="section-head">
+        <div>
+          <h2>2–3 Month AI, Data Science, SQL &amp; Python Mastery Plan</h2>
+          <p class="muted">84-day structured daily tasks across Python/DSA, SQL, Statistics/ML, and GenAI/LLMs</p>
+        </div>
+        <div class="roadmap-progress-wrap">
+          <div class="progress-bar roadmap-bar">
+            <div id="roadmap-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span id="roadmap-progress-text" class="total-badge"><strong>0</strong> / 84 days done</span>
+        </div>
+      </div>
+
+      <div id="month-tabs" class="pill-tabs" role="tablist" aria-label="Study months"></div>
+      <div id="week-tabs" class="week-tabs" role="tablist" aria-label="Study weeks"></div>
+
+      <div id="active-day-card" class="active-day-card">
+        <p class="muted">Loading 12-week study plan…</p>
+      </div>
+
+      <div id="week-days-grid" class="week-days-grid"></div>
+    </section>
+
+    <!-- Must-Master Interview Question Bank -->
+    <section id="question-bank-section" class="card question-bank-section" aria-label="Interview Question Bank">
+      <div class="card-header archive-header">
+        <div>
+          <h2>Must-Master Interview Question Bank</h2>
+          <p class="muted">High-signal SQL, Python, DSA, Data Science &amp; AI/LLM questions with interview hints</p>
+        </div>
+        <div class="archive-controls">
+          <span id="mastery-counter" class="total-badge"><strong>0</strong> / 0 mastered</span>
+          <input id="qbank-search" type="search" placeholder="Search question or hint…" aria-label="Search interview questions" />
+          <select id="qbank-status-filter" aria-label="Filter by mastery status">
+            <option value="all">All status</option>
+            <option value="todo">To master</option>
+            <option value="done">Mastered</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="qbank-track-tabs" class="pill-tabs" role="tablist" aria-label="Question tracks"></div>
+      <div id="qbank-list" class="qbank-list">
+        <p class="muted">Loading interview questions…</p>
+      </div>
+    </section>
+
     <!-- Upcoming Contests + Submissions Archive -->
     <section class="bottom-grid">
       <article class="card contests-card">
@@ -229,6 +278,6 @@
     <a href="https://github.com/ratna1502/dsa-cp-solutions/blob/main/SETUP.md" target="_blank" rel="noopener noreferrer">Setup &amp; Secrets Guide</a>
   </footer>
 
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>

@@ -48,9 +48,15 @@ const DAILY_TASKS = [
 
 const CHECKLIST_STORAGE_KEY = "cp_hub_checklist_v1";
 const THEME_STORAGE_KEY = "cp_hub_theme_v1";
+const ROADMAP_DAYS_KEY = "cp_hub_roadmap_days_v1";
+const QBANK_MASTERED_KEY = "cp_hub_qbank_mastered_v1";
+const ACTIVE_DAY_KEY = "cp_hub_active_day_v1";
 
 let allSubmissions = [];
 let platformData = {};
+let roadmapData = null;
+let activeDayNumber = Number(localStorage.getItem(ACTIVE_DAY_KEY) || "1") || 1;
+let activeTrackFilter = "All";
 
 function todayKey() {
   const now = new Date();
@@ -358,13 +364,260 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+function loadIdSet(storageKey) {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveIdSet(storageKey, set) {
+  localStorage.setItem(storageKey, JSON.stringify([...set]));
+}
+
+function findDayContext(dayNum) {
+  if (!roadmapData || !Array.isArray(roadmapData.weeks)) return null;
+  for (const week of roadmapData.weeks) {
+    for (const day of week.days || []) {
+      if (day.day === dayNum) {
+        return { week, day };
+      }
+    }
+  }
+  const firstWeek = roadmapData.weeks[0];
+  if (!firstWeek || !(firstWeek.days || []).length) return null;
+  return { week: firstWeek, day: firstWeek.days[0] };
+}
+
+function setActiveDay(dayNum) {
+  const total = roadmapData?.duration_days || 84;
+  activeDayNumber = Math.max(1, Math.min(total, dayNum));
+  localStorage.setItem(ACTIVE_DAY_KEY, String(activeDayNumber));
+  renderRoadmap();
+}
+
+function renderRoadmap() {
+  if (!roadmapData) return;
+  const ctx = findDayContext(activeDayNumber);
+  if (!ctx) return;
+
+  const completedDays = loadIdSet(ROADMAP_DAYS_KEY);
+  const totalDays = roadmapData.duration_days || 84;
+  const pct = Math.round((completedDays.size / totalDays) * 100);
+  document.getElementById("roadmap-progress-fill").style.width = `${pct}%`;
+  document.getElementById("roadmap-progress-text").innerHTML =
+    `<strong>${completedDays.size}</strong> / ${totalDays} days done`;
+
+  // Month tabs
+  const monthTabs = document.getElementById("month-tabs");
+  monthTabs.innerHTML = "";
+  for (const month of roadmapData.months || []) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `pill-tab${ctx.week.month === month.month ? " active" : ""}`;
+    btn.textContent = month.name;
+    btn.addEventListener("click", () => {
+      const firstWeekNum = (month.weeks || [1])[0];
+      const targetWeek = roadmapData.weeks.find((w) => w.week === firstWeekNum);
+      if (targetWeek && targetWeek.days.length) {
+        setActiveDay(targetWeek.days[0].day);
+      }
+    });
+    monthTabs.appendChild(btn);
+  }
+
+  // Week tabs for active month
+  const weekTabs = document.getElementById("week-tabs");
+  weekTabs.innerHTML = "";
+  for (const week of roadmapData.weeks || []) {
+    if (week.month !== ctx.week.month) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `pill-tab${week.week === ctx.week.week ? " active" : ""}`;
+    btn.textContent = `Week ${week.week}: ${week.theme}`;
+    btn.addEventListener("click", () => {
+      if (week.days.length) setActiveDay(week.days[0].day);
+    });
+    weekTabs.appendChild(btn);
+  }
+
+  // Active Day Focus Card
+  const isDone = completedDays.has(ctx.day.day);
+  const activeCard = document.getElementById("active-day-card");
+  activeCard.innerHTML = `
+    <div class="active-day-head">
+      <div>
+        <strong>Day ${ctx.day.day} of ${totalDays}</strong>
+        <span class="muted"> · Week ${ctx.week.week}: ${escapeHtml(ctx.week.theme)}</span>
+      </div>
+      <div class="day-nav-btns">
+        <button id="prev-day-btn" class="btn btn-secondary" type="button" ${ctx.day.day <= 1 ? "disabled" : ""}>← Prev</button>
+        <button id="next-day-btn" class="btn btn-secondary" type="button" ${ctx.day.day >= totalDays ? "disabled" : ""}>Next →</button>
+        <button id="toggle-day-done-btn" class="btn ${isDone ? "btn-secondary" : "btn-primary"}" type="button">
+          ${isDone ? "✓ Completed" : "Mark Day Complete"}
+        </button>
+      </div>
+    </div>
+    <div class="day-tracks-grid">
+      <div class="day-track-box">
+        <span class="day-track-label">Python &amp; DSA</span>
+        <div class="day-track-text">${escapeHtml(ctx.day.python_dsa)}</div>
+        <a class="day-track-link" href="${escapeHtml(ctx.day.url)}" target="_blank" rel="noopener noreferrer">Open Practice ↗</a>
+      </div>
+      <div class="day-track-box">
+        <span class="day-track-label">SQL Mastery</span>
+        <div class="day-track-text">${escapeHtml(ctx.day.sql)}</div>
+        <a class="day-track-link" href="${escapeHtml(ctx.day.sql_url)}" target="_blank" rel="noopener noreferrer">Practice SQL ↗</a>
+      </div>
+      <div class="day-track-box">
+        <span class="day-track-label">AI / Data Science</span>
+        <div class="day-track-text">${escapeHtml(ctx.day.ai_ds)}</div>
+        <span class="muted">Focus concepts &amp; implementation</span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("prev-day-btn")?.addEventListener("click", () => setActiveDay(ctx.day.day - 1));
+  document.getElementById("next-day-btn")?.addEventListener("click", () => setActiveDay(ctx.day.day + 1));
+  document.getElementById("toggle-day-done-btn")?.addEventListener("click", () => {
+    const next = loadIdSet(ROADMAP_DAYS_KEY);
+    if (next.has(ctx.day.day)) {
+      next.delete(ctx.day.day);
+    } else {
+      next.add(ctx.day.day);
+    }
+    saveIdSet(ROADMAP_DAYS_KEY, next);
+    renderRoadmap();
+  });
+
+  // 7-day grid for active week
+  const weekGrid = document.getElementById("week-days-grid");
+  weekGrid.innerHTML = "";
+  for (const day of ctx.week.days || []) {
+    const done = completedDays.has(day.day);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `day-mini-card${day.day === ctx.day.day ? " active" : ""}${done ? " completed" : ""}`;
+    btn.innerHTML = `
+      <div class="day-mini-top">
+        <span>Day ${day.day}</span>
+        <span>${done ? "✅" : "○"}</span>
+      </div>
+      <div class="day-mini-title">${escapeHtml(day.python_dsa)}</div>
+    `;
+    btn.addEventListener("click", () => setActiveDay(day.day));
+    weekGrid.appendChild(btn);
+  }
+}
+
+function renderQuestionBank() {
+  if (!roadmapData) return;
+  const questions = roadmapData.questions || [];
+  const mastered = loadIdSet(QBANK_MASTERED_KEY);
+
+  document.getElementById("mastery-counter").innerHTML =
+    `<strong>${mastered.size}</strong> / ${questions.length} mastered`;
+
+  const tracks = ["All", ...new Set(questions.map((q) => q.track))];
+  const trackTabs = document.getElementById("qbank-track-tabs");
+  trackTabs.innerHTML = "";
+  for (const track of tracks) {
+    const count = track === "All" ? questions.length : questions.filter((q) => q.track === track).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `pill-tab${activeTrackFilter === track ? " active" : ""}`;
+    btn.textContent = `${track} (${count})`;
+    btn.addEventListener("click", () => {
+      activeTrackFilter = track;
+      renderQuestionBank();
+    });
+    trackTabs.appendChild(btn);
+  }
+
+  const search = (document.getElementById("qbank-search").value || "").trim().toLowerCase();
+  const statusFilter = document.getElementById("qbank-status-filter").value;
+
+  const filtered = questions.filter((q) => {
+    if (activeTrackFilter !== "All" && q.track !== activeTrackFilter) return false;
+    const isMastered = mastered.has(q.id);
+    if (statusFilter === "done" && !isMastered) return false;
+    if (statusFilter === "todo" && isMastered) return false;
+    if (!search) return true;
+    const hay = `${q.title} ${q.hint} ${q.track} ${q.source}`.toLowerCase();
+    return hay.includes(search);
+  });
+
+  const listEl = document.getElementById("qbank-list");
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<p class="muted">No questions match this filter.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = "";
+  for (const q of filtered) {
+    const isMastered = mastered.has(q.id);
+    const diffClass = `diff-${String(q.difficulty || "medium").toLowerCase()}`;
+    const card = document.createElement("article");
+    card.className = `qbank-card${isMastered ? " mastered" : ""}`;
+
+    card.innerHTML = `
+      <div class="qbank-top">
+        <label class="qbank-check-label">
+          <input type="checkbox" ${isMastered ? "checked" : ""} />
+          <span class="qbank-title">${escapeHtml(q.title)}</span>
+        </label>
+      </div>
+      <div class="qbank-badges">
+        <span class="badge-pill">${escapeHtml(q.track)}</span>
+        <span class="badge-pill ${diffClass}">${escapeHtml(q.difficulty)}</span>
+        <span class="badge-pill">${escapeHtml(q.source)}</span>
+      </div>
+      <p class="qbank-hint">💡 ${escapeHtml(q.hint)}</p>
+      <div class="qbank-foot">
+        <span class="muted">${isMastered ? "Mastered" : "Pending practice"}</span>
+        <a class="day-track-link" href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer">Solve / Study ↗</a>
+      </div>
+    `;
+
+    card.querySelector("input[type='checkbox']").addEventListener("change", (ev) => {
+      const next = loadIdSet(QBANK_MASTERED_KEY);
+      if (ev.target.checked) {
+        next.add(q.id);
+      } else {
+        next.delete(q.id);
+      }
+      saveIdSet(QBANK_MASTERED_KEY, next);
+      renderQuestionBank();
+    });
+
+    listEl.appendChild(card);
+  }
+}
+
+async function loadRoadmap() {
+  try {
+    const resp = await fetch("./data/roadmap.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    roadmapData = await resp.json();
+    renderRoadmap();
+    renderQuestionBank();
+  } catch {
+    document.getElementById("active-day-card").innerHTML =
+      `<p class="muted">Could not load roadmap data.</p>`;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   renderChecklist();
   loadSyncedData();
   loadUpcomingContests();
+  loadRoadmap();
 
   document.getElementById("platform-filter").addEventListener("change", renderSubmissions);
   document.getElementById("search-input").addEventListener("input", renderSubmissions);
+  document.getElementById("qbank-search").addEventListener("input", renderQuestionBank);
+  document.getElementById("qbank-status-filter").addEventListener("change", renderQuestionBank);
   document.getElementById("live-refresh-btn").addEventListener("click", refreshLivePublicStats);
 });

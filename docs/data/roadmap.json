@@ -1,0 +1,263 @@
+{
+  "title": "2–3 Month AI, Data Science, SQL & Python Mastery Plan",
+  "duration_days": 84,
+  "months": [
+    {
+      "month": 1,
+      "name": "Month 1: Foundations — Python, Core DSA, SQL & Statistics",
+      "goal": "Build daily fluency in Python problem solving, core SQL queries/joins, probability, and Pandas EDA.",
+      "weeks": [1, 2, 3, 4]
+    },
+    {
+      "month": 2,
+      "name": "Month 2: Core Engineering — Analytical SQL, Classical ML & PyTorch",
+      "goal": "Master SQL window functions, feature engineering, tree ensembles, evaluation metrics, and PyTorch training loops.",
+      "weeks": [5, 6, 7, 8]
+    },
+    {
+      "month": 3,
+      "name": "Month 3: AI Systems & Interview Readiness — GenAI, RAG, MLOps & Mocks",
+      "goal": "Build transformer/RAG intuition, ML system design skills, and speed across timed SQL + Python + DS rounds.",
+      "weeks": [9, 10, 11, 12]
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "month": 1,
+      "theme": "Python Fundamentals, Hashing & SQL Basics",
+      "focus": ["Python syntax & dicts", "Arrays & Hashing", "SQL SELECT/WHERE/ORDER", "Descriptive Statistics"],
+      "days": [
+        { "day": 1, "python_dsa": "Python lists, dicts, sets + Two Sum (LeetCode)", "sql": "SQLBolt Lessons 1–2 (SELECT & WHERE)", "ai_ds": "Mean, median, variance, IQR & outlier detection in Python", "url": "https://leetcode.com/problems/two-sum/", "sql_url": "https://sqlbolt.com/lesson/select_queries_introduction" },
+        { "day": 2, "python_dsa": "Valid Anagram + Contains Duplicate using Counter", "sql": "SQLBolt Lessons 3–4 (Sorting, DISTINCT, LIMIT)", "ai_ds": "W3Schools Python Dictionaries & Comprehensions", "url": "https://leetcode.com/problems/valid-anagram/", "sql_url": "https://sqlbolt.com/lesson/filtering_sorting_query_results" },
+        { "day": 3, "python_dsa": "Group Anagrams (defaultdict patterns)", "sql": "W3Schools SQL SELECT, WHERE, AND/OR/NOT", "ai_ds": "NumPy arrays, broadcasting & vectorized math", "url": "https://leetcode.com/problems/group-anagrams/", "sql_url": "https://www.w3schools.com/sql/sql_where.asp" },
+        { "day": 4, "python_dsa": "Top K Frequent Elements (Counter.most_common)", "sql": "SQLBolt Lesson 5 (Review Simple SELECT Queries)", "ai_ds": "Normal vs skewed distributions & Z-scores", "url": "https://leetcode.com/problems/top-k-frequent-elements/", "sql_url": "https://sqlbolt.com/lesson/select_queries_review" },
+        { "day": 5, "python_dsa": "Product of Array Except Self (prefix/suffix)", "sql": "Recyclable & Low Fat Products + Find Customer Referee (LC SQL)", "ai_ds": "Pandas Series & DataFrame indexing (.loc vs .iloc)", "url": "https://leetcode.com/problems/product-of-array-except-self/", "sql_url": "https://leetcode.com/problems/recyclable-and-low-fat-products/" },
+        { "day": 6, "python_dsa": "Longest Consecutive Sequence (set O(n) lookup)", "sql": "W3Schools SQL MIN, MAX, COUNT, AVG, SUM", "ai_ds": "Correlation (Pearson vs Spearman) & spurious correlations", "url": "https://leetcode.com/problems/longest-consecutive-sequence/", "sql_url": "https://www.w3schools.com/sql/sql_count.asp" },
+        { "day": 7, "python_dsa": "Weekly Review: 2 timed Codeforces/LC Easy-Medium problems", "sql": "W3Schools SQL Quiz + review SQLBolt 1–5", "ai_ds": "Write a clean EDA notebook script on sample CSV data", "url": "https://codeforces.com/problemset", "sql_url": "https://www.w3schools.com/sql/sql_quiz.asp" }
+      ]
+    },
+    {
+      "week": 2,
+      "month": 1,
+      "theme": "Two Pointers, Sliding Window, SQL Joins & Probability",
+      "focus": ["Two Pointers & Sliding Window", "SQL INNER/LEFT/SELF JOIN", "Probability & Bayes Theorem"],
+      "days": [
+        { "day": 8, "python_dsa": "Valid Palindrome + Two Sum II (two pointers)", "sql": "SQLBolt Lesson 6 (Multi-table queries with JOINs)", "ai_ds": "Conditional probability & Bayes' theorem intuition", "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/", "sql_url": "https://sqlbolt.com/lesson/select_queries_with_joins" },
+        { "day": 9, "python_dsa": "3Sum (sorting + two pointers)", "sql": "SQLBolt Lesson 7 (OUTER JOINs: LEFT/RIGHT/FULL)", "ai_ds": "Precision, recall, Bayes false-positive paradox", "url": "https://leetcode.com/problems/3sum/", "sql_url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins" },
+        { "day": 10, "python_dsa": "Container With Most Water", "sql": "SQLBolt Lesson 8 (Handling NULLs in JOINs)", "ai_ds": "Binomial, Poisson, Gaussian & Exponential distributions", "url": "https://leetcode.com/problems/container-with-most-water/", "sql_url": "https://sqlbolt.com/lesson/select_queries_with_nulls" },
+        { "day": 11, "python_dsa": "Best Time to Buy & Sell Stock (Kadane/min-so-far)", "sql": "Combine Two Tables + Rising Temperature (SELF JOIN)", "ai_ds": "Expected value, variance & covariance matrices", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/", "sql_url": "https://leetcode.com/problems/rising-temperature/" },
+        { "day": 12, "python_dsa": "Longest Substring Without Repeating Characters", "sql": "Employees Earning More Than Managers (SELF JOIN)", "ai_ds": "Central Limit Theorem & sampling distributions", "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/", "sql_url": "https://leetcode.com/problems/employees-earning-more-than-their-managers/" },
+        { "day": 13, "python_dsa": "Permutation in String (fixed sliding window)", "sql": "W3Schools SQL Joins + Anti-Join (LEFT JOIN WHERE NULL)", "ai_ds": "Maximum Likelihood Estimation (MLE) vs MAP", "url": "https://leetcode.com/problems/permutation-in-string/", "sql_url": "https://www.w3schools.com/sql/sql_join.asp" },
+        { "day": 14, "python_dsa": "Weekly Review: Python generators, itertools & zip/enumerate", "sql": "Customers Who Never Order + Big Countries (LC SQL)", "ai_ds": "Solve 5 probability interview brainteasers", "url": "https://www.w3schools.com/python/python_iterators.asp", "sql_url": "https://leetcode.com/problems/customers-who-never-order/" }
+      ]
+    },
+    {
+      "week": 3,
+      "month": 1,
+      "theme": "Stacks, Binary Search, SQL Aggregations & Hypothesis Testing",
+      "focus": ["Stacks & Binary Search", "GROUP BY, HAVING & CASE", "Hypothesis & A/B Testing"],
+      "days": [
+        { "day": 15, "python_dsa": "Valid Parentheses + Min Stack", "sql": "SQLBolt Lesson 10 (Aggregates Part 1)", "ai_ds": "Null vs alternative hypothesis, Type I & II errors", "url": "https://leetcode.com/problems/valid-parentheses/", "sql_url": "https://sqlbolt.com/lesson/select_queries_with_aggregates" },
+        { "day": 16, "python_dsa": "Daily Temperatures (monotonic stack)", "sql": "SQLBolt Lesson 11 (GROUP BY & HAVING)", "ai_ds": "p-values, confidence intervals & statistical power", "url": "https://leetcode.com/problems/daily-temperatures/", "sql_url": "https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2" },
+        { "day": 17, "python_dsa": "Binary Search + Search in Rotated Sorted Array", "sql": "SQLBolt Lesson 12 (Order of execution of a query)", "ai_ds": "Two-sample t-test, z-test for proportions & chi-square", "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/", "sql_url": "https://sqlbolt.com/lesson/select_queries_order_of_execution" },
+        { "day": 18, "python_dsa": "Koko Eating Bananas (binary search on answer)", "sql": "Monthly Transactions I (GROUP BY + SUM CASE WHEN)", "ai_ds": "A/B test design: sample size, MDE, novelty effect, peeking", "url": "https://leetcode.com/problems/koko-eating-bananas/", "sql_url": "https://leetcode.com/problems/monthly-transactions-i/" },
+        { "day": 19, "python_dsa": "Python OOP: dataclasses, __repr__, dunder methods", "sql": "Average Time of Process per Machine + Confirmation Rate", "ai_ds": "Multiple testing correction (Bonferroni vs FDR)", "url": "https://www.w3schools.com/python/python_classes.asp", "sql_url": "https://leetcode.com/problems/confirmation-rate/" },
+        { "day": 20, "python_dsa": "Merge Intervals (sorting intervals)", "sql": "Queries Quality and Percentage (LC SQL)", "ai_ds": "Simpson's Paradox & survivorship bias case studies", "url": "https://leetcode.com/problems/merge-intervals/", "sql_url": "https://leetcode.com/problems/queries-quality-and-percentage/" },
+        { "day": 21, "python_dsa": "AtCoder ABC A/B + Codeforces Div3 A/B speed practice", "sql": "W3Schools SQL GROUP BY, HAVING, CASE drills", "ai_ds": "Simulate an A/B test in Python with scipy.stats", "url": "https://kenkoooo.com/atcoder/#/table/Quantumluna", "sql_url": "https://www.w3schools.com/sql/sql_case.asp" }
+      ]
+    },
+    {
+      "week": 4,
+      "month": 1,
+      "theme": "Trees, Graphs, SQL CTEs & Data Wrangling",
+      "focus": ["Trees & BFS/DFS", "CTEs & Subqueries", "Pandas EDA & Feature Engineering"],
+      "days": [
+        { "day": 22, "python_dsa": "Invert Binary Tree + Max Depth of Binary Tree", "sql": "SQLBolt Topic: Subqueries & CTEs", "ai_ds": "Pandas groupby, agg, transform & pivot_table", "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/", "sql_url": "https://sqlbolt.com/topic/subqueries" },
+        { "day": 23, "python_dsa": "Binary Tree Level Order Traversal (BFS)", "sql": "Immediate Food Delivery II (CTE + first order)", "ai_ds": "Pandas merge/concat/join & handling duplicate keys", "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/", "sql_url": "https://leetcode.com/problems/immediate-food-delivery-ii/" },
+        { "day": 24, "python_dsa": "Validate Binary Search Tree (DFS bounds)", "sql": "Game Play Analysis IV (retention cohort CTE)", "ai_ds": "Missing value imputation strategies & leakage traps", "url": "https://leetcode.com/problems/validate-binary-search-tree/", "sql_url": "https://leetcode.com/problems/game-play-analysis-iv/" },
+        { "day": 25, "python_dsa": "Number of Islands (grid BFS/DFS)", "sql": "Product Sales Analysis III (first year per product)", "ai_ds": "Categorical encoding (One-Hot, Target, Ordinal) & scaling", "url": "https://leetcode.com/problems/number-of-islands/", "sql_url": "https://leetcode.com/problems/product-sales-analysis-iii/" },
+        { "day": 26, "python_dsa": "Clone Graph / Course Schedule (cycle detection)", "sql": "Friend Requests II: Who Has the Most Friends (UNION ALL)", "ai_ds": "Handling datetime features, lags & rolling windows in Pandas", "url": "https://leetcode.com/problems/course-schedule/", "sql_url": "https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/" },
+        { "day": 27, "python_dsa": "Python decorators, context managers & typing hints", "sql": "SQLBolt Lessons 13–18 (INSERT/UPDATE/DELETE/Schemas)", "ai_ds": "Linear Algebra for ML: dot product, rank, eigenvalues, SVD", "url": "https://www.w3schools.com/python/python_decorators.asp", "sql_url": "https://sqlbolt.com/lesson/inserting_rows" },
+        { "day": 28, "python_dsa": "Month 1 Milestone: Solve 3 mixed LC Medium problems", "sql": "Re-solve 3 CTE SQL problems without hints", "ai_ds": "Build a reusable Python EDA + feature-cleaning module", "url": "https://leetcode.com/problemset/", "sql_url": "https://leetcode.com/studyplan/top-sql-50/" }
+      ]
+    },
+    {
+      "week": 5,
+      "month": 2,
+      "theme": "Heaps, SQL Window Functions & Linear/Logistic Models",
+      "focus": ["Heaps & Top-K", "ROW_NUMBER / RANK / DENSE_RANK", "Linear & Logistic Regression"],
+      "days": [
+        { "day": 29, "python_dsa": "Kth Largest Element in Array (heapq)", "sql": "Second Highest Salary + Nth Highest Salary (DENSE_RANK)", "ai_ds": "Linear Regression: OLS normal equation vs gradient descent", "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/", "sql_url": "https://leetcode.com/problems/nth-highest-salary/" },
+        { "day": 30, "python_dsa": "Find Median from Data Stream (two heaps)", "sql": "Department Top Three Salaries (PARTITION BY + DENSE_RANK)", "ai_ds": "Ridge (L2) vs Lasso (L1) regularization & multicollinearity", "url": "https://leetcode.com/problems/find-median-from-data-stream/", "sql_url": "https://leetcode.com/problems/department-top-three-salaries/" },
+        { "day": 31, "python_dsa": "Implement Trie / Prefix Search (autocomplete)", "sql": "Rank Scores (DENSE_RANK)", "ai_ds": "Logistic Regression: sigmoid, log-loss & odds interpretation", "url": "https://leetcode.com/problems/implement-trie-prefix-tree/", "sql_url": "https://leetcode.com/problems/rank-scores/" },
+        { "day": 32, "python_dsa": "Implement Logistic Regression from scratch with NumPy", "sql": "Restaurant Growth (7-day moving average window)", "ai_ds": "Bias-variance tradeoff & learning curves diagnostics", "url": "https://www.geeksforgeeks.org/machine-learning/implementation-of-logistic-regression-from-scratch-using-python/", "sql_url": "https://leetcode.com/problems/restaurant-growth/" },
+        { "day": 33, "python_dsa": "Merge K Sorted Lists (min-heap)", "sql": "Last Person to Fit in the Bus (SUM OVER ORDER BY)", "ai_ds": "Gradient descent variants: SGD, Momentum, Adam", "url": "https://leetcode.com/problems/merge-k-sorted-lists/", "sql_url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/" },
+        { "day": 34, "python_dsa": "Codeforces 1000–1200 rated greedy/math problems", "sql": "Consecutive Numbers (LAG/LEAD window functions)", "ai_ds": "W3Schools ML: Regression, Train/Test & Cross-Validation", "url": "https://codeforces.com/problemset", "sql_url": "https://leetcode.com/problems/consecutive-numbers/" },
+        { "day": 35, "python_dsa": "Weekly Review: Heap & Trie coding drill", "sql": "Movie Rating + Exchange Seats (window/CASE)", "ai_ds": "Derive OLS & logistic gradients by hand on paper", "url": "https://leetcode.com/problems/exchange-seats/", "sql_url": "https://leetcode.com/problems/movie-rating/" }
+      ]
+    },
+    {
+      "week": 6,
+      "month": 2,
+      "theme": "Dynamic Programming, Advanced Window SQL & Tree Ensembles",
+      "focus": ["1D/2D Dynamic Programming", "LAG/LEAD & Rolling Windows", "Decision Trees, RF & XGBoost"],
+      "days": [
+        { "day": 36, "python_dsa": "Climbing Stairs + House Robber (1D DP)", "sql": "Product Price at a Given Date (ROW_NUMBER latest price)", "ai_ds": "Decision Trees: Gini impurity, Entropy & Information Gain", "url": "https://leetcode.com/problems/house-robber/", "sql_url": "https://leetcode.com/problems/product-price-at-a-given-date/" },
+        { "day": 37, "python_dsa": "Coin Change + Longest Increasing Subsequence", "sql": "Trips and Users (conditional cancellation rate)", "ai_ds": "Bagging & Random Forest: OOB error & feature importance", "url": "https://leetcode.com/problems/coin-change/", "sql_url": "https://leetcode.com/problems/trips-and-users/" },
+        { "day": 38, "python_dsa": "Edit Distance (Levenshtein — classic NLP/AI DP)", "sql": "Investments in 2016 (COUNT OVER window filtering)", "ai_ds": "Gradient Boosting, XGBoost & LightGBM mechanics", "url": "https://leetcode.com/problems/edit-distance/", "sql_url": "https://leetcode.com/problems/investments-in-2016/" },
+        { "day": 39, "python_dsa": "Longest Common Subsequence + Word Break", "sql": "Human Traffic of Stadium (gaps-and-islands pattern)", "ai_ds": "Hyperparameter tuning: Grid, Random & Optuna/Bayesian", "url": "https://leetcode.com/problems/word-break/", "sql_url": "https://leetcode.com/problems/human-traffic-of-stadium/" },
+        { "day": 40, "python_dsa": "Implement Decision Tree / K-Means from scratch in NumPy", "sql": "Market Analysis I + User Activity Past 30 Days", "ai_ds": "Scikit-Learn ColumnTransformer & Pipeline (no leakage)", "url": "https://www.geeksforgeeks.org/machine-learning/decision-tree-implementation-in-python/", "sql_url": "https://leetcode.com/problems/market-analysis-i/" },
+        { "day": 41, "python_dsa": "GeeksforGeeks POTD + CodeChef practice", "sql": "Count Salary Categories (UNION ALL with 0-count buckets)", "ai_ds": "SHAP values & Partial Dependence Plots for interpretability", "url": "https://www.geeksforgeeks.org/problem-of-the-day", "sql_url": "https://leetcode.com/problems/count-salary-categories/" },
+        { "day": 42, "python_dsa": "Weekly Review: 2 DP problems + 1 Scikit-Learn pipeline", "sql": "Solve 3 window-function SQL problems under 30 min", "ai_ds": "Compare Random Forest vs XGBoost on a tabular dataset", "url": "https://leetcode.com/studyplan/top-sql-50/", "sql_url": "https://leetcode.com/problems/department-highest-salary/" }
+      ]
+    },
+    {
+      "week": 7,
+      "month": 2,
+      "theme": "PyTorch Foundations, Graphs, SQL Optimization & Evaluation Metrics",
+      "focus": ["PyTorch & Autograd", "Graph Algorithms", "Metrics & Imbalanced Data", "SQL Indexing & Plans"],
+      "days": [
+        { "day": 43, "python_dsa": "Network Delay Time (Dijkstra priority queue)", "sql": "SQL Indexes, B-Trees, EXPLAIN ANALYZE & query plans", "ai_ds": "Confusion matrix, Precision, Recall, F1, ROC-AUC vs PR-AUC", "url": "https://leetcode.com/problems/network-delay-time/", "sql_url": "https://www.w3schools.com/sql/sql_create_index.asp" },
+        { "day": 44, "python_dsa": "LRU Cache (OrderedDict / doubly linked list + dict)", "sql": "SQL Normalization (1NF–3NF) vs Star Schema warehousing", "ai_ds": "Handling class imbalance: class weights, threshold tuning, SMOTE", "url": "https://leetcode.com/problems/lru-cache/", "sql_url": "https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/" },
+        { "day": 45, "python_dsa": "PyTorch tensors, broadcasting, autograd & backward()", "sql": "Median Employee Salary (ROW_NUMBER + COUNT OVER)", "ai_ds": "Probability calibration (Platt scaling, Brier score, log loss)", "url": "https://www.geeksforgeeks.org/deep-learning/getting-started-with-pytorch/", "sql_url": "https://leetcode.com/problems/median-employee-salary/" },
+        { "day": 46, "python_dsa": "Build a 2-layer MLP in PyTorch (Dataset & DataLoader)", "sql": "Find Cumulative Salary of an Employee (window + exclude latest)", "ai_ds": "Regression metrics: MAE, MSE, RMSE, R², MAPE pitfalls", "url": "https://www.geeksforgeeks.org/deep-learning/training-neural-networks-with-validation-using-pytorch/", "sql_url": "https://leetcode.com/problems/find-cumulative-salary-of-an-employee/" },
+        { "day": 47, "python_dsa": "Word Ladder (BFS shortest transformation)", "sql": "SQL partitioning, clustering & avoiding N+1 queries", "ai_ds": "Regularization in DL: Dropout, Weight Decay, BatchNorm/LayerNorm", "url": "https://leetcode.com/problems/word-ladder/", "sql_url": "https://www.geeksforgeeks.org/sql/sql-performance-tuning/" },
+        { "day": 48, "python_dsa": "Random Pick with Weight (prefix sum + binary search — sampling!)", "sql": "Managers with at Least 5 Direct Reports", "ai_ds": "Time-series cross-validation (TimeSeriesSplit, no lookahead)", "url": "https://leetcode.com/problems/random-pick-with-weight/", "sql_url": "https://leetcode.com/problems/managers-with-at-least-5-direct-reports/" },
+        { "day": 49, "python_dsa": "Weekly Review: Implement Cosine Similarity & Softmax cleanly", "sql": "Capital Gain/Loss + Students and Examinations", "ai_ds": "Audit an imbalanced classification problem end-to-end", "url": "https://leetcode.com/problems/students-and-examinations/", "sql_url": "https://leetcode.com/problems/capital-gainloss/" }
+      ]
+    },
+    {
+      "week": 8,
+      "month": 2,
+      "theme": "Unsupervised ML, CNNs/Embeddings, Async Python & Hard SQL",
+      "focus": ["K-Means & PCA", "CNNs & Word Embeddings", "Async Python & APIs", "Hard Analytical SQL"],
+      "days": [
+        { "day": 50, "python_dsa": "K Closest Points to Origin (distance + heap)", "sql": "Customers Who Bought All Products (HAVING COUNT DISTINCT)", "ai_ds": "K-Means clustering, elbow/silhouette & initialization (k-means++)", "url": "https://leetcode.com/problems/k-closest-points-to-origin/", "sql_url": "https://leetcode.com/problems/customers-who-bought-all-products/" },
+        { "day": 51, "python_dsa": "Implement K-Means from scratch in NumPy", "sql": "Immediate Food Delivery I/II + Primary Department", "ai_ds": "Dimensionality reduction: PCA, t-SNE & UMAP tradeoffs", "url": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/", "sql_url": "https://leetcode.com/problems/primary-department-for-each-employee/" },
+        { "day": 52, "python_dsa": "Python asyncio, httpx/requests retries & JSON parsing", "sql": "Triangle Judgement + Fix Names in a Table", "ai_ds": "CNNs: convolutions, stride, padding, receptive field & ResNet skip connections", "url": "https://www.geeksforgeeks.org/python/asyncio-in-python/", "sql_url": "https://leetcode.com/problems/fix-names-in-a-table/" },
+        { "day": 53, "python_dsa": "Design Twitter / In-memory feed ranking logic", "sql": "List the Products Ordered in a Period", "ai_ds": "Text representations: TF-IDF, BM25, Word2Vec & dense embeddings", "url": "https://leetcode.com/problems/design-twitter/", "sql_url": "https://leetcode.com/problems/list-the-products-ordered-in-a-period/" },
+        { "day": 54, "python_dsa": "Top K Frequent Words (tie-breaking + heap)", "sql": "Delete Duplicate Emails (DELETE with self-join)", "ai_ds": "Recommender Systems: Collaborative Filtering, Matrix Factorization & Two-Tower", "url": "https://leetcode.com/problems/top-k-frequent-words/", "sql_url": "https://leetcode.com/problems/delete-duplicate-emails/" },
+        { "day": 55, "python_dsa": "AtCoder ABC C-level problem practice", "sql": "Group Sold Products By The Date (GROUP_CONCAT / STRING_AGG)", "ai_ds": "Ranking metrics: NDCG, MAP, MRR & Hit@K", "url": "https://kenkoooo.com/atcoder/#/table/Quantumluna", "sql_url": "https://leetcode.com/problems/group-sold-products-by-the-date/" },
+        { "day": 56, "python_dsa": "Month 2 Milestone: Timed 45-min Python + SQL mock", "sql": "Review all Study Plan Top SQL 50 missed problems", "ai_ds": "Summarize Classical ML tradeoffs in a crisp 1-page cheat sheet", "url": "https://leetcode.com/problemset/", "sql_url": "https://leetcode.com/studyplan/top-sql-50/" }
+      ]
+    },
+    {
+      "week": 9,
+      "month": 3,
+      "theme": "Transformers, Attention, Fine-Tuning & FastAPI Serving",
+      "focus": ["Self-Attention & Transformers", "LoRA & Fine-tuning", "FastAPI & Model Serving", "Sessionization SQL"],
+      "days": [
+        { "day": 57, "python_dsa": "Implement Scaled Dot-Product Attention in NumPy/PyTorch", "sql": "Sessionization SQL: group events with >30-min inactivity gap", "ai_ds": "Transformer architecture: Q/K/V, multi-head attention, positional encodings", "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/", "sql_url": "https://www.geeksforgeeks.org/sql/sql-window-functions/" },
+        { "day": 58, "python_dsa": "Implement Multi-Head Attention + LayerNorm block", "sql": "7-day Rolling Active Users (DAU/WAU stickiness ratio)", "ai_ds": "Tokenization (BPE/WordPiece), KV-cache & context window scaling", "url": "https://www.geeksforgeeks.org/nlp/what-is-tokenization-in-nlp/", "sql_url": "https://leetcode.com/problems/user-activity-for-the-past-30-days-i/" },
+        { "day": 59, "python_dsa": "Design Hit Counter / Sliding Window Rate Limiter", "sql": "Retention Cohort Table (Day-1, Day-7, Day-30 SQL)", "ai_ds": "Pretraining vs SFT vs RLHF/DPO vs LoRA/QLoRA", "url": "https://leetcode.com/problems/number-of-recent-calls/", "sql_url": "https://leetcode.com/problems/game-play-analysis-iv/" },
+        { "day": 60, "python_dsa": "Build a FastAPI inference endpoint with Pydantic validation", "sql": "Funnel Conversion Rate SQL (Impression -> Click -> Purchase)", "ai_ds": "Batching, quantization (FP16/INT8/INT4) & latency vs throughput", "url": "https://www.geeksforgeeks.org/python/fastapi-introduction/", "sql_url": "https://sqlbolt.com/" },
+        { "day": 61, "python_dsa": "Serialize and Deserialize Binary Tree (tree encoding)", "sql": "Deduplicate event logs keeping latest event per user", "ai_ds": "Hallucination mitigation, grounding & temperature/top-p sampling", "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/", "sql_url": "https://leetcode.com/problems/product-price-at-a-given-date/" },
+        { "day": 62, "python_dsa": "Codeforces Div3/Div2 A–C timed set", "sql": "SQL Top-N per group + percentile (PERCENT_RANK / NTILE)", "ai_ds": "Dockerizing a Python ML service + health checks", "url": "https://codeforces.com/contests", "sql_url": "https://www.w3schools.com/sql/sql_top.asp" },
+        { "day": 63, "python_dsa": "Weekly Review: PyTorch attention shapes & FastAPI test", "sql": "Write 2 analytics SQL queries from scratch (DAU + Retention)", "ai_ds": "Explain Transformer KV-cache & LoRA aloud in 3 minutes", "url": "https://github.com/ratna1502/dsa-cp-solutions", "sql_url": "https://sqlbolt.com/topic/subqueries" }
+      ]
+    },
+    {
+      "week": 10,
+      "month": 3,
+      "theme": "Embeddings, RAG Pipelines, Vector Search & LLM Evals",
+      "focus": ["RAG & Hybrid Search", "Vector Indexes (HNSW/IVF)", "LLM Evaluation", "Pandas + SQL Analytics"],
+      "days": [
+        { "day": 64, "python_dsa": "Build cosine-similarity Top-K vector retriever in NumPy", "sql": "Year-over-Year & Month-over-Month revenue growth SQL", "ai_ds": "Chunking strategies, overlap, metadata filtering & hybrid BM25+dense RAG", "url": "https://www.geeksforgeeks.org/nlp/cosine-similarity/", "sql_url": "https://leetcode.com/problems/consecutive-numbers/" },
+        { "day": 65, "python_dsa": "Search Suggestions System (prefix + ranking)", "sql": "Detect anomalous spikes vs 7-day rolling mean in SQL", "ai_ds": "ANN vector search: HNSW, IVF-PQ, recall vs latency tradeoffs", "url": "https://leetcode.com/problems/search-suggestions-system/", "sql_url": "https://leetcode.com/problems/restaurant-growth/" },
+        { "day": 66, "python_dsa": "Evaluate Expressions / Structured JSON parser in Python", "sql": "Reconcile mismatched records between two warehouse tables", "ai_ds": "RAG evaluation: Context Precision/Recall, Faithfulness, Answer Relevance", "url": "https://leetcode.com/problems/decode-string/", "sql_url": "https://www.w3schools.com/sql/sql_join_full.asp" },
+        { "day": 67, "python_dsa": "Implement TF-IDF + BM25 scoring function in Python", "sql": "Median & mode calculation using pure SQL", "ai_ds": "Rerankers (Cross-Encoders) vs Bi-Encoders in retrieval", "url": "https://www.geeksforgeeks.org/machine-learning/understanding-tf-idf-term-frequency-inverse-document-frequency/", "sql_url": "https://leetcode.com/problems/median-employee-salary/" },
+        { "day": 68, "python_dsa": "Task Scheduler (greedy + heap queue simulation)", "sql": "Running total with reset / cumulative distinct users SQL", "ai_ds": "Prompt injection, PII redaction & guardrails in LLM apps", "url": "https://leetcode.com/problems/task-scheduler/", "sql_url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/" },
+        { "day": 69, "python_dsa": "GeeksforGeeks DSA medium practice (2 problems)", "sql": "Practice DuckDB / SQLite analytical queries on local CSVs", "ai_ds": "Design an offline golden-dataset eval harness for RAG", "url": "https://www.geeksforgeeks.org/explore", "sql_url": "https://www.w3schools.com/sql/" },
+        { "day": 70, "python_dsa": "Weekly Review: Build a mini end-to-end RAG prototype script", "sql": "Timed 3-query SQL drill (joins + CTE + window)", "ai_ds": "Document RAG failure modes & fixes", "url": "https://github.com/ratna1502", "sql_url": "https://leetcode.com/studyplan/top-sql-50/" }
+      ]
+    },
+    {
+      "week": 11,
+      "month": 3,
+      "theme": "AI Agents, ML System Design & Speed Drills",
+      "focus": ["Tool-Calling Agents", "ML System Design", "Data Drift & Monitoring", "Timed Coding Speed"],
+      "days": [
+        { "day": 71, "python_dsa": "Design a retryable tool-calling loop with JSON schema validation", "sql": "Identify power users / Pareto 80-20 revenue share SQL", "ai_ds": "ML System Design: Real-time Fraud Detection (features, latency, feedback loop)", "url": "https://www.geeksforgeeks.org/artificial-intelligence/ai-agents/", "sql_url": "https://leetcode.com/problems/department-top-three-salaries/" },
+        { "day": 72, "python_dsa": "Find Median / Stream quantile estimator in Python", "sql": "Customer churn / gap between consecutive orders SQL", "ai_ds": "ML System Design: YouTube/E-commerce Recommender (Candidate Gen -> Rank -> Re-rank)", "url": "https://leetcode.com/problems/find-median-from-data-stream/", "sql_url": "https://leetcode.com/problems/game-play-analysis-iv/" },
+        { "day": 73, "python_dsa": "Rotting Oranges / Multi-source BFS", "sql": "Pivot & unpivot metrics cleanly in SQL (CASE WHEN)", "ai_ds": "ML System Design: Semantic Search & Enterprise RAG Assistant", "url": "https://leetcode.com/problems/rotting-oranges/", "sql_url": "https://leetcode.com/problems/monthly-transactions-i/" },
+        { "day": 74, "python_dsa": "Subarray Sum Equals K (prefix sum + hashmap)", "sql": "Complex multi-CTE SQL interview problem", "ai_ds": "Production monitoring: Data drift (PSI/KS), concept drift, shadow deployments", "url": "https://leetcode.com/problems/subarray-sum-equals-k/", "sql_url": "https://leetcode.com/problems/trips-and-users/" },
+        { "day": 75, "python_dsa": "CodeChef + AtCoder contest simulation", "sql": "W3Schools SQL Exercises full review", "ai_ds": "Feature Stores (online vs offline parity) & training-serving skew", "url": "https://www.codechef.com/practice", "sql_url": "https://www.w3schools.com/sql/sql_exercises.asp" },
+        { "day": 76, "python_dsa": "Python memory optimization: generators, slots, numpy views", "sql": "SQL query optimization drill: eliminate correlated subqueries", "ai_ds": "Design an A/B + interleaving online evaluation plan for a ranker", "url": "https://www.w3schools.com/python/", "sql_url": "https://www.geeksforgeeks.org/sql/sql-performance-tuning/" },
+        { "day": 77, "python_dsa": "Weekly Review: Solve 2 LC Mediums in 45 min", "sql": "Solve 2 Hard SQL questions in 35 min", "ai_ds": "Whiteboard 1 ML System Design case study start-to-finish", "url": "https://leetcode.com/problemset/", "sql_url": "https://leetcode.com/problems/human-traffic-of-stadium/" }
+      ]
+    },
+    {
+      "week": 12,
+      "month": 3,
+      "theme": "Full Mock Interviews, Weak-Spot Repair & Portfolio Polish",
+      "focus": ["Timed Mixed Mocks", "SQL + Python + ML Coding", "Behavioral & Project Storytelling"],
+      "days": [
+        { "day": 78, "python_dsa": "Mock 1: 1 Python DS/Algo + 1 NumPy/Pandas live coding", "sql": "Mock 1: 2 Medium + 1 Hard SQL in 45 min", "ai_ds": "Review ML fundamentals rapid-fire Q&A (30 questions)", "url": "https://leetcode.com/problemset/", "sql_url": "https://leetcode.com/studyplan/top-sql-50/" },
+        { "day": 79, "python_dsa": "Mock 2: Implement k-NN / Naive Bayes / Softmax Loss cleanly", "sql": "Mock 2: Product analytics case study + SQL metrics", "ai_ds": "A/B testing & experimentation rapid-fire drill", "url": "https://www.geeksforgeeks.org/machine-learning/machine-learning/", "sql_url": "https://sqlbolt.com/" },
+        { "day": 80, "python_dsa": "Mock 3: 2 LC Mediums (Graph + Heap/DP) timed", "sql": "Mock 3: Window function & retention SQL timed", "ai_ds": "GenAI / RAG architecture & eval deep-dive mock", "url": "https://leetcode.com/problemset/", "sql_url": "https://leetcode.com/problems/department-top-three-salaries/" },
+        { "day": 81, "python_dsa": "Re-solve your 5 hardest missed Python/DSA problems", "sql": "Re-solve your 5 hardest missed SQL problems", "ai_ds": "Prepare crisp STAR stories for your AI/DS projects on GitHub", "url": "https://github.com/ratna1502", "sql_url": "https://www.w3schools.com/sql/sql_quiz.asp" },
+        { "day": 82, "python_dsa": "Codeforces / LeetCode Contest warm-up", "sql": "SQL cheat-sheet final scan (window frames, NULL rules, joins)", "ai_ds": "ML System Design final checklist (scale, metrics, latency, drift)", "url": "https://leetcode.com/contest/", "sql_url": "https://www.w3schools.com/sql/" },
+        { "day": 83, "python_dsa": "Light review of Python standard library & clean code patterns", "sql": "Light review of 3 favorite window-function patterns", "ai_ds": "Polish GitHub READMEs & verify all synced repos under ratna1502", "url": "https://github.com/ratna1502/dsa-cp-solutions", "sql_url": "https://sqlbolt.com/" },
+        { "day": 84, "python_dsa": "Final Readiness Check: Full 60-min end-to-end mock", "sql": "Trigger Sync Action & celebrate 12-week mastery!", "ai_ds": "Review target AI/Data Scientist job descriptions & apply confidently", "url": "https://github.com/ratna1502/dsa-cp-solutions/actions", "sql_url": "https://ratna1502.github.io/dsa-cp-solutions/" }
+      ]
+    }
+  ],
+  "questions": [
+    { "id": "sql-1", "track": "SQL", "difficulty": "Easy", "title": "Recyclable and Low Fat Products (Filtering & Multi-condition)", "source": "LeetCode SQL 50", "url": "https://leetcode.com/problems/recyclable-and-low-fat-products/", "hint": "WHERE low_fats = 'Y' AND recyclable = 'Y'" },
+    { "id": "sql-2", "track": "SQL", "difficulty": "Easy", "title": "SQLBolt Lessons 1–8: SELECT, JOINs & NULL Handling", "source": "SQLBolt", "url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins", "hint": "Master INNER vs LEFT JOIN and WHERE ... IS NULL anti-joins" },
+    { "id": "sql-3", "track": "SQL", "difficulty": "Easy", "title": "Rising Temperature (Date Diff + Self Join)", "source": "LeetCode", "url": "https://leetcode.com/problems/rising-temperature/", "hint": "Compare today vs yesterday via DATEDIFF or LAG() with date continuity check" },
+    { "id": "sql-4", "track": "SQL", "difficulty": "Easy", "title": "Customers Who Never Order (Anti-Join)", "source": "LeetCode", "url": "https://leetcode.com/problems/customers-who-never-order/", "hint": "LEFT JOIN Orders WHERE order_id IS NULL (watch out for NOT IN with NULLs)" },
+    { "id": "sql-5", "track": "SQL", "difficulty": "Medium", "title": "Monthly Transactions I (Conditional Aggregation)", "source": "LeetCode", "url": "https://leetcode.com/problems/monthly-transactions-i/", "hint": "SUM(CASE WHEN state = 'approved' THEN 1 ELSE 0 END)" },
+    { "id": "sql-6", "track": "SQL", "difficulty": "Medium", "title": "Confirmation Rate (Left Join + COALESCE / AVG)", "source": "LeetCode", "url": "https://leetcode.com/problems/confirmation-rate/", "hint": "Preserve users with 0 requests using LEFT JOIN + AVG(CASE...)" },
+    { "id": "sql-7", "track": "SQL", "difficulty": "Medium", "title": "Immediate Food Delivery II (First Order per Customer)", "source": "LeetCode", "url": "https://leetcode.com/problems/immediate-food-delivery-ii/", "hint": "Find MIN(order_date) per customer via CTE or ROW_NUMBER()" },
+    { "id": "sql-8", "track": "SQL", "difficulty": "Medium", "title": "Game Play Analysis IV (Day-1 Retention Cohort)", "source": "LeetCode", "url": "https://leetcode.com/problems/game-play-analysis-iv/", "hint": "Compute first_login = MIN(event_date) OVER (PARTITION BY player_id)" },
+    { "id": "sql-9", "track": "SQL", "difficulty": "Medium", "title": "Nth Highest Salary (DENSE_RANK vs LIMIT/OFFSET)", "source": "LeetCode", "url": "https://leetcode.com/problems/nth-highest-salary/", "hint": "DENSE_RANK() OVER (ORDER BY salary DESC) handles ties cleanly" },
+    { "id": "sql-10", "track": "SQL", "difficulty": "Hard", "title": "Department Top Three Salaries (Top-N per Group)", "source": "LeetCode", "url": "https://leetcode.com/problems/department-top-three-salaries/", "hint": "PARTITION BY departmentId ORDER BY salary DESC with DENSE_RANK <= 3" },
+    { "id": "sql-11", "track": "SQL", "difficulty": "Medium", "title": "Consecutive Numbers (LAG / LEAD Streaks)", "source": "LeetCode", "url": "https://leetcode.com/problems/consecutive-numbers/", "hint": "Compare num with LAG(num, 1) and LAG(num, 2) over id" },
+    { "id": "sql-12", "track": "SQL", "difficulty": "Medium", "title": "Restaurant Growth (7-Day Moving Average Window)", "source": "LeetCode", "url": "https://leetcode.com/problems/restaurant-growth/", "hint": "Aggregate daily first, then RANGE/ROWS BETWEEN 6 PRECEDING AND CURRENT ROW" },
+    { "id": "sql-13", "track": "SQL", "difficulty": "Medium", "title": "Last Person to Fit in the Bus (Cumulative Sum)", "source": "LeetCode", "url": "https://leetcode.com/problems/last-person-to-fit-in-the-bus/", "hint": "SUM(weight) OVER (ORDER BY turn) <= 1000" },
+    { "id": "sql-14", "track": "SQL", "difficulty": "Medium", "title": "Product Price at a Given Date (Point-in-Time Snapshot)", "source": "LeetCode", "url": "https://leetcode.com/problems/product-price-at-a-given-date/", "hint": "Latest change_date <= '2019-08-16' unioned with default 10" },
+    { "id": "sql-15", "track": "SQL", "difficulty": "Hard", "title": "Trips and Users (Multi-Join Filtered Rate)", "source": "LeetCode", "url": "https://leetcode.com/problems/trips-and-users/", "hint": "Join Users twice (client & driver) and filter banned = 'No'" },
+    { "id": "sql-16", "track": "SQL", "difficulty": "Hard", "title": "Human Traffic of Stadium (Gaps & Islands)", "source": "LeetCode", "url": "https://leetcode.com/problems/human-traffic-of-stadium/", "hint": "Use (id - ROW_NUMBER() OVER (ORDER BY id)) to group consecutive rows" },
+    { "id": "sql-17", "track": "SQL", "difficulty": "Medium", "title": "W3Schools SQL Full Quiz & Indexing Review", "source": "W3Schools", "url": "https://www.w3schools.com/sql/sql_quiz.asp", "hint": "Review B-Tree indexes, execution order, HAVING vs WHERE, UNION vs UNION ALL" },
+
+    { "id": "py-1", "track": "Python", "difficulty": "Easy", "title": "W3Schools Python Collections, Iterators & Comprehensions", "source": "W3Schools", "url": "https://www.w3schools.com/python/python_lists_comprehension.asp", "hint": "Master list/dict/set comprehensions, zip, enumerate, and generator expressions" },
+    { "id": "py-2", "track": "Python", "difficulty": "Medium", "title": "Implement Custom Iterator / Generator Pipeline for Large Files", "source": "W3Schools", "url": "https://www.w3schools.com/python/python_iterators.asp", "hint": "Yield lines lazily with O(1) memory instead of loading lists into RAM" },
+    { "id": "py-3", "track": "Python", "difficulty": "Medium", "title": "Python Decorators (Retry, Timing & Caching)", "source": "W3Schools", "url": "https://www.w3schools.com/python/python_decorators.asp", "hint": "Use functools.wraps, *args/**kwargs, and lru_cache patterns" },
+    { "id": "py-4", "track": "Python", "difficulty": "Medium", "title": "LRU Cache (O(1) get & put)", "source": "LeetCode", "url": "https://leetcode.com/problems/lru-cache/", "hint": "OrderedDict.move_to_end() or custom doubly linked list + dict" },
+    { "id": "py-5", "track": "Python", "difficulty": "Medium", "title": "Asyncio Concurrent API Fetcher with Rate Limiting", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/python/asyncio-in-python/", "hint": "Use asyncio.gather + asyncio.Semaphore for LLM/API batch calls" },
+    { "id": "py-6", "track": "Python", "difficulty": "Medium", "title": "FastAPI Inference Service with Pydantic Validation", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/python/fastapi-introduction/", "hint": "Validate request/response schemas and keep model load in lifespan" },
+    { "id": "py-7", "track": "Python", "difficulty": "Medium", "title": "NumPy Vectorized Pairwise Cosine Similarity (No Python Loops)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/nlp/cosine-similarity/", "hint": "Normalize rows by L2 norm then multiply A @ B.T" },
+
+    { "id": "dsa-1", "track": "DSA", "difficulty": "Easy", "title": "Two Sum & HashMap Lookup Patterns", "source": "LeetCode", "url": "https://leetcode.com/problems/two-sum/", "hint": "Store seen value -> index in one pass O(n)" },
+    { "id": "dsa-2", "track": "DSA", "difficulty": "Medium", "title": "Group Anagrams", "source": "LeetCode", "url": "https://leetcode.com/problems/group-anagrams/", "hint": "Key by 26-char frequency tuple or sorted string" },
+    { "id": "dsa-3", "track": "DSA", "difficulty": "Medium", "title": "Top K Frequent Elements", "source": "LeetCode", "url": "https://leetcode.com/problems/top-k-frequent-elements/", "hint": "Min-heap of size K or bucket sort in O(n)" },
+    { "id": "dsa-4", "track": "DSA", "difficulty": "Medium", "title": "Longest Substring Without Repeating Characters", "source": "LeetCode", "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/", "hint": "Sliding window tracking last seen index of each char" },
+    { "id": "dsa-5", "track": "DSA", "difficulty": "Medium", "title": "Koko Eating Bananas (Binary Search on Answer Space)", "source": "LeetCode", "url": "https://leetcode.com/problems/koko-eating-bananas/", "hint": "Monotonic feasibility predicate over speed [1, max(piles)]" },
+    { "id": "dsa-6", "track": "DSA", "difficulty": "Medium", "title": "Merge Intervals", "source": "LeetCode", "url": "https://leetcode.com/problems/merge-intervals/", "hint": "Sort by start time and merge overlapping ends" },
+    { "id": "dsa-7", "track": "DSA", "difficulty": "Medium", "title": "Number of Islands & Multi-Source BFS (Rotting Oranges)", "source": "LeetCode", "url": "https://leetcode.com/problems/number-of-islands/", "hint": "4-directional grid traversal with visited marking" },
+    { "id": "dsa-8", "track": "DSA", "difficulty": "Medium", "title": "Course Schedule (Topological Sort / Kahn's Algorithm)", "source": "LeetCode", "url": "https://leetcode.com/problems/course-schedule/", "hint": "In-degree array + queue; crucial for DAG pipelines" },
+    { "id": "dsa-9", "track": "DSA", "difficulty": "Hard", "title": "Find Median from Data Stream (Streaming Quantiles)", "source": "LeetCode", "url": "https://leetcode.com/problems/find-median-from-data-stream/", "hint": "Max-heap for lower half + min-heap for upper half" },
+    { "id": "dsa-10", "track": "DSA", "difficulty": "Medium", "title": "Random Pick with Weight (Weighted Sampling)", "source": "LeetCode", "url": "https://leetcode.com/problems/random-pick-with-weight/", "hint": "Prefix sums + bisect_left; core algorithm behind LLM token sampling" },
+    { "id": "dsa-11", "track": "DSA", "difficulty": "Medium", "title": "Edit Distance (NLP String Similarity DP)", "source": "LeetCode", "url": "https://leetcode.com/problems/edit-distance/", "hint": "2D DP for insert, delete, replace minimum ops" },
+    { "id": "dsa-12", "track": "DSA", "difficulty": "Medium", "title": "Implement Trie (Autocomplete / Prefix Search)", "source": "LeetCode", "url": "https://leetcode.com/problems/implement-trie-prefix-tree/", "hint": "Nested dict or TrieNode with children & is_end flag" },
+
+    { "id": "ds-1", "track": "Data Science & ML", "difficulty": "Medium", "title": "Implement Linear & Logistic Regression from Scratch (NumPy)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/implementation-of-logistic-regression-from-scratch-using-python/", "hint": "Derive binary cross-entropy gradient: (1/n) * X.T @ (y_hat - y)" },
+    { "id": "ds-2", "track": "Data Science & ML", "difficulty": "Medium", "title": "Implement K-Means Clustering from Scratch (NumPy)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/k-means-clustering-introduction/", "hint": "Broadcast distances (N, 1, D) - (1, K, D), assign labels, recompute centroids" },
+    { "id": "ds-3", "track": "Data Science & ML", "difficulty": "Medium", "title": "Bias-Variance Tradeoff, L1 vs L2 Regularization & Overfitting", "source": "W3Schools ML", "url": "https://www.w3schools.com/python/python_ml_getting_started.asp", "hint": "L1 yields sparsity (diamond constraint); L2 shrinks correlated weights smoothly" },
+    { "id": "ds-4", "track": "Data Science & ML", "difficulty": "Medium", "title": "Precision-Recall vs ROC-AUC on Highly Imbalanced Datasets", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/precision-and-recall-in-machine-learning/", "hint": "ROC-AUC can look artificially high when negatives dominate; prefer PR-AUC for rare positives" },
+    { "id": "ds-5", "track": "Data Science & ML", "difficulty": "Medium", "title": "A/B Testing: Sample Size, Power, Peeking & Network Effects", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/data-science/a-b-testing-in-data-science/", "hint": "Never stop early on p < 0.05; fix sample size upfront and watch for novelty/SUTVA violations" },
+    { "id": "ds-6", "track": "Data Science & ML", "difficulty": "Medium", "title": "Data Leakage Prevention in Scikit-Learn Pipelines", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/data-leakage-in-machine-learning/", "hint": "Fit scalers, imputers, and target encoders inside CV folds only—never on full dataset" },
+    { "id": "ds-7", "track": "Data Science & ML", "difficulty": "Medium", "title": "Bagging (Random Forest) vs Boosting (XGBoost / LightGBM)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/xgboost/", "hint": "RF reduces variance via parallel trees; Boosting reduces bias via sequential residual fitting" },
+    { "id": "ds-8", "track": "Data Science & ML", "difficulty": "Hard", "title": "Bayes' Theorem False-Positive Medical/Fraud Test Problem", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/engineering-mathematics/bayes-theorem/", "hint": "Low base rate dramatically lowers posterior P(disease | positive)" },
+
+    { "id": "ai-1", "track": "AI & LLMs", "difficulty": "Medium", "title": "Build a 2-Layer Neural Network & Training Loop in PyTorch", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/deep-learning/training-neural-networks-with-validation-using-pytorch/", "hint": "Remember model.train()/eval(), optimizer.zero_grad(), loss.backward(), optimizer.step()" },
+    { "id": "ai-2", "track": "AI & LLMs", "difficulty": "Hard", "title": "Implement Scaled Dot-Product Self-Attention (Q, K, V)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/", "hint": "Divide by sqrt(d_k) to prevent softmax saturation & vanishing gradients; apply causal mask" },
+    { "id": "ai-3", "track": "AI & LLMs", "difficulty": "Medium", "title": "Explain KV-Cache, RoPE, Pre-LN vs Post-LN & FlashAttention", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/deep-learning/transformer-neural-network-in-deep-learning/", "hint": "KV-cache avoids recomputing past token K/V projections during autoregressive decoding" },
+    { "id": "ai-4", "track": "AI & LLMs", "difficulty": "Medium", "title": "Design a Production RAG Pipeline (Chunking, Hybrid Retrieval, Rerank)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/nlp/what-is-retrieval-augmented-generation-rag/", "hint": "Combine BM25 + dense vector search, rerank top-50 -> top-5, evaluate Faithfulness & Recall" },
+    { "id": "ai-5", "track": "AI & LLMs", "difficulty": "Medium", "title": "Fine-Tuning vs RAG vs Prompting + LoRA / QLoRA Math", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/deep-learning/low-rank-adaptation-lora-in-deep-learning/", "hint": "Use RAG for fresh knowledge/citations; use LoRA (W + BA) for style, format, or domain behavior" },
+    { "id": "ai-6", "track": "AI & LLMs", "difficulty": "Hard", "title": "ML System Design: Real-Time Fraud Detection or Recommender System", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/machine-learning/ml-system-design/", "hint": "Cover offline vs online features, candidate generation -> ranking, latency SLA, and drift monitoring" },
+    { "id": "ai-7", "track": "AI & LLMs", "difficulty": "Medium", "title": "Design Reliable AI Agents (Tool Schemas, Retries, Guardrails & Evals)", "source": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/artificial-intelligence/ai-agents/", "hint": "Enforce strict JSON schemas, bounded step loops, sandboxing, and trajectory-level evals" }
+  ]
+}
