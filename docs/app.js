@@ -42,6 +42,8 @@ const DAILY_TASKS = [
   { id: "cf-solve", label: "Codeforces 1–2 rated problems", url: "https://codeforces.com/problemset" },
   { id: "ac-abc", label: "AtCoder ABC task / upsolve", url: "https://kenkoooo.com/atcoder/#/table/Quantumluna" },
   { id: "cc-prac", label: "CodeChef practice problem", url: "https://www.codechef.com/practice" },
+  { id: "sqlbolt", label: "SQLBolt interactive SQL lesson", url: "https://sqlbolt.com/" },
+  { id: "w3schools", label: "W3Schools SQL / DSA exercise", url: "https://www.w3schools.com/sql/" },
 ];
 
 const CHECKLIST_STORAGE_KEY = "cp_hub_checklist_v1";
