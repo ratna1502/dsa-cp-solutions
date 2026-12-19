@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-19T03:13:43Z",
+  "updated_at": "2026-12-19T11:15:29Z",
   "platforms": {
     "leetcode": {
       "platform": "leetcode",
       "handle": "Quantumluna",
       "profile_url": "https://leetcode.com/u/Quantumluna/",
-      "solved_count": 0,
+      "solved_count": 1,
       "rating": "-",
-      "extra": "E:0 M:0 H:0",
+      "extra": "E:1 M:0 H:0",
       "status": "ok",
       "error": ""
     },
@@ -52,5 +52,18 @@
       "error": ""
     }
   },
-  "submissions": []
+  "submissions": [
+    {
+      "platform": "leetcode",
+      "problem_id": "two-sum",
+      "title": "Two Sum",
+      "url": "https://leetcode.com/problems/two-sum/",
+      "submission_id": "2220413598",
+      "submission_url": "https://leetcode.com/submissions/detail/2220413598/",
+      "language": "",
+      "difficulty": "",
+      "tags": [],
+      "timestamp": 1797677541
+    }
+  ]
 }

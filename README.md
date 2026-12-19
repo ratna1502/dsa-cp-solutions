@@ -10,19 +10,21 @@ Automated archive and progress tracker syncing **LeetCode**, **Codeforces**, **A
 <!-- SYNC_STATS_START -->
 | Platform | Handle | Solved | Rating / Score | Details | Status |
 | :--- | :--- | :---: | :---: | :--- | :---: |
-| **LeetCode** | [Quantumluna](https://leetcode.com/u/Quantumluna/) | 0 | - | E:0 M:0 H:0 | ✅ Synced |
+| **LeetCode** | [Quantumluna](https://leetcode.com/u/Quantumluna/) | 1 | - | E:1 M:0 H:0 | ✅ Synced |
 | **Codeforces** | [Quantumluna](https://codeforces.com/profile/Quantumluna) | 0 | Unrated | - | ✅ Synced |
 | **AtCoder** | [Quantumluna](https://atcoder.jp/users/Quantumluna) | 0 | - | - | ✅ Synced |
 | **CodeChef** | [savvy_craft_77](https://www.codechef.com/users/savvy_craft_77) | - | - | unrated | ✅ Synced |
 | **GeeksforGeeks** | [2026dsx4sf](https://www.geeksforgeeks.org/user/2026dsx4sf/) | - | - | - | ✅ Synced |
 
-_Last synced: 2026-12-19 03:13 UTC_
+_Last synced: 2026-12-19 11:15 UTC_
 <!-- SYNC_STATS_END -->
 
 ## Recently Synced Accepted Problems
 
 <!-- SYNC_RECENT_START -->
-_No synced submissions yet. Run `python scripts/sync.py` or trigger the GitHub Action._
+| Date (UTC) | Platform | Problem | Language | Difficulty / Points |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-19 | LeetCode | [Two Sum](https://leetcode.com/problems/two-sum/) | - | - |
 <!-- SYNC_RECENT_END -->
 
 ## How It Works
