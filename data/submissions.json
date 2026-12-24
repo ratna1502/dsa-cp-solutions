@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:26:50Z",
+  "updated_at": "2026-12-24T04:14:43Z",
   "platforms": {
     "leetcode": {
       "platform": "leetcode",
@@ -58,12 +58,12 @@
       "problem_id": "nth-highest-salary",
       "title": "Nth Highest Salary",
       "url": "https://leetcode.com/problems/nth-highest-salary/",
-      "submission_id": "2223593868",
-      "submission_url": "https://leetcode.com/submissions/detail/2223593868/",
+      "submission_id": "2223606141",
+      "submission_url": "https://leetcode.com/submissions/detail/2223606141/",
       "language": "",
       "difficulty": "",
       "tags": [],
-      "timestamp": 1798061427
+      "timestamp": 1798065326
     },
     {
       "platform": "leetcode",
