@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T03:58:26Z",
+  "updated_at": "2026-12-28T15:11:47Z",
   "platforms": {
     "leetcode": {
       "platform": "leetcode",
@@ -48,8 +48,8 @@
       "solved_count": null,
       "rating": "-",
       "extra": "",
-      "status": "ok",
-      "error": ""
+      "status": "error",
+      "error": "The read operation timed out"
     }
   },
   "submissions": [
