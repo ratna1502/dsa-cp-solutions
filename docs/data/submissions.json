@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T01:23:13Z",
+  "updated_at": "2026-12-29T14:17:02Z",
   "platforms": {
     "leetcode": {
       "platform": "leetcode",
@@ -45,7 +45,7 @@
       "platform": "geeksforgeeks",
       "handle": "2026dsx4sf",
       "profile_url": "https://www.geeksforgeeks.org/user/2026dsx4sf/",
-      "solved_count": null,
+      "solved_count": 3,
       "rating": "-",
       "extra": "",
       "status": "ok",
